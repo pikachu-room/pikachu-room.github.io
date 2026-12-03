@@ -1045,3 +1045,4 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
 #ordbar[hidden]{display:none}
 .oclr{background:transparent;border:1.5px solid #7a6a58;color:#5a4a3c;text-decoration:none;border-radius:99px;padding:10px 18px;font:700 13px "Zen Maru Gothic",sans-serif;cursor:pointer}
 .oclr:active{transform:translateY(2px)}
+.olist li button.o1{border:1.5px solid #b0364a;border-radius:99px;color:#b0364a;font:700 12px "Zen Maru Gothic",sans-serif;padding:4px 12px;flex:none}

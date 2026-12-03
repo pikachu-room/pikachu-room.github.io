@@ -237,12 +237,12 @@ if($("#songEmbed")){
     L.onclick=e=>{const b=e.target.closest("button");if(!b)return;const on=setReq(b.dataset.t+(b.dataset.a?" / "+b.dataset.a:""));b.classList.toggle("on",on);b.textContent=on?"✓ 入れた":"オーダー"};
   }).catch(fallback);
   let ord=ls.get("orders",[]);const rL=$("#rList");
-  const drawO=()=>{let ob=$("#ordbar");if(!ob){ob=document.createElement("button");ob.type="button";ob.id="ordbar";ob.onclick=()=>$("#reqForm").scrollIntoView({behavior:"smooth",block:"center"});document.body.appendChild(ob)}ob.hidden=!ord.length;ob.textContent=`🧾 ご注文票 ${ord.length}曲 ▼`;if(!rL)return;rL.innerHTML=ord.length?ord.map((v,i)=>`<li><span>${esc(v)}</span><button type="button" data-i="${i}" aria-label="消す">×</button></li>`).join(""):`<li class="none">まだ曲がありません。上の「オーダー」を押してね</li>`;$("#rCopy").textContent=ord.length?`コピーする（${ord.length}曲）`:"コピーする"};
-  const cp=()=>{if(!ord.length){toast("曲の「オーダー」を押してください");return}const v="【リクエスト】\n"+ord.join("\n");const fb=()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()};(navigator.clipboard?navigator.clipboard.writeText(v).catch(fb):Promise.resolve(fb()));toast("コピーしました⚡️")};
+  const drawO=()=>{let ob=$("#ordbar");if(!ob){ob=document.createElement("button");ob.type="button";ob.id="ordbar";ob.onclick=()=>$("#reqForm").scrollIntoView({behavior:"smooth",block:"center"});document.body.appendChild(ob)}ob.hidden=!ord.length;ob.textContent=`🧾 ご注文票 ${ord.length}曲 ▼`;if(!rL)return;rL.innerHTML=ord.length?ord.map((v,i)=>`<li><span>${esc(v)}</span><button type="button" class="o1" data-c="${i}">コピー</button><button type="button" data-i="${i}" aria-label="消す">×</button></li>`).join(""):`<li class="none">まだ曲がありません。上の「オーダー」を押してね</li>`;$("#rCopy").textContent=ord.length?`コピーする（${ord.length}曲）`:"コピーする"};
+  const cp=(one)=>{if(!ord.length){toast("曲の「オーダー」を押してください");return}const v=typeof one==="number"?"【リクエスト】"+ord[one]:"【リクエスト】\n"+ord.join("\n");const fb=()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()};(navigator.clipboard?navigator.clipboard.writeText(v).catch(fb):Promise.resolve(fb()));toast("コピーしました⚡️")};
   window.setReq=v=>{const i=ord.indexOf(v);if(i>=0){ord.splice(i,1);ls.set("orders",ord);drawO();toast("外しました");return false}ord.push(v);ls.set("orders",ord);drawO();toast("入れました（"+ord.length+"曲）");return true};
-  if(rL)rL.onclick=e=>{const b=e.target.closest("button");if(!b)return;ord.splice(+b.dataset.i,1);ls.set("orders",ord);drawO();window.__redraw&&window.__redraw()};
+  if(rL)rL.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c!==undefined){cp(+b.dataset.c);return}ord.splice(+b.dataset.i,1);ls.set("orders",ord);drawO();window.__redraw&&window.__redraw()};
   if($("#rClear"))$("#rClear").onclick=()=>{ord=[];ls.set("orders",ord);drawO();window.__redraw&&window.__redraw()};
-  if($("#rCopy"))$("#rCopy").onclick=cp;if($("#reqForm"))$("#reqForm").onsubmit=e=>e.preventDefault();drawO();}
+  if($("#rCopy"))$("#rCopy").onclick=()=>cp();if($("#reqForm"))$("#reqForm").onsubmit=e=>e.preventDefault();drawO();}
 /* ===== MEDIA ===== */
 if($("#vgrid")){
   const T={mv:"MV",sing:"歌唱動画",archive:"配信アーカイブ",highlight:"ハイライト"};
