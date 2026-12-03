@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><link rel="preload" as="image" href="img/counter-full.webp">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SONG LIST | ぴかちゅー OFFICIAL</title>
+<meta name="description" content="ぴかちゅーが歌える曲のリストと、曲のリクエスト窓口。">
+<meta name="theme-color" content="#2f2a3a">
+<meta property="og:title" content="SONG LIST | ぴかちゅー OFFICIAL"><meta property="og:description" content="ぴかちゅーが歌える曲のリストと、曲のリクエスト窓口。"><meta property="og:image" content="img/og.jpg"><meta name="twitter:image" content="img/og.jpg"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="icon" href="img/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Oswald:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="page-head"><h1>SONG LIST</h1><small>歌える曲リスト・リクエスト</small></header>
+<main><section class="reveal" style="padding-top:44px"><div class="embed" id="songEmbed"></div>
+<form class="req card" id="reqForm"><h3>ORDER<small>ご注文票</small></h3><p class="sub">歌ってほしい一曲を、ご注文ください。</p><div class="row"><input id="rName" placeholder="お名前（ニックネーム）" maxlength="20" required><select id="rSong" required></select></div><textarea id="rMsg" placeholder="ひとこと（任意）" maxlength="100"></textarea><button class="cta" type="submit">一曲オーダー ⚡</button><ul class="sent" id="sent"></ul></form></section></main>
+<noscript><p class="ns">このサイトの表示にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
+<script src="fx.js"></script>
+<script src="app.js"></script>
+</body></html>
