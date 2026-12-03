@@ -1043,3 +1043,5 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
 .sm-l li button.on{background:#e8546b;border-color:#e8546b;color:#fff;font-weight:700}
 #ordbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#b0364a;color:#fff7e0;border:0;border-radius:99px;padding:11px 20px;font:700 14px "Zen Maru Gothic",sans-serif;box-shadow:0 4px 0 #7a2232,0 8px 18px rgba(0,0,0,.5);cursor:pointer}
 #ordbar[hidden]{display:none}
+.oclr{background:transparent;border:1.5px solid #7a6a58;color:#5a4a3c;text-decoration:none;border-radius:99px;padding:10px 18px;font:700 13px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.oclr:active{transform:translateY(2px)}
