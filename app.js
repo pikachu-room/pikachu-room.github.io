@@ -226,7 +226,7 @@ if($("#songEmbed")){
       KM.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.km===km));
       let f=list.filter(s=>(g==="すべて"||(s.genres||[]).includes(g))&&(!kr||kg(s)===kr)&&(!q||((s.t||"")+(s.a||"")+" "+(s.y||"")+" "+(s.ty||"")).toLowerCase().includes(q)));
       if(kr)f=f.slice().sort((x,y)=>rd(x).localeCompare(rd(y),"ja"));
-      L.innerHTML=f.slice(0,lim).map(s=>`<li><div class="m"><b>${esc(s.t)}</b><span>${esc(s.a||"")}</span></div>${(s.m||[]).filter(k=>MK[k]).map(k=>`<i class="mk ${MK[k][1]}">${MK[k][0]}</i>`).join("")}${(()=>{const k=s.t+(s.a?" / "+s.a:"");const on=typeof ord!=="undefined"&&ord.includes(k);return `<button type="button" class="${on?"on":""}" data-t="${esc(s.t)}" data-a="${esc(s.a||"")}">${on?"✓ 入れた":"オーダー"}</button>`})()}</li>`).join("")||`<li class="none">見つかりませんでした</li>`;
+      L.innerHTML=f.slice(0,lim).map(s=>`<li><div class="m"><b>${esc(s.t)}</b><span>${esc(s.a||"")}</span></div>${(s.m||[]).filter(k=>MK[k]).map(k=>`<i class="mk ${MK[k][1]}">${MK[k][0]}</i>`).join("")}${(()=>{const k=s.t+(s.a?" / "+s.a:"");const on=typeof ord!=="undefined"&&ord.includes(k);return `<button type="button" class="${on?"on":""}" data-t="${esc(s.t)}" data-a="${esc(s.a||"")}">${on?"✓ 注文済み":"オーダー"}</button>`})()}</li>`).join("")||`<li class="none">見つかりませんでした</li>`;
       M.hidden=f.length<=lim;M.textContent=`もっと見る（残り${Math.max(0,f.length-lim)}曲）`;G.scrollLeft=gs0;K.scrollLeft=ks0};
     draw();window.__redraw=draw;
     box.querySelector(".sm-q").oninput=e=>{q=e.target.value.trim().toLowerCase();lim=60;draw()};
@@ -234,12 +234,12 @@ if($("#songEmbed")){
     K.onclick=e=>{const b=e.target.closest("button");if(!b)return;kr=kr===b.dataset.k?"":b.dataset.k;lim=60;draw()};
     KM.onclick=e=>{const b=e.target.closest("button");if(!b)return;km=b.dataset.km;lim=60;draw()};
     M.onclick=()=>{lim+=60;draw()};
-    L.onclick=e=>{const b=e.target.closest("button");if(!b)return;const on=setReq(b.dataset.t+(b.dataset.a?" / "+b.dataset.a:""));b.classList.toggle("on",on);b.textContent=on?"✓ 入れた":"オーダー"};
+    L.onclick=e=>{const b=e.target.closest("button");if(!b)return;const on=setReq(b.dataset.t+(b.dataset.a?" / "+b.dataset.a:""));b.classList.toggle("on",on);b.textContent=on?"✓ 注文済み":"オーダー"};
   }).catch(fallback);
   let ord=ls.get("orders",[]);const rL=$("#rList");
   const drawO=()=>{let ob=$("#ordbar");if(!ob){ob=document.createElement("button");ob.type="button";ob.id="ordbar";ob.onclick=()=>$("#reqForm").scrollIntoView({behavior:"smooth",block:"center"});document.body.appendChild(ob)}ob.hidden=!ord.length;ob.textContent=`🧾 ご注文票 ${ord.length}曲 ▼`;if(!rL)return;rL.innerHTML=ord.length?ord.map((v,i)=>`<li><span>${esc(v)}</span><button type="button" class="o1" data-c="${i}">コピー</button><button type="button" data-i="${i}" aria-label="消す">×</button></li>`).join(""):`<li class="none">まだ曲がありません。上の「オーダー」を押してね</li>`;$("#rCopy").textContent=ord.length?`コピーする（${ord.length}曲）`:"コピーする"};
   const cp=(one)=>{if(!ord.length){toast("曲の「オーダー」を押してください");return}const v=typeof one==="number"?"【リクエスト】"+ord[one]:"【リクエスト】\n"+ord.join("\n");const fb=()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()};(navigator.clipboard?navigator.clipboard.writeText(v).catch(fb):Promise.resolve(fb()));toast("コピーしました⚡️")};
-  window.setReq=v=>{const i=ord.indexOf(v);if(i>=0){ord.splice(i,1);ls.set("orders",ord);drawO();toast("外しました");return false}ord.push(v);ls.set("orders",ord);drawO();toast("入れました（"+ord.length+"曲）");return true};
+  window.setReq=v=>{const i=ord.indexOf(v);if(i>=0){ord.splice(i,1);ls.set("orders",ord);drawO();toast("取り消しました");return false}ord.push(v);ls.set("orders",ord);drawO();toast("承りました（"+ord.length+"曲）");return true};
   if(rL)rL.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.c!==undefined){cp(+b.dataset.c);return}ord.splice(+b.dataset.i,1);ls.set("orders",ord);drawO();window.__redraw&&window.__redraw()};
   if($("#rClear"))$("#rClear").onclick=()=>{ord=[];ls.set("orders",ord);drawO();window.__redraw&&window.__redraw()};
   if($("#rCopy"))$("#rCopy").onclick=()=>cp();if($("#reqForm"))$("#reqForm").onsubmit=e=>e.preventDefault();drawO();}
