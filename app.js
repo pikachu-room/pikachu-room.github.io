@@ -200,7 +200,7 @@ if($("#songEmbed")){
   const box=$("#songEmbed");
   const fallback=()=>{box.className="embed smenu";box.innerHTML=SITE.songsUrl?`<div class="sm-h"><b>SONG MENU</b></div><p class="sm-fb">歌える曲リストは、うたえもで公開しています。</p><a class="cta sm-go" href="${esc(SITE.songsUrl)}" target="_blank" rel="noopener">歌える曲リストを見る ↗</a>`:`<div class="empty-embed">🎤 歌える曲リストは準備中です。</div>`};
   const MK={signature:["おはこ","sg"],favorite:["お気に入り","fv"],learning:["練習中","ln"]};
-  const fillSel=l=>{$("#rSong").innerHTML=`<option value="">曲を選ぶ</option>`+l.map(s=>`<option>${esc(s.t)}${s.a?" / "+esc(s.a):""}</option>`).join("")};
+  const fillSel=()=>{};
   fillSel(SITE.songs.map(s=>({t:s[0],a:s[1]})));
   const ld=u=>fetch(u,{cache:"no-cache",credentials:"omit"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(!j||j.schemaVersion!==1||!Array.isArray(j.songs))throw 0;return j.songs.filter(x=>x&&typeof x.t==="string"&&x.t)});
   /* 本番はUTAEMOの最新データ。試作ページ(外部通信が止まる環境)では、同梱の控え songs-feed.json を使う */
@@ -231,10 +231,12 @@ if($("#songEmbed")){
     K.onclick=e=>{const b=e.target.closest("button");if(!b)return;kr=kr===b.dataset.k?"":b.dataset.k;lim=60;draw()};
     KM.onclick=e=>{const b=e.target.closest("button");if(!b)return;km=b.dataset.km;lim=60;draw()};
     M.onclick=()=>{lim+=60;draw()};
-    L.onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.t+(b.dataset.a?" / "+b.dataset.a:"");const sel=$("#rSong");[...sel.options].some(o=>o.value===v||o.text===v)&&(sel.value=[...sel.options].find(o=>o.text===v).value);$("#reqForm").scrollIntoView({behavior:"smooth",block:"center"})};
+    L.onclick=e=>{const b=e.target.closest("button");if(!b)return;setReq(b.dataset.t+(b.dataset.a?" / "+b.dataset.a:""))};
   }).catch(fallback);
-  const sent=ls.get("reqs",[]);const draw=()=>$("#sent").innerHTML=sent.slice(-5).reverse().map(r=>`<li>🎶 ${esc(r.n)}：${esc(r.s)}${r.m?`（${esc(r.m)}）`:""}</li>`).join("");draw();
-  $("#reqForm").onsubmit=e=>{e.preventDefault();sent.push({n:$("#rName").value,s:$("#rSong").value,m:$("#rMsg").value});ls.set("reqs",sent);draw();$("#reqForm").reset();toast("リクエストを送りました⚡️（試作ではこの端末にだけ保存）")};
+  const rT=$("#rText");
+  const cp=()=>{const v=rT.value.trim();if(!v){toast("曲の「オーダー」を押してください");return}const fb=()=>{rT.select();try{document.execCommand("copy")}catch(_){}};(navigator.clipboard?navigator.clipboard.writeText(v).catch(fb):Promise.resolve(fb()));toast("コピーしました⚡️")};
+  window.setReq=v=>{rT.value="【リクエスト】"+v;cp()};
+  $("#rCopy").onclick=cp;$("#reqForm").onsubmit=e=>e.preventDefault();
 }
 /* ===== MEDIA ===== */
 if($("#vgrid")){
@@ -456,7 +458,7 @@ if($("#links")){
 })();
 /* アクセシビリティ補正 */
 (()=>{
-  const sg=$("#rSong");if(sg)sg.setAttribute("aria-label","リクエストする曲");
+  const sg=$("#rText");if(sg)sg.setAttribute("aria-label","リクエスト文");
   const rn=$("#rName");if(rn)rn.setAttribute("aria-label","お名前（ニックネーム）");
   const rm=$("#rMsg");if(rm)rm.setAttribute("aria-label","ひとこと（任意）");
   let seen2=false;document.querySelectorAll("h1,h2,h3").forEach(h=>{if(h.tagName==="H2")seen2=true;else if(h.tagName==="H3"&&!seen2)h.setAttribute("aria-level","2")});
