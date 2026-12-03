@@ -288,7 +288,7 @@ if($("#voices")){
     const pauseOthers=()=>document.querySelectorAll(".player[data-i] audio").forEach(o=>{if(o!==au)o.pause()});
     bp.onclick=()=>{if(au.paused){pauseOthers();ensureAudioCtx();au._ac&&au._ac.state==="suspended"&&au._ac.resume();au.play().catch(()=>toast("再生できませんでした"))}else au.pause()};
     au.addEventListener("play",()=>{root.classList.add("playing");bp.innerHTML=I.pause;bp.setAttribute("aria-label","一時停止");start();
-      if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title,artist:SITE.name,album:"VOICE SAMPLE",artwork:[{src:"img/icon-512.png",sizes:"512x512",type:"image/png"}]});
+      if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title,artist:SITE.name,album:"VOICE SAMPLE",artwork:[{src:"img/icon-v2-512.png",sizes:"512x512",type:"image/png"}]});
         navigator.mediaSession.setActionHandler("play",()=>au.play());navigator.mediaSession.setActionHandler("pause",()=>au.pause());
         navigator.mediaSession.setActionHandler("seekbackward",()=>{au.currentTime=Math.max(0,au.currentTime-10)});navigator.mediaSession.setActionHandler("seekforward",()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+10)})}catch(e){}}});
     const off=()=>{root.classList.remove("playing");bp.innerHTML=I.play;bp.setAttribute("aria-label","再生");setP();requestAnimationFrame(t=>draw(t))};
