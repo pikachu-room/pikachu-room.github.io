@@ -1028,3 +1028,13 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
   .hero>.stage.heroart::after{background:linear-gradient(0deg,#2f2a3a 0,rgba(47,42,58,0) 40%),linear-gradient(90deg,rgba(47,42,58,.75) 0,rgba(47,42,58,0) 30%),linear-gradient(180deg,rgba(47,42,58,.7) 0,rgba(47,42,58,0) 14%)}
   .hero{padding-right:22px}
 }
+
+/* ご注文票：押した曲がたまる */
+.olist{list-style:none;margin:10px 0 4px;padding:0;counter-reset:o}
+.olist li{display:flex;align-items:center;gap:8px;padding:7px 2px;border-bottom:1px dashed #8a7a68;color:#2f2a3a;font-size:14px;counter-increment:o}
+.olist li::before{content:counter(o)".";color:#b0364a;font-weight:700;min-width:1.6em}
+.olist li span{flex:1;min-width:0;overflow-wrap:anywhere}
+.olist li button{background:none;border:0;color:#7a6a58;font-size:20px;line-height:1;padding:2px 8px;cursor:pointer}
+.olist li.none{color:#8a7a68;font-size:13px}.olist li.none::before{content:none}
+.obtn{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+.oclr{background:none;border:0;color:#7a6a58;text-decoration:underline;font-size:13px;cursor:pointer}
