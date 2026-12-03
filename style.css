@@ -1038,3 +1038,8 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
   body.hero-art .hero>.stage.heroart::after{background:linear-gradient(0deg,#2f2a3a 0,rgba(47,42,58,0) 40%),linear-gradient(90deg,rgba(47,42,58,.75) 0,rgba(47,42,58,0) 30%),linear-gradient(180deg,rgba(47,42,58,.7) 0,rgba(47,42,58,0) 14%)}
   body.hero-art .hero{padding-right:22px}
 }
+
+/* オーダー済み表示・ご注文票への近道 */
+.sm-l li button.on{background:#e8546b;border-color:#e8546b;color:#fff;font-weight:700}
+#ordbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#b0364a;color:#fff7e0;border:0;border-radius:99px;padding:11px 20px;font:700 14px "Zen Maru Gothic",sans-serif;box-shadow:0 4px 0 #7a2232,0 8px 18px rgba(0,0,0,.5);cursor:pointer}
+#ordbar[hidden]{display:none}
