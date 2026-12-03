@@ -210,16 +210,25 @@ if($("#songEmbed")){
     fillSel(list);
     const gs=["すべて",...new Set(list.flatMap(s=>s.genres||[]))];let g="すべて",q="",lim=60;
     box.className="embed smenu";
-    box.innerHTML=`<div class="sm-h"><b>SONG MENU</b><small>歌える曲 ${list.length}曲</small></div><input class="sm-q" type="search" placeholder="曲名・アーティストで探す" aria-label="曲を探す"><div class="sm-g"></div><ul class="sm-l"></ul><button class="sm-more" type="button" hidden>もっと見る</button>`;
+    box.innerHTML=`<div class="sm-h"><b>SONG MENU</b><small>歌える曲 ${list.length}曲</small></div><input class="sm-q" type="search" placeholder="曲名・アーティストで探す" aria-label="曲を探す"><div class="sm-g"></div><div class="sm-km"><button type="button" data-km="t" class="on">曲名の頭文字</button><button type="button" data-km="a">アーティストの頭文字</button></div><div class="sm-k"></div><ul class="sm-l"></ul><button class="sm-more" type="button" hidden>もっと見る</button>`;
     const L=box.querySelector(".sm-l"),G=box.querySelector(".sm-g"),M=box.querySelector(".sm-more");
+    const KR=[["あ","あいうえおぁぃぅぇぉゔ"],["か","かきくけこがぎぐげご"],["さ","さしすせそざじずぜぞ"],["た","たちつてとだぢづでどっ"],["な","なにぬねの"],["は","はひふへほばびぶべぼぱぴぷぺぽ"],["ま","まみむめも"],["や","やゆよゃゅょ"],["ら","らりるれろ"],["わ","わをんゐゑ"]],KN=[...KR.map(x=>x[0]),"英数他"];
+    let kr="",km="t";const K=box.querySelector(".sm-k"),KM=box.querySelector(".sm-km");
+    const rd=s=>km==="t"?(s.ty||s.t||""):(s.y||s.a||"");
+    const kg=s=>{let c=rd(s).trim()[0]||"";c=c.replace(/[ァ-ヶ]/,x=>String.fromCharCode(x.charCodeAt(0)-96));const r=KR.find(x=>x[1].includes(c));return r?r[0]:"英数他"};
     const draw=()=>{
       G.innerHTML=gs.length>2?gs.map(x=>`<button type="button" class="${x===g?"on":""}" data-g="${esc(x)}">${esc(x)}</button>`).join(""):"";
-      const f=list.filter(s=>(g==="すべて"||(s.genres||[]).includes(g))&&(!q||((s.t||"")+(s.a||"")+" "+(s.y||"")+" "+(s.ty||"")).toLowerCase().includes(q)));
+      K.innerHTML=KN.map(x=>`<button type="button" class="${x===kr?"on":""}" data-k="${x}">${x}</button>`).join("");
+      KM.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.km===km));
+      let f=list.filter(s=>(g==="すべて"||(s.genres||[]).includes(g))&&(!kr||kg(s)===kr)&&(!q||((s.t||"")+(s.a||"")+" "+(s.y||"")+" "+(s.ty||"")).toLowerCase().includes(q)));
+      if(kr)f=f.slice().sort((x,y)=>rd(x).localeCompare(rd(y),"ja"));
       L.innerHTML=f.slice(0,lim).map(s=>`<li><div class="m"><b>${esc(s.t)}</b><span>${esc(s.a||"")}</span></div>${(s.m||[]).filter(k=>MK[k]).map(k=>`<i class="mk ${MK[k][1]}">${MK[k][0]}</i>`).join("")}<button type="button" data-t="${esc(s.t)}" data-a="${esc(s.a||"")}">オーダー</button></li>`).join("")||`<li class="none">見つかりませんでした</li>`;
       M.hidden=f.length<=lim;M.textContent=`もっと見る（残り${f.length-lim}曲）`};
     draw();
     box.querySelector(".sm-q").oninput=e=>{q=e.target.value.trim().toLowerCase();lim=60;draw()};
     G.onclick=e=>{const b=e.target.closest("button");if(!b)return;g=b.dataset.g;lim=60;draw()};
+    K.onclick=e=>{const b=e.target.closest("button");if(!b)return;kr=kr===b.dataset.k?"":b.dataset.k;lim=60;draw()};
+    KM.onclick=e=>{const b=e.target.closest("button");if(!b)return;km=b.dataset.km;lim=60;draw()};
     M.onclick=()=>{lim+=60;draw()};
     L.onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.t+(b.dataset.a?" / "+b.dataset.a:"");const sel=$("#rSong");[...sel.options].some(o=>o.value===v||o.text===v)&&(sel.value=[...sel.options].find(o=>o.text===v).value);$("#reqForm").scrollIntoView({behavior:"smooth",block:"center"})};
   }).catch(fallback);

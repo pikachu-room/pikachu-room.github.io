@@ -998,3 +998,12 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 .sm-l .none{justify-content:center;color:#cfc3b0}
 .sm-more{display:block;margin:10px auto 0;padding:7px 20px;border-radius:99px;border:1.5px solid rgba(247,220,124,.5);background:none;color:#f7dc7c;font-size:13px;cursor:pointer}
 .sm-fb{margin:4px 0 14px;font-size:13.5px;line-height:1.8;color:#f3e9d8}.sm-go{display:inline-flex;margin-top:0}
+
+/* 五十音検索 */
+.sm-km{display:flex;gap:14px;padding:6px 2px 0}
+.sm-km button{background:none;border:0;border-bottom:2px solid transparent;color:#cdbfa6;font:inherit;font-size:12px;padding:2px 0;cursor:pointer}
+.sm-km button.on{color:#f7dc7c;border-bottom-color:#f7dc7c;font-weight:700}
+.sm-k{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.sm-k::-webkit-scrollbar{display:none}
+.sm-k button{flex:none;min-width:34px;padding:4px 10px;border-radius:8px;border:1px solid rgba(247,220,124,.4);background:none;color:#f3e9d8;font-size:13px;cursor:pointer}
+.sm-k button.on{background:#e8546b;border-color:#e8546b;color:#fff;font-weight:700}
