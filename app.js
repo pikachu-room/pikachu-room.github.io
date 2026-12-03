@@ -3,6 +3,8 @@
    ※ サンプルの値は、素材を受け取ったら差し替えます
    ========================================================= */
 const SITE = {
+  heroStyle:"chara", /* "chara"=立ち絵 / "art"=イラスト背景 */
+  heroArt:"img/hero-art.webp", /* heroStyle:"chara" のときに使う画像 */
   name: "ぴかちゅー",
   en: "PIKACHU",
   roles: ["配信者", "歌い手", "役者・声優"],
@@ -150,6 +152,7 @@ const DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"], DOWJ=["日","月","火","
 
 /* ===== HOME ===== */
 if($("#h-name")){
+  if(SITE.heroStyle==="art"){document.body.classList.add("hero-art");const st=$(".hero>.stage");if(st){st.classList.add("heroart");st.innerHTML=`<img src="${esc(SITE.heroArt)}" alt="${esc(SITE.name)}" fetchpriority="high">`}}
   $("#h-name").textContent=SITE.name;
   $(".roles").innerHTML=SITE.roles.map(r=>`<span>${esc(r)}</span>`).join("");
   $("#h-cta").href=SITE.watchUrl;$("#h-cta").textContent=SITE.ctaText+" ⚡";
@@ -159,7 +162,7 @@ if($("#h-name")){
     const slot=d=>{const s=SITE.schedule[d];if(!s)return null;const m=/(\d+):(\d+)/.exec(s.time);return m?{h:+m[1],mi:+m[2],s}:null};
     const t=slot(now.getDay());let open=false;
     if(t){const st=new Date(now);st.setHours(t.h,t.mi,0,0);const diff=(now-st)/6e4;open=diff>=0&&diff<180}
-    el.className="osign "+(open?"open":"closed");el.querySelector("b").textContent=open?"OPEN":"CLOSED";
+    el.className="osign "+(open?"open":"closed");el.querySelector("b").textContent=open?"ON AIR":"OPEN";
     let txt="";
     if(open){txt=t.s.title+"　"+t.s.place}
     else{for(let i=0;i<8;i++){const d=(now.getDay()+i)%7,x=slot(d);if(!x)continue;const st=new Date(now);st.setDate(now.getDate()+i);st.setHours(x.h,x.mi,0,0);if(st>now){txt="次は "+(i===0?"今夜":WN[d]+"曜")+" "+x.s.time.replace("〜","")+"〜 "+x.s.title;break}}}
