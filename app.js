@@ -234,12 +234,12 @@ if($("#songEmbed")){
     L.onclick=e=>{const b=e.target.closest("button");if(!b)return;setReq(b.dataset.t+(b.dataset.a?" / "+b.dataset.a:""))};
   }).catch(fallback);
   let ord=ls.get("orders",[]);const rL=$("#rList");
-  const drawO=()=>{rL.innerHTML=ord.length?ord.map((v,i)=>`<li><span>${esc(v)}</span><button type="button" data-i="${i}" aria-label="消す">×</button></li>`).join(""):`<li class="none">まだ曲がありません。上の「オーダー」を押してね</li>`;$("#rCopy").textContent=ord.length?`コピーする（${ord.length}曲）`:"コピーする"};
+  const drawO=()=>{if(!rL)return;rL.innerHTML=ord.length?ord.map((v,i)=>`<li><span>${esc(v)}</span><button type="button" data-i="${i}" aria-label="消す">×</button></li>`).join(""):`<li class="none">まだ曲がありません。上の「オーダー」を押してね</li>`;$("#rCopy").textContent=ord.length?`コピーする（${ord.length}曲）`:"コピーする"};
   const cp=()=>{if(!ord.length){toast("曲の「オーダー」を押してください");return}const v="【リクエスト】\n"+ord.join("\n");const fb=()=>{const t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();try{document.execCommand("copy")}catch(_){}t.remove()};(navigator.clipboard?navigator.clipboard.writeText(v).catch(fb):Promise.resolve(fb()));toast("コピーしました⚡️")};
   window.setReq=v=>{if(ord.includes(v)){toast("もう入っています");return}ord.push(v);ls.set("orders",ord);drawO();toast("ご注文票に入れました（"+ord.length+"曲）")};
-  rL.onclick=e=>{const b=e.target.closest("button");if(!b)return;ord.splice(+b.dataset.i,1);ls.set("orders",ord);drawO()};
-  $("#rClear").onclick=()=>{ord=[];ls.set("orders",ord);drawO()};
-  $("#rCopy").onclick=cp;$("#reqForm").onsubmit=e=>e.preventDefault();drawO();}
+  if(rL)rL.onclick=e=>{const b=e.target.closest("button");if(!b)return;ord.splice(+b.dataset.i,1);ls.set("orders",ord);drawO()};
+  if($("#rClear"))$("#rClear").onclick=()=>{ord=[];ls.set("orders",ord);drawO()};
+  if($("#rCopy"))$("#rCopy").onclick=cp;if($("#reqForm"))$("#reqForm").onsubmit=e=>e.preventDefault();drawO();}
 /* ===== MEDIA ===== */
 if($("#vgrid")){
   const T={mv:"MV",sing:"歌唱動画",archive:"配信アーカイブ",highlight:"ハイライト"};
