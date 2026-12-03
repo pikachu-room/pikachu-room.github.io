@@ -1007,3 +1007,9 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 .sm-k::-webkit-scrollbar{display:none}
 .sm-k button{flex:none;min-width:34px;padding:4px 10px;border-radius:8px;border:1px solid rgba(247,220,124,.4);background:none;color:#f3e9d8;font-size:13px;cursor:pointer}
 .sm-k button.on{background:#e8546b;border-color:#e8546b;color:#fff;font-weight:700}
+/* オープニングのOPEN／24Hを下げて、余白のバランスを整える */
+@media(max-width:820px){#opening.op2 .op-signs .s1{top:50%}#opening.op2 .op-signs .s3{top:57%}}
+@media(min-width:821px){#opening.op2 .op-signs .s1{top:73%}#opening.op2 .op-signs .s3{top:84%}}
+
+/* 「もっと見る」: 隠すときは本当に隠す */
+.sm-more[hidden]{display:none}
