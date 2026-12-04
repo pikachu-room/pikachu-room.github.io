@@ -703,7 +703,7 @@ body.menu-open #progress{opacity:0}
 #opening.op2 .op-photo img{filter:brightness(.5) saturate(1.1) contrast(1.05)}
 #opening.op2 p{color:#fff3d6;text-shadow:0 0 6px #000,0 0 10px rgba(247,220,124,.7)}
 /* トップの背景にも、バーカウンターの写真を暗く敷く */
-.hero::before{content:"";position:absolute;inset:-4%;z-index:0;background:url(img/bar.webp) 38% 50%/cover no-repeat;filter:brightness(.42) saturate(1.1) contrast(1.05);animation:heroKen 40s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);pointer-events:none}
+.hero::before{content:"";position:absolute;inset:-4%;z-index:0;background:url(img/bar-dim.webp) 38% 50%/cover no-repeat;animation:heroKen 40s ease-in-out infinite alternate;-webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent);mask-image:linear-gradient(to bottom,#000 70%,transparent);pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(110% 85% at 62% 55%,rgba(60,24,40,.0),rgba(15,11,22,.82)),linear-gradient(to right,rgba(15,11,22,.72),rgba(15,11,22,.15) 70%);pointer-events:none}
 @keyframes heroKen{from{transform:scale(1) translate(0,0)}to{transform:scale(1.08) translate(-1.5%,-1%)}}
 @media(max-width:820px){.hero::after{background:radial-gradient(120% 80% at 50% 60%,rgba(60,24,40,0),rgba(15,11,22,.85)),linear-gradient(to bottom,rgba(15,11,22,.55),transparent 40%)}}
@@ -713,7 +713,7 @@ body.menu-open #progress{opacity:0}
 @media(max-width:820px){.hero::before{background-size:auto 150%;background-position:30% 0}}
 
 /* 全ページ共通：バーの世界観を固定背景に（スクロール・ページ移動しても同じ空間） */
-#barbg{position:fixed;inset:-4%;z-index:-1;pointer-events:none;background:url(img/bar.webp) 40% 4%/auto 175% no-repeat;filter:brightness(.4) saturate(1.1) contrast(1.05);animation:heroKen 40s ease-in-out infinite alternate}
+#barbg{position:fixed;inset:-4%;z-index:-1;pointer-events:none;background:url(img/bar-dim.webp) 40% 4%/auto 175% no-repeat;animation:heroKen 40s ease-in-out infinite alternate}
 #barbg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(15,11,22,.35),rgba(15,11,22,.35))}
 .hero::before{display:none}
 .hero::after{background:radial-gradient(110% 85% at 62% 55%,rgba(60,24,40,0),rgba(15,11,22,.55)),linear-gradient(to right,rgba(15,11,22,.6),rgba(15,11,22,0) 70%)}
@@ -1078,3 +1078,6 @@ body:has(#cutin) #fx{display:none}
 #cutin .ci-band:not(.ci-bolts){backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translate3d(-135vw,0,0)}
 #cutin.in .ci-band:not(.ci-bolts),#cutin.hold .ci-band:not(.ci-bolts){transform:translate3d(0,0,0)}
 #cutin.out .ci-band:not(.ci-bolts){transform:translate3d(135vw,0,0)}
+
+/* 移行中は背景のゆっくりした動きを止める */
+body:has(#cutin) #barbg,body:has(#cutin) .hero::before{animation-play-state:paused}
