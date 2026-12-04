@@ -539,3 +539,8 @@ if($("#links")){
   document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest(".pair .deco.bt,.pair .gl");if(!t)return;t.classList.contains("gl")?drink(t):pour(t)});
 })();
 if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+/* 管理画面から来たときだけ「管理にもどる」ボタンを出す */
+(()=>{try{if(/[?&]admin=1/.test(location.search))sessionStorage.setItem("pika_from_admin","1");if(sessionStorage.getItem("pika_from_admin")!=="1")return;
+  const a=document.createElement("a");a.href="admin.html";a.textContent="‹ 管理にもどる";
+  a.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:99999;padding:11px 18px;border-radius:99px;background:#2f2a3a;color:#f7dc7c;border:1.5px solid #f7dc7c;font:900 14px 'Zen Maru Gothic',sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.5)";
+  document.body.appendChild(a)}catch(_){}})();
