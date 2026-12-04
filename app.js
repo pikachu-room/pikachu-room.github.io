@@ -153,12 +153,13 @@ const DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"], DOWJ=["日","月","火","
 
 /* ===== HOME ===== */
 if($("#h-name")){
+  try{const o=localStorage.getItem("heroPreview");if(o==="art"||o==="chara")SITE.heroStyle=o}catch(_){}
   if(SITE.heroStyle==="art"){document.body.classList.add("hero-art");const st=$(".hero>.stage");if(st){st.classList.add("heroart");st.innerHTML=`<img src="${esc(SITE.heroArt)}" alt="${esc(SITE.name)}" fetchpriority="high">`}}
   $("#h-name").textContent=SITE.name;
   $(".roles").innerHTML=SITE.roles.map(r=>`<span>${esc(r)}</span>`).join("");
   $("#h-cta").href=SITE.watchUrl;$("#h-cta").textContent=SITE.ctaText+" ⚡";
   $(".lead").innerHTML=esc(SITE.catch)+"<br><span>"+esc(SITE.lead2).replace(/\n/g,"<br>")+"</span>";
-  $(".hero .bigbolt").innerHTML=BOLT_SVG;
+  {const bb=$(".hero .bigbolt");if(bb)bb.innerHTML=BOLT_SVG}
   (()=>{const now=new Date(),WN=["日","月","火","水","木","金","土"],el=$("#osign");if(!el)return;
     const slot=d=>{const s=SITE.schedule[d];if(!s)return null;const m=/(\d+):(\d+)/.exec(s.time);return m?{h:+m[1],mi:+m[2],s}:null};
     const t=slot(now.getDay());let open=false;
