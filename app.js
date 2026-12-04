@@ -114,7 +114,7 @@ const FORTUNES=[
  {r:"凶",m:"今日は充電日。\nゆっくり休めばまた光るよ。",l:"ラッキー：温かい飲み物"}
 ];
 const FW=[18,28,22,18,10,4];
-try{if(Array.isArray(SITE.fortunes))SITE.fortunes.forEach((x,i)=>{if(FORTUNES[i]&&x){if(x.m)FORTUNES[i].m=x.m;if(x.l)FORTUNES[i].l=x.l}})}catch(_){}
+try{if(Array.isArray(SITE.fortunes))SITE.fortunes.forEach((x,i)=>{if(FORTUNES[i]&&x){if(x.m)FORTUNES[i].m=x.m;if(x.l)FORTUNES[i].l=x.l;if(Array.isArray(x.alts))FORTUNES[i].alts=x.alts.filter(y=>y&&y.m)}})}catch(_){}
 
 const BOLT='<path d="M36 4 L12 38 H28 L22 60 L50 22 H33 Z" fill="#f7dc7c" stroke="#e8546b" stroke-width="3" stroke-linejoin="round"/>';
 const BOLT_SVG=`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">${BOLT}</svg>`;
@@ -353,7 +353,7 @@ if($("#omi")){
   setTimeout(()=>PIKABAR.setLv(mkGlass(1),0),0);
   shelf.addEventListener("click",e=>{const btn=e.target.closest(".ob");if(!btn||shelf.classList.contains("done")||shelf.classList.contains("busy"))return;
     const n=+btn.dataset.n,bi=OB[n][0];shelf.classList.add("busy");[...shelf.children].forEach(b=>b.classList.toggle("dim",b!==btn));hint.textContent="……";
-    let fx=ls.get(key,null);if(!fx||!fx.r){let r=Math.random()*FW.reduce((x,y)=>x+y),i=0;while((r-=FW[i])>=0)i++;fx=FORTUNES[i];ls.set(key,fx)}const f=Object.assign({},fx,{n,d:OB[n][1]});
+    let fx=ls.get(key,null);if(!fx||!fx.r){let r=Math.random()*FW.reduce((x,y)=>x+y),i=0;while((r-=FW[i])>=0)i++;const bs=FORTUNES[i],pool=[bs].concat(bs.alts||[]),pk=pool[Math.floor(Math.random()*pool.length)];fx={r:bs.r,m:pk.m,l:pk.l||bs.l};ls.set(key,fx)}const f=Object.assign({},fx,{n,d:OB[n][1]});
     const g=mkGlass(bi);PIKABAR.setLv(g,0);
     const om=omi.getBoundingClientRect(),br=btn.getBoundingClientRect(),gr=g.getBoundingClientRect();
     const H=br.height,cx0=br.left+br.width/2,cy0=br.top+H/2,s=(gr.left+gr.width/2)>=cx0?1:-1,th=s*105*Math.PI/180;

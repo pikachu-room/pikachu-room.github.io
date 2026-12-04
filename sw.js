@@ -1,4 +1,4 @@
-const C="pika-v16",F=["./","index.html","style.css","app.js","img/counter-full.webp","img/hero-full3.webp","img/bar-dim.webp"];
+const C="pika-v17",F=["./","index.html","style.css","app.js","img/counter-full.webp","img/hero-full3.webp","img/bar-dim.webp"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
