@@ -83,6 +83,7 @@ h1{font-size:25px}h1 small{font-size:11.5px;margin-top:3px}
 #panel[hidden]{display:none!important}
 #refresh{margin-top:0}
 .gimg{display:flex;gap:12px;align-items:center}.gprev{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(247,220,124,.35);background:#211a2c;flex:none}.gbt{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.row.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:5;margin:14px -8px 0;padding:18px 8px 6px;background:linear-gradient(rgba(24,19,32,0),rgba(24,19,32,.96) 38%);border-radius:0 0 14px 14px}
 </style>
 </head>
 <body>
@@ -299,6 +300,7 @@ $("#newsSave").onclick=function(){var clean=news.filter(function(r){return Strin
 
 /* 配信予定 */
 var DW=["日","月","火","水","木","金","土"],sch={};
+document.querySelectorAll('button.btn[id$="Save"]').forEach(function(b){if(b.parentNode&&b.parentNode.classList.contains('row'))b.parentNode.classList.add('stk')});
 var DWN=["日","月","火","水","木","金","土"];
 function isoD(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function monOf(d){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
