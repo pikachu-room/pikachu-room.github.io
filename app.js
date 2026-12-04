@@ -393,7 +393,7 @@ if($("#links")){
   Object.values(CI).forEach(c=>pre("img/"+c[0]+".webp"));
   // 到着側：覆っている状態から抜ける
   let arrive=null;try{arrive=sessionStorage.getItem("cutin");sessionStorage.removeItem("cutin")}catch(e){}
-  if(arrive&&!$("#opening")){const d=build(arrive);if(d){d.classList.add("hold");document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.remove("hold");d.classList.add("out");setTimeout(()=>d.remove(),700)}))}}
+  if(arrive&&!$("#opening")){const d=build(arrive);if(d){d.classList.add("hold");document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.remove("hold");d.classList.add("out");setTimeout(()=>d.remove(),700)}));setTimeout(()=>d.remove(),2500)}}
   // 出発側
   document.addEventListener("click",e=>{
     const l=e.target.closest&&e.target.closest("a[href]");
@@ -406,9 +406,11 @@ if($("#links")){
   function play(k,cb){
     try{sessionStorage.setItem("cutin",k)}catch(_){}
     const d=build(k);document.body.appendChild(d);
-    const go=()=>{requestAnimationFrame(()=>d.classList.add("in"));window.PIKAFX&&PIKAFX.burst(innerWidth/2,innerHeight/2,18);setTimeout(cb,760)};
+    const go=()=>{requestAnimationFrame(()=>d.classList.add("in"));window.PIKAFX&&PIKAFX.burst(innerWidth/2,innerHeight/2,18);setTimeout(cb,760);setTimeout(()=>d.remove(),4500)};
     barOK?go():Promise.race([barP,new Promise(r=>setTimeout(r,900))]).then(go);
   }
+  /* 戻る・進むで復元されたとき、出発側の幕が残って止まらないように */
+  addEventListener("pageshow",e=>{if(!e.persisted)return;document.querySelectorAll("#cutin").forEach(x=>x.remove());try{sessionStorage.removeItem("cutin")}catch(_){}});
   window.PIKACUT={play:(k,cb)=>CI[k]?play(k,cb):cb()};
 })();
 /* 戻るボタン（左下に常時表示・トップでは非表示） */
