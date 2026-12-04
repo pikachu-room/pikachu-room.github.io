@@ -1048,3 +1048,6 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
 .olist li button.o1{border:1.5px solid #b0364a;border-radius:99px;color:#b0364a;font:700 12px "Zen Maru Gothic",sans-serif;padding:4px 12px;flex:none}
 .obtn{flex-direction:column;align-items:flex-start;gap:16px}
 .oclr{margin-top:6px}
+/* ボイスのプレーヤー枠が右にはみ出さないように */
+.voice{grid-template-columns:minmax(0,1fr)}
+.voice>*,.player{min-width:0;max-width:100%}
