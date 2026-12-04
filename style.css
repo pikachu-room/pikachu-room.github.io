@@ -1052,3 +1052,8 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
 .voice{grid-template-columns:minmax(0,1fr)}
 .voice>*,.player{min-width:0;max-width:100%}
 footer .nw{white-space:nowrap}
+.onote{margin:12px 0 0;padding:10px 12px;border-left:3px solid #e8546b;background:rgba(232,84,107,.1);color:#2f2a3a;font-size:13px;font-weight:700;line-height:1.7}
+.olist li{flex-wrap:wrap}
+.olist li span{flex:1 1 calc(100% - 2.4em)}
+.olist li button.o1{margin-left:auto}
+.olist li span{word-break:keep-all;overflow-wrap:anywhere}
