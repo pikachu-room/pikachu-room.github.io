@@ -338,7 +338,9 @@ if($("#ggrid")){
   gv.querySelector(".gv-bg").onclick=gv.querySelector(".gv-x").onclick=closeG;
   gv.querySelector(".gv-p").onclick=()=>go(-1);gv.querySelector(".gv-n").onclick=()=>go(1);
   document.addEventListener("keydown",e=>{if(!gv.classList.contains("on"))return;if(e.key==="Escape")closeG();else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});
-  $("#goods").innerHTML=SITE.goods.map(g=>`<div class="gd"><div class="ph">GOODS</div><div class="b"><b>${esc(g.name)}</b><div class="pr">${esc(g.price)}</div>${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">ショップへ</a>`:`<a href="#" onclick="return false">準備中</a>`}</div></div>`).join("");
+  const GI=ls.get("pika_gimgs",{}),drawGoods=()=>{$("#goods").innerHTML=SITE.goods.map(g=>{const im=g.img&&GI[g.img];return `<div class="gd"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(g.name)}" style="width:100%;height:100%;object-fit:cover">`:"GOODS"}</div><div class="b"><b>${esc(g.name)}</b><div class="pr">${esc(g.price)}</div>${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">ショップへ</a>`:`<a href="#" onclick="return false">準備中</a>`}</div></div>`}).join("")};
+  drawGoods();
+  if(SITE.goods.some(g=>g.img))window.pikaRpc("pika_gimg_get").then(d=>{if(d&&JSON.stringify(d)!==JSON.stringify(GI)){Object.keys(GI).forEach(k=>delete GI[k]);Object.assign(GI,d);ls.set("pika_gimgs",d);drawGoods()}}).catch(()=>{});
 }
 /* ===== OMIKUJI / STAMP ===== */
 if($("#omi")){
