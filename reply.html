@@ -20,8 +20,8 @@ label{display:block;font-weight:700;font-size:13px;color:var(--y);letter-spacing
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(31,27,41,.8);border:1.5px solid rgba(247,220,124,.35);border-radius:14px;padding:12px 14px;resize:vertical;line-height:1.6}
 textarea:focus,input:focus{outline:none;border-color:var(--y);box-shadow:0 0 0 3px rgba(247,220,124,.2)}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
-.sw{display:flex;gap:10px}
-.sw button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw{display:flex;gap:12px;flex-wrap:wrap}.sc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.sw button{width:46px;height:46px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ink),0 0 12px rgba(255,255,255,.5)}
 .btn{flex:1;min-width:140px;padding:14px 18px;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:15px;letter-spacing:.1em;color:var(--ink);cursor:pointer;background:linear-gradient(90deg,var(--y),#ffb55f 60%,var(--r))}
 .btn.s{background:transparent;color:var(--y);border:1.5px solid var(--y)}
@@ -43,7 +43,7 @@ canvas{width:100%;height:auto;display:block}
 <textarea id="rep" rows="3" placeholder="お返事を入力">ありがとう！いっぱい歌うね⚡️</textarea>
 <label>上の見出し</label>
 <input type="text" id="tag" value="匿名メッセージ" maxlength="14">
-<label>カラー</label>
+<label>カラー（タップで切り替え）</label>
 <div class="sw" id="sw"></div>
 
 <div class="row" style="margin-top:18px">
@@ -61,15 +61,17 @@ const HOST="pikachu-room.github.io", NAME="ぴかちゅー", FOOT="ぴかちゅ�
 const THEMES=[
  {n:"ネオン",bg:["#2f2a3a","#3a1f30"],dot:"rgba(247,220,124,.14)",pill:"#e8546b",pillT:"#fff",card:"#fff6dc",cardT:"#2f2a3a",cardEdge:"#f7dc7c",rep:["#f7dc7c","#ffb55f"],repT:"#2f2a3a",foot:"#f7dc7c",nameT:"#f7dc7c"},
  {n:"レッド",bg:["#3a1f30","#5a2338"],dot:"rgba(255,255,255,.1)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#fff6dc",cardT:"#2f2a3a",cardEdge:"#e8546b",rep:["#e8546b","#ff7f8f"],repT:"#fff",foot:"#fff6dc",nameT:"#fff6dc"},
+ {n:"ブルー",bg:["#1d2b4a","#2f4a7a"],dot:"rgba(255,255,255,.12)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#f1f6ff",cardT:"#1d2b4a",cardEdge:"#8fb4ff",rep:["#e8546b","#ff8aa0"],repT:"#fff",foot:"#dce8ff",nameT:"#dce8ff"},
+ {n:"ホワイト",bg:["#fff6dc","#ffe9b8"],dot:"rgba(232,84,107,.14)",pill:"#e8546b",pillT:"#fff",card:"#ffffff",cardT:"#2f2a3a",cardEdge:"#e8546b",rep:["#f7dc7c","#ffb55f"],repT:"#2f2a3a",foot:"#2f2a3a",nameT:"#2f2a3a"},
  {n:"ミッドナイト",bg:["#1f1b29","#2f2a3a"],dot:"rgba(247,220,124,.1)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#2f2a3a",cardT:"#fff6dc",cardEdge:"#f7dc7c",rep:["#e8546b","#f7dc7c"],repT:"#2f2a3a",foot:"#f7dc7c",nameT:"#f7dc7c"}
 ];
-let th=0;
+let th=0;try{th=Math.min(THEMES.length-1,+localStorage.getItem("rth")||0)}catch(_){}
 const $=s=>document.querySelector(s), cv=$("#cv"), cx=cv.getContext("2d");
 const av=new Image(); av.src="img/icon-v2-192.png"; let avOk=false; av.onload=()=>{avOk=true;draw()};
 
 const sw=$("#sw");
-THEMES.forEach((t,i)=>{const b=document.createElement("button");b.title=t.n;b.style.background=`linear-gradient(135deg,${t.bg[0]} 45%,${t.pill} 45%)`;b.onclick=()=>{th=i;sync();draw()};sw.appendChild(b)});
-const sync=()=>[...sw.children].forEach((b,i)=>b.classList.toggle("on",i===th));sync();
+THEMES.forEach((t,i)=>{const w=document.createElement("div");w.className="sc";const b=document.createElement("button");b.title=t.n;const l=document.createElement("span");l.textContent=t.n;w.append(b,l);b.style.background=`linear-gradient(135deg,${t.bg[0]} 45%,${t.pill} 45%)`;b.onclick=()=>{th=i;try{localStorage.setItem("rth",i)}catch(_){}sync();draw()};sw.appendChild(w)});
+const sync=()=>[...sw.children].forEach((w,i)=>w.firstChild.classList.toggle("on",i===th));sync();
 
 const NOHEAD="。、，．！？!?）」』】〕ーぁぃぅぇぉっゃゅょァィゥェォッャュョ…,.)";
 function wrap(text,font,maxW){
