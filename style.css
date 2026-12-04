@@ -1051,3 +1051,4 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
 /* ボイスのプレーヤー枠が右にはみ出さないように */
 .voice{grid-template-columns:minmax(0,1fr)}
 .voice>*,.player{min-width:0;max-width:100%}
+footer .nw{white-space:nowrap}
