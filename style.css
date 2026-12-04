@@ -1057,3 +1057,8 @@ footer .nw{white-space:nowrap}
 .olist li span{flex:1 1 calc(100% - 2.4em)}
 .olist li button.o1{margin-left:auto}
 .olist li span{word-break:keep-all;overflow-wrap:anywhere}
+/* ページ移動の軽量化：稲妻ごとの重い光彩フィルターをやめ、全体に1回だけかける */
+.ci-el path,.ci-el .e3,.ci-el .e4{filter:none}
+.ci-el{filter:drop-shadow(0 0 5px rgba(247,220,124,.85))}
+.ci-band{will-change:transform;backface-visibility:hidden}
+.ci-art img{will-change:transform}

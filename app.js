@@ -390,6 +390,8 @@ if($("#links")){
   const keep=[];let barOK=false;
   const pre=src=>new Promise(r=>{const i=new Image();keep.push(i);i.onload=i.onerror=()=>r();i.src=src;i.decode&&i.decode().then(r,r)});
   const barP=pre("img/counter-full.webp").then(()=>{barOK=true});
+  /* 他のページを先に読み込んでおく（移動の待ち時間を減らす） */
+  (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>{try{Object.keys(CI).forEach(k=>{if(k===cur)return;const l=document.createElement("link");l.rel="prefetch";l.href=k;document.head.appendChild(l)})}catch(_){}});
   Object.values(CI).forEach(c=>pre("img/"+c[0]+".webp"));
   // 到着側：覆っている状態から抜ける
   let arrive=null;try{arrive=sessionStorage.getItem("cutin");sessionStorage.removeItem("cutin")}catch(e){}
