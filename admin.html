@@ -19,7 +19,7 @@ h1 small{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;c
 h2{font-size:15px;color:var(--y);letter-spacing:.08em;margin:6px 0 10px}
 .card{background:rgba(24,19,32,.82);border:1.5px solid rgba(247,220,124,.4);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 0 18px rgba(247,220,124,.12),inset 0 0 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 label{display:block;font-weight:700;font-size:13px;color:var(--y);margin:12px 0 6px}
-input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(20,16,28,.8);border:1.5px solid rgba(247,220,124,.35);border-radius:12px;padding:11px 12px;line-height:1.5}
+input,textarea,select{width:100%;max-width:100%;min-width:0;box-sizing:border-box;-webkit-appearance:none;appearance:none;font:inherit;font-size:16px;color:var(--txt);background:rgba(20,16,28,.8);border:1.5px solid rgba(247,220,124,.35);border-radius:12px;padding:11px 12px;line-height:1.5}
 textarea{resize:vertical}
 input:focus,textarea:focus{outline:none;border-color:var(--y)}
 .btn{display:inline-block;padding:12px 22px;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:14px;color:var(--ink);background:linear-gradient(90deg,var(--y),#ffb55f 60%,var(--r));cursor:pointer;text-decoration:none}
@@ -55,10 +55,16 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 .opt img{width:100%;height:120px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:6px}
 .g3{display:grid;grid-template-columns:90px 1fr;gap:8px}
 .g4{display:grid;grid-template-columns:86px 78px 1fr;gap:8px}
-.dow{display:grid;grid-template-columns:26px 1fr 1.2fr 1fr;gap:6px;align-items:center;margin-top:8px}
+.dow{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin-top:10px;padding:12px;border:1px solid rgba(247,220,124,.25);border-radius:14px;background:rgba(20,16,28,.7)}
+.dow b{grid-row:span 3;font-size:18px}
 .dow b{color:var(--y);text-align:center}
-.dow input{padding:8px;font-size:14px}
-.nrow{background:rgba(20,16,28,.7);border:1px solid rgba(247,220,124,.25);border-radius:14px;padding:10px;margin-top:10px}
+.dow input{padding:10px 12px;font-size:16px}
+input[type=date]{display:block;min-height:46px;text-align:left}
+input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2>div{min-width:0}
+.nrow label:first-child,.g2 label{margin-top:0}
+.nrow{overflow:hidden;padding:14px;background:rgba(20,16,28,.7);border:1px solid rgba(247,220,124,.25);border-radius:14px;padding:10px;margin-top:10px}
 .sheet{position:fixed;inset:0;z-index:50;background:#140f1a;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px);-webkit-overflow-scrolling:touch}
 .sbox{max-width:620px;margin:0 auto}
 .rsw{display:flex;gap:12px;flex-wrap:wrap}.rsw .sc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
@@ -84,7 +90,7 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
     <button type="button" data-t="hero"><span class="ic">★</span><span class="lb">トップ画像</span><span class="st">表示の切替</span><img class="bt" src="img/bt-2.webp" alt=""></button>
     <button type="button" data-t="news"><span class="ic">✦</span><span class="lb">お知らせ</span><span class="st">NEWSの編集</span><img class="bt" src="img/bt-3.webp" alt=""></button>
     <button type="button" data-t="sch"><span class="ic">◷</span><span class="lb">配信予定</span><span class="st">曜日ごと</span><img class="bt" src="img/bx-0.webp" alt=""></button>
-    <button type="button" data-t="schimg"><span class="ic">▣</span><span class="lb">予定表の画像</span><span class="st">X用の画像</span><img class="bt" src="img/bt-4.webp" alt=""></button>
+    <button type="button" data-t="schimg"><span class="ic">▣</span><span class="lb">予定画像</span><span class="st">X用の画像</span><img class="bt" src="img/bt-4.webp" alt=""></button>
     <button type="button" data-t="evt"><span class="ic">♛</span><span class="lb">ライブ予定</span><span class="st">イベント情報</span><img class="bt" src="img/bt-5.webp" alt=""></button>
     <button type="button" data-t="car"><span class="ic">❖</span><span class="lb">経歴</span><span class="st">出演・活動歴</span><img class="bt" src="img/bt-6.webp" alt=""></button>
     <button type="button" data-t="txt"><span class="ic">✎</span><span class="lb">紹介文</span><span class="st">キャッチ文</span><img class="bt" src="img/bx-2.webp" alt=""></button>
@@ -100,14 +106,14 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
   </div>
 
   <div id="v-hero" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">ホームの見せ方を選んで「保存」を押すと、みんなのサイトに反映されます。</p>
+    <p style="font-size:13px;line-height:1.8">ホームの見せ方を選んで、<br>「保存」を押してください。</p>
     <div class="opt" id="heroOpt">
       <button data-v="chara" type="button"><img src="img/hero-full3.webp" alt="">立ち絵</button>
-      <button data-v="art" type="button"><img src="img/hero-art.webp" alt="">イラスト背景</button>
+      <button data-v="art" type="button"><img src="img/hero-art.webp" alt="">イラスト</button>
       <button data-v="custom" type="button"><img id="heroPrev" src="img/hero-art.webp" alt="" style="opacity:.55">好きな画像</button>
     </div>
     <div id="heroUp" hidden style="margin-top:4px">
-      <p style="font-size:13px;line-height:1.8;margin-bottom:8px">トップに使う画像を選んでください。大きい画像は自動で小さくします。</p>
+      <p style="font-size:13px;line-height:1.8;margin-bottom:8px">トップに使う画像を選びます。<br>大きい画像は自動で小さくします。</p>
       <input id="heroFile" type="file" accept="image/*">
       <p class="msg" id="heroImgMsg"></p>
     </div>
@@ -116,7 +122,7 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
   </div>
 
   <div id="v-news" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">トップの「お知らせ」です。上から順に表示されます。</p>
+    <p style="font-size:13px;line-height:1.8">トップの「お知らせ」です。<br>上から順に表示されます。</p>
     <div id="newsRows"></div>
     <div class="row"><button class="btn s sm" id="newsAdd" type="button">＋ 1つ足す</button></div>
     <div class="row"><button class="btn" id="newsSave" type="button">保存</button></div>
@@ -124,23 +130,23 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
   </div>
 
   <div id="v-sch" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">曜日ごとの配信予定です。空にした曜日はお休みになります。</p>
+    <p style="font-size:13px;line-height:1.8">曜日ごとの配信予定です。<br>空にした曜日はお休みです。</p>
     <div id="schRows"></div>
-    <label>注意書き</label><input id="schNote" type="text">
+    <label>注意書き</label><textarea id="schNote" rows="2"></textarea>
     <div class="row"><button class="btn" id="schSave" type="button">保存</button></div>
     <p class="msg" id="schMsg"></p>
   </div>
 
 
   <div id="v-schimg" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">「配信予定」の内容から、X用の予定表の画像をつくります。予定を変えたいときは、先に「配信予定」を保存してください。</p>
+    <p style="font-size:13px;line-height:1.8">「配信予定」の内容から、<br>X用の予定表の画像をつくります。<br>予定を変えるときは、先に<br>「配信予定」を保存してください。</p>
     <label>見出し</label><input id="siTitle" type="text" value="今週の配信予定">
     <div class="row"><button class="btn" id="siSave" type="button">画像を保存</button><button class="btn s" id="siRedraw" type="button">最新の予定で作り直す</button></div>
     <div style="margin-top:14px;border-radius:14px;overflow:hidden;line-height:0"><canvas id="siCv" style="width:100%;height:auto;display:block"></canvas></div>
   </div>
 
   <div id="v-evt" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">「ライブ・イベント情報」です。日付の古い順に、スケジュールのページに出ます。</p>
+    <p style="font-size:13px;line-height:1.8">ライブ・イベント情報です。<br>日付の古い順に表示されます。</p>
     <div id="evtRows"></div>
     <div class="row"><button class="btn s sm" id="evtAdd" type="button">＋ 1つ足す</button></div>
     <div class="row"><button class="btn" id="evtSave" type="button">保存</button></div>
@@ -148,7 +154,7 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
   </div>
 
   <div id="v-car" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">プロフィールの「経歴」です。上から順に表示されます。</p>
+    <p style="font-size:13px;line-height:1.8">プロフィールの「経歴」です。<br>上から順に表示されます。</p>
     <div id="carRows"></div>
     <div class="row"><button class="btn s sm" id="carAdd" type="button">＋ 1つ足す</button></div>
     <div class="row"><button class="btn" id="carSave" type="button">保存</button></div>
@@ -200,7 +206,7 @@ if(pass)start();else $("#keyView").hidden=false;
 
 /* タイル */
 var ALLV=["msg","hero","news","sch","schimg","evt","car","txt"];
-var TT={msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定表の画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
+var TT={msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
 function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];ALLV.forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
   if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar()}
 $("#panel").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(b)open_(b.dataset.t)});
@@ -239,7 +245,7 @@ $("#heroSave").onclick=function(){
 /* お知らせ */
 var news=[];
 function drawNews(){news=(val("news")||[]).map(function(r){return r.slice()});renderNews()}
-function renderNews(){$("#newsRows").innerHTML=news.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g4"><input data-f="0" value="'+esc(r[0])+'" placeholder="2026.12.01"><input data-f="1" value="'+esc(r[1])+'" placeholder="INFO"><input data-f="2" value="'+esc(r[2])+'" placeholder="お知らせの文"></div><div class="row" style="margin-top:8px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">お知らせはありません。</p>'}
+function renderNews(){$("#newsRows").innerHTML=news.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g2"><div><label>日付</label><input data-f="0" value="'+esc(r[0])+'" placeholder="2026.12.01"></div><div><label>ラベル</label><input data-f="1" value="'+esc(r[1])+'" placeholder="INFO"></div></div><label>お知らせの文</label><textarea data-f="2" rows="3" placeholder="お知らせの文">'+esc(r[2])+'</textarea><div class="row" style="margin-top:12px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">お知らせはありません。</p>'}
 $("#newsRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;news[+i.dataset.i][+e.target.dataset.f]=e.target.value});
 $("#newsRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;news.splice(+b.dataset.del,1);renderNews()});
 $("#newsAdd").onclick=function(){var d=new Date();news.unshift([d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2),"INFO",""]);renderNews()};
@@ -265,7 +271,7 @@ $("#evtSave").onclick=function(){var c=evs.filter(function(r){return r[0]&&Strin
 /* 経歴 */
 var car=[];
 function drawCar(){car=(val("career")||[]).map(function(r){return r.slice()});renderCar()}
-function renderCar(){$("#carRows").innerHTML=car.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g3"><input data-f="0" value="'+esc(r[0])+'" placeholder="2026"><input data-f="1" value="'+esc(r[1])+'" placeholder="配信 / 歌 / 役者・声優"></div><input data-f="2" style="margin-top:8px" value="'+esc(r[2])+'" placeholder="内容"><div class="row" style="margin-top:8px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">経歴はありません。</p>'}
+function renderCar(){$("#carRows").innerHTML=car.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g2"><div><label>年</label><input data-f="0" value="'+esc(r[0])+'" placeholder="2026"></div><div><label>ジャンル</label><input data-f="1" value="'+esc(r[1])+'" placeholder="配信 / 歌 / 役者・声優"></div></div><label>内容</label><textarea data-f="2" rows="2" placeholder="内容">'+esc(r[2])+'</textarea><div class="row" style="margin-top:12px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">経歴はありません。</p>'}
 $("#carRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;car[+i.dataset.i][+e.target.dataset.f]=e.target.value});
 $("#carRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;car.splice(+b.dataset.del,1);renderCar()});
 $("#carAdd").onclick=function(){car.push([String(new Date().getFullYear()),"",""]);renderCar()};
