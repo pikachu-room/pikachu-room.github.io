@@ -4,51 +4,188 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>管理画面 | ぴかちゅー</title>
+<title>ぴかちゅー管理 | HP更新ページ</title>
 <meta name="theme-color" content="#2f2a3a"><meta name="color-scheme" content="dark">
-<link rel="icon" href="img/icon-v2-192.png">
+<link rel="icon" href="img/icon-v2-192.png"><link rel="apple-touch-icon" href="img/icon-v2-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{--y:#f7dc7c;--r:#e8546b;--ink:#2f2a3a;--txt:#fff6dc}
-body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:var(--txt);background:linear-gradient(165deg,#2f2a3a,#241f30 40%,#3a1f30);min-height:100vh;padding:22px 18px 60px}
-.w{max-width:620px;margin:0 auto}
-h1{font-family:Oswald,sans-serif;color:var(--y);font-size:30px;letter-spacing:.06em;text-shadow:2px 2px 0 var(--r)}
-.sub{font-size:13px;margin:6px 0 22px;opacity:.85}
-.card{background:rgba(31,27,41,.8);border:1.5px solid rgba(247,220,124,.3);border-radius:18px;padding:18px;margin-bottom:16px}
-h2{font-size:15px;color:var(--y);letter-spacing:.1em;margin-bottom:6px}
-p{font-size:13px;line-height:1.8;opacity:.9}
-.go{display:flex;align-items:center;justify-content:space-between;color:inherit;text-decoration:none}
-.go b{font-size:16px}.go span{color:var(--y);font-size:20px}
-.opt{display:flex;gap:12px;margin:14px 0}
+body{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:var(--txt);background:linear-gradient(165deg,#2f2a3a,#241f30 40%,#3a1f30);min-height:100vh;padding:22px 16px 70px}
+main{max-width:640px;margin:0 auto}
+h1{font-family:Oswald,"Zen Maru Gothic",sans-serif;color:var(--y);font-size:28px;letter-spacing:.05em;text-shadow:2px 2px 0 var(--r);line-height:1.25}
+h1 small{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;color:var(--txt);text-shadow:none;letter-spacing:.04em;margin-top:6px;opacity:.9}
+h2{font-size:15px;color:var(--y);letter-spacing:.08em;margin:6px 0 10px}
+.card{background:rgba(31,27,41,.85);border:1.5px solid rgba(247,220,124,.3);border-radius:18px;padding:18px;margin:18px 0}
+label{display:block;font-weight:700;font-size:13px;color:var(--y);margin:12px 0 6px}
+input,textarea,select{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(20,16,28,.8);border:1.5px solid rgba(247,220,124,.35);border-radius:12px;padding:11px 12px;line-height:1.5}
+textarea{resize:vertical}
+input:focus,textarea:focus{outline:none;border-color:var(--y)}
+.btn{display:inline-block;padding:12px 22px;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:14px;color:var(--ink);background:linear-gradient(90deg,var(--y),#ffb55f 60%,var(--r));cursor:pointer;text-decoration:none}
+.btn.s{background:transparent;color:var(--y);border:1.5px solid var(--y)}
+.btn.d{background:transparent;color:#ff9aab;border:1.5px solid #ff9aab}
+.btn.sm{padding:8px 14px;font-size:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.msg{font-size:13px;min-height:1.4em;margin-top:10px}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.panel button,.panel a{position:relative;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;text-decoration:none;color:var(--txt);font:inherit;background:rgba(31,27,41,.85);border:1.5px solid rgba(247,220,124,.35);border-radius:18px;padding:16px 14px;min-height:104px;cursor:pointer}
+.panel .ic{font-size:26px;color:var(--y);line-height:1}
+.panel .lb{font-weight:900;font-size:16px;margin-top:6px}
+.panel .st{font-size:11px;opacity:.8;line-height:1.5}
+.panel .n{position:absolute;top:10px;right:12px;background:var(--r);color:#fff;font-weight:900;font-size:12px;border-radius:99px;padding:2px 9px}
+.back{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.back button{background:transparent;border:1.5px solid var(--y);color:var(--y);border-radius:99px;padding:8px 16px;font:inherit;font-weight:900;cursor:pointer}
+.back b{font-size:17px}
+ul.l{list-style:none}
+ul.l li{background:rgba(20,16,28,.7);border:1px solid rgba(247,220,124,.25);border-radius:14px;padding:12px;margin-top:10px}
+ul.l li.new{border-color:var(--r)}
+ul.l .body{white-space:pre-wrap;word-break:break-word;line-height:1.7;font-size:15px}
+ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
+.empty{opacity:.7;font-size:13px;padding:10px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tg{width:56px;height:30px;border-radius:99px;border:0;background:#555;position:relative;cursor:pointer;flex:none}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.tg[aria-checked=true]{background:var(--r)}.tg[aria-checked=true]::after{left:29px}
+.opt{display:flex;gap:12px;margin:12px 0}
 .opt button{flex:1;border:2px solid transparent;border-radius:14px;background:rgba(255,255,255,.06);color:var(--txt);font:inherit;font-weight:700;padding:8px;cursor:pointer}
 .opt button.on{border-color:var(--y);background:rgba(247,220,124,.14)}
 .opt img{width:100%;height:120px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:6px}
-.btn{display:inline-block;padding:12px 22px;border:0;border-radius:99px;font:inherit;font-weight:900;color:var(--ink);background:linear-gradient(90deg,var(--y),#ffb55f 60%,var(--r));text-decoration:none;cursor:pointer;font-size:14px}
-.warn{font-size:12px;opacity:.75;margin-top:12px;line-height:1.8}
+.g3{display:grid;grid-template-columns:90px 1fr;gap:8px}
+.g4{display:grid;grid-template-columns:86px 78px 1fr;gap:8px}
+.dow{display:grid;grid-template-columns:26px 1fr 1.2fr 1fr;gap:6px;align-items:center;margin-top:8px}
+.dow b{color:var(--y);text-align:center}
+.dow input{padding:8px;font-size:14px}
+.nrow{background:rgba(20,16,28,.7);border:1px solid rgba(247,220,124,.25);border-radius:14px;padding:10px;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="w">
-<h1>ADMIN</h1>
-<p class="sub">ぴかちゅー OFFICIAL 管理画面</p>
+<main>
+<h1>ぴかちゅー管理<small>HP更新ページ ｜ ここから内容を更新できます</small></h1>
 
-<a class="card go" href="reply.html"><div><b>お返事画像メーカー</b><p>メッセージとお返事から、X用の画像を作る</p></div><span>›</span></a>
+<section id="keyView" class="card" hidden>
+  <label for="key">合言葉を入れてください</label>
+  <input id="key" type="password" autocomplete="current-password" placeholder="xxxx-xxxx-xxxx-xxxx">
+  <div class="row"><button class="btn" id="saveKey" type="button">はじめる</button></div>
+  <p class="msg" id="keyMsg"></p>
+</section>
 
-<div class="card">
-<h2>トップ画像</h2>
-<p>ホームの見せ方を選んで、下のボタンで確認できます。</p>
-<div class="opt" id="opt">
-<button data-v="chara"><img src="img/hero-full3.webp" alt="">立ち絵</button>
-<button data-v="art"><img src="img/hero-art.webp" alt="">イラスト背景</button>
-</div>
-<a class="btn" href="index.html">この設定でホームを見る</a>
-<p class="warn">この選択は、いま使っているこの端末だけに反映されます。みんなに見える公開サイトの切り替えは、まだこの画面からはできません（サイト側の設定を書き換える形です）。</p>
-</div>
-</div>
+<section id="mainView" hidden>
+  <div class="panel" id="panel">
+    <button type="button" data-t="msg"><span class="ic">✉</span><span class="lb">メッセージ</span><span class="n" id="msgN" hidden>0</span><span class="st">届いた匿名メッセージ</span></button>
+    <a href="reply.html"><span class="ic">✿</span><span class="lb">お返事画像</span><span class="st">X用の画像をつくる</span></a>
+    <button type="button" data-t="hero"><span class="ic">★</span><span class="lb">トップ画像</span><span class="st">立ち絵／イラスト背景</span></button>
+    <button type="button" data-t="news"><span class="ic">✦</span><span class="lb">お知らせ</span><span class="st">NEWSを書き換える</span></button>
+    <button type="button" data-t="sch"><span class="ic">◷</span><span class="lb">配信予定</span><span class="st">曜日ごとの予定</span></button>
+    <button type="button" data-t="txt"><span class="ic">✎</span><span class="lb">自己紹介の文</span><span class="st">トップのキャッチ文</span></button>
+  </div>
+  <div class="back" id="back" hidden><button type="button" id="backBtn">‹ もどる</button><b id="backT"></b></div>
+
+  <div id="v-msg" class="card" hidden>
+    <div class="sw"><div>メッセージ受付<br><small id="mOpenT" style="opacity:.75">読み込み中…</small></div><button class="tg" id="mTg" role="switch" aria-checked="true" aria-label="メッセージ受付" type="button"></button></div>
+    <p class="msg" id="mMsg"></p>
+    <h2 style="margin-top:14px">届いたメッセージ（新しい順）</h2>
+    <ul class="l" id="mList"><li class="empty">読み込み中…</li></ul>
+    <div class="row"><button class="btn s sm" id="mReload" type="button">最新にする</button></div>
+  </div>
+
+  <div id="v-hero" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">ホームの見せ方を選んで「保存」を押すと、みんなのサイトに反映されます。</p>
+    <div class="opt" id="heroOpt">
+      <button data-v="chara" type="button"><img src="img/hero-full3.webp" alt="">立ち絵</button>
+      <button data-v="art" type="button"><img src="img/hero-art.webp" alt="">イラスト背景</button>
+    </div>
+    <div class="row"><button class="btn" id="heroSave" type="button">保存</button><a class="btn s" href="index.html">ホームを見る</a></div>
+    <p class="msg" id="heroMsg"></p>
+  </div>
+
+  <div id="v-news" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">トップの「お知らせ」です。上から順に表示されます。</p>
+    <div id="newsRows"></div>
+    <div class="row"><button class="btn s sm" id="newsAdd" type="button">＋ 1つ足す</button></div>
+    <div class="row"><button class="btn" id="newsSave" type="button">保存</button></div>
+    <p class="msg" id="newsMsg"></p>
+  </div>
+
+  <div id="v-sch" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">曜日ごとの配信予定です。空にした曜日はお休みになります。</p>
+    <div id="schRows"></div>
+    <label>注意書き</label><input id="schNote" type="text">
+    <div class="row"><button class="btn" id="schSave" type="button">保存</button></div>
+    <p class="msg" id="schMsg"></p>
+  </div>
+
+  <div id="v-txt" class="card" hidden>
+    <label>キャッチ（一言）</label><input id="tCatch" type="text">
+    <label>紹介文</label><textarea id="tLead" rows="4"></textarea>
+    <div class="row"><button class="btn" id="txtSave" type="button">保存</button></div>
+    <p class="msg" id="txtMsg"></p>
+  </div>
+</section>
+</main>
+
 <script>
-const o=document.getElementById("opt");let cur="chara";try{cur=localStorage.getItem("heroPreview")||"chara"}catch(_){}
-const sync=()=>[...o.children].forEach(b=>b.classList.toggle("on",b.dataset.v===cur));sync();
-o.onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=b.dataset.v;try{localStorage.setItem("heroPreview",cur)}catch(_){}sync()};
+(function(){
+var SB="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
+var $=function(s){return document.querySelector(s)},pass="",cur={};
+try{pass=localStorage.getItem("pika_admin_key")||""}catch(e){}
+function rpc(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error(t)})})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function say(id,t){$(id).textContent=t}
+var DEF={heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{1:{time:"22:00〜",title:"雑談配信",place:"Mirrativ"},3:{time:"22:00〜",title:"歌枠",place:"Mirrativ"},5:{time:"21:30〜",title:"ゲーム配信",place:"Mirrativ"},6:{time:"20:00〜",title:"ライブ配信",place:"TikTok"}},scheduleNote:"※予定は変更になることがあります。最新情報はXでお知らせします。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
+function load(){return rpc("pika_texts_admin",{p_pass:pass,p_action:"get"}).then(function(d){cur=d||{};return cur})}
+function save(patch,out){var n=Object.assign({},cur,patch);return rpc("pika_texts_admin",{p_pass:pass,p_action:"save",p_data:n}).then(function(d){cur=d||n;try{localStorage.setItem("ptexts",JSON.stringify(cur))}catch(e){}say(out,"保存しました。みんなのサイトに反映されます。")}).catch(function(){say(out,"保存できませんでした。もう一度お試しください。")})}
+function val(k){return cur[k]!==undefined&&cur[k]!==null&&cur[k]!==""?cur[k]:DEF[k]}
+
+/* ログイン */
+function start(){rpc("pika_texts_admin",{p_pass:pass,p_action:"get"}).then(function(d){cur=d||{};$("#keyView").hidden=true;$("#mainView").hidden=false;try{localStorage.setItem("pika_admin_key",pass)}catch(e){}countMsg()}).catch(function(e){$("#mainView").hidden=true;$("#keyView").hidden=false;if(/auth/.test(String(e&&e.message))){say("#keyMsg","合言葉が違うようです。");pass="";try{localStorage.removeItem("pika_admin_key")}catch(_){}}else{say("#keyMsg","つながりませんでした。通信を確認して、もう一度お試しください。")}})}
+$("#saveKey").onclick=function(){pass=$("#key").value.trim();if(!pass){say("#keyMsg","合言葉を入れてください。");return}say("#keyMsg","確認しています…");start()};
+$("#key").addEventListener("keydown",function(e){if(e.key==="Enter")$("#saveKey").click()});
+if(pass)start();else $("#keyView").hidden=false;
+
+/* タイル */
+var TT={msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",txt:"自己紹介の文"};
+function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];["msg","hero","news","sch","txt"].forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
+  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt()}
+$("#panel").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(b)open_(b.dataset.t)});
+$("#backBtn").onclick=function(){$("#panel").hidden=false;$("#back").hidden=true;["msg","hero","news","sch","txt"].forEach(function(k){$("#v-"+k).hidden=true});countMsg()};
+
+/* メッセージ */
+function countMsg(){rpc("pika_msg_admin",{p_pass:pass,p_action:"list"}).then(function(o){var n=(o.items||[]).filter(function(x){return!x.read}).length,el=$("#msgN");el.hidden=!n;el.textContent=n}).catch(function(){})}
+function setOpen(o){$("#mTg").setAttribute("aria-checked",o?"true":"false");$("#mOpenT").textContent=o?"受け付けています":"お休み中（送れません）"}
+function fmt(t){var d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function loadMsg(){rpc("pika_msg_admin",{p_pass:pass,p_action:"list"}).then(function(o){setOpen(o.open);var it=o.items||[];$("#mList").innerHTML=it.length?it.map(function(x){return '<li class="'+(x.read?"":"new")+'" data-id="'+x.id+'"><div class="body">'+esc(x.body)+'</div><div class="at">'+fmt(x.at)+(x.read?"":" ・ 未読")+'</div><div class="row" style="margin-top:10px"><a class="btn sm" href="reply.html?m='+encodeURIComponent(x.body)+'">お返事画像にする</a><button class="btn s sm" data-a="read" data-v="'+(x.read?"0":"1")+'" type="button">'+(x.read?"未読にする":"既読にする")+'</button><button class="btn d sm" data-a="del" type="button">消す</button></div></li>'}).join(""):'<li class="empty">まだメッセージはありません。</li>'}).catch(function(){$("#mList").innerHTML='<li class="empty">読み込めませんでした。</li>'})}
+$("#mReload").onclick=loadMsg;
+$("#mTg").onclick=function(){var next=$("#mTg").getAttribute("aria-checked")!=="true";rpc("pika_msg_admin",{p_pass:pass,p_action:"open",p_value:next}).then(function(o){setOpen(o.open)}).catch(function(){say("#mMsg","切り替えられませんでした。")})};
+$("#mList").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var li=b.closest("li"),id=+li.dataset.id;
+  if(b.dataset.a==="del"){if(!confirm("このメッセージを消します。元に戻せません。よろしいですか？"))return;rpc("pika_msg_admin",{p_pass:pass,p_action:"delete",p_id:id}).then(loadMsg)}
+  else rpc("pika_msg_admin",{p_pass:pass,p_action:"read",p_id:id,p_value:b.dataset.v==="1"}).then(loadMsg)});
+
+/* トップ画像 */
+var hv="chara";
+function drawHero(){hv=val("heroStyle");syncHero()}
+function syncHero(){[].forEach.call($("#heroOpt").children,function(b){b.classList.toggle("on",b.dataset.v===hv)})}
+$("#heroOpt").onclick=function(e){var b=e.target.closest("button");if(!b)return;hv=b.dataset.v;syncHero()};
+$("#heroSave").onclick=function(){say("#heroMsg","保存しています…");save({heroStyle:hv},"#heroMsg")};
+
+/* お知らせ */
+var news=[];
+function drawNews(){news=(val("news")||[]).map(function(r){return r.slice()});renderNews()}
+function renderNews(){$("#newsRows").innerHTML=news.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g4"><input data-f="0" value="'+esc(r[0])+'" placeholder="2026.12.01"><input data-f="1" value="'+esc(r[1])+'" placeholder="INFO"><input data-f="2" value="'+esc(r[2])+'" placeholder="お知らせの文"></div><div class="row" style="margin-top:8px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">お知らせはありません。</p>'}
+$("#newsRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;news[+i.dataset.i][+e.target.dataset.f]=e.target.value});
+$("#newsRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;news.splice(+b.dataset.del,1);renderNews()});
+$("#newsAdd").onclick=function(){var d=new Date();news.unshift([d.getFullYear()+"."+("0"+(d.getMonth()+1)).slice(-2)+"."+("0"+d.getDate()).slice(-2),"INFO",""]);renderNews()};
+$("#newsSave").onclick=function(){var clean=news.filter(function(r){return String(r[2]).trim()});say("#newsMsg","保存しています…");save({news:clean},"#newsMsg")};
+
+/* 配信予定 */
+var DW=["日","月","火","水","木","金","土"],sch={};
+function drawSch(){sch=JSON.parse(JSON.stringify(val("schedule")||{}));$("#schNote").value=val("scheduleNote")||"";
+  $("#schRows").innerHTML=[1,2,3,4,5,6,0].map(function(d){var s=sch[d]||{};return '<div class="dow" data-d="'+d+'"><b>'+DW[d]+'</b><input data-f="time" value="'+esc(s.time||"")+'" placeholder="22:00〜"><input data-f="title" value="'+esc(s.title||"")+'" placeholder="雑談配信"><input data-f="place" value="'+esc(s.place||"")+'" placeholder="Mirrativ"></div>'}).join("")}
+$("#schRows").addEventListener("input",function(e){var r=e.target.closest(".dow");if(!r)return;var d=r.dataset.d;sch[d]=sch[d]||{time:"",title:"",place:""};sch[d][e.target.dataset.f]=e.target.value});
+$("#schSave").onclick=function(){var o={};Object.keys(sch).forEach(function(d){var s=sch[d];if(s&&String(s.title||"").trim())o[d]={time:s.time||"",title:s.title,place:s.place||""}});say("#schMsg","保存しています…");save({schedule:o,scheduleNote:$("#schNote").value},"#schMsg")};
+
+/* 自己紹介の文 */
+function drawTxt(){$("#tCatch").value=val("catch");$("#tLead").value=val("lead2")}
+$("#txtSave").onclick=function(){say("#txtMsg","保存しています…");save({catch:$("#tCatch").value,lead2:$("#tLead").value},"#txtMsg")};
+})();
 </script>
 </body></html>

@@ -92,6 +92,11 @@ const SITE = {
   ],
   intro: "お酒を愛する兵庫出身の現役声優🎤⚡️\n配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"
 };
+/* 管理画面で編集した文面(Supabase)。前回取得ぶんを即反映し、裏で最新を取り直す */
+const SB_URL="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",SB_KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
+window.pikaRpc=(fn,a)=>fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(r=>r.ok?r.json():r.text().then(t=>Promise.reject(new Error(t))));
+(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
+  window.pikaRpc("pika_texts_get").then(d=>{try{localStorage.setItem("ptexts",JSON.stringify(d||{}))}catch(_){}}).catch(()=>{})})();
 const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"]];
 const FORTUNES=[
  {r:"大吉",m:"今日はビリビリ絶好調！\n気になってたことに飛びこんで！",l:"ラッキー：黄色いもの"},
@@ -389,8 +394,22 @@ if($("#links")){
   const bolt=(x,y,dir,len)=>{let p="M"+x+" "+y,cx=x,cy=y,n=5+Math.floor(Math.random()*4);for(let i=0;i<n;i++){cy+=dir*len/n;cx+=(Math.random()*2-1)*14;p+=" L"+cx.toFixed(1)+" "+cy.toFixed(1)}return p};
   const br=()=>{let s="";for(let i=0;i<9;i++){const up=i%2===0,x=60+Math.random()*880,len=45+Math.random()*75,y=up?9:191;s+=`<path class="eb${up?" u":" d"}" pathLength="100" style="animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(.55+Math.random()*.5).toFixed(2)}s" d="${bolt(x,y,up?-1:1,len)}"/>`}return s};
   const elec=()=>`<svg class="ci-el" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true"><path class="e1" pathLength="1000" d="${zig(0,14)}"/><path class="e2" pathLength="1000" d="${zig(0,20)}"/><path class="e3" pathLength="1000" d="${zig(200,14)}"/><path class="e4" pathLength="1000" d="${zig(200,20)}"/></svg>`;
+  /* 電流：canvasに毎回ギザギザを描き直す（フィルターを使わないので軽い） */
+  const pikaBolt=d=>{const cv=d.querySelector(".ci-cv");if(!cv||!cv.getContext)return;
+    const W=Math.max(320,innerWidth),H=160,r=Math.min(devicePixelRatio||1,2);cv.width=W*r;cv.height=H*r;
+    const x=cv.getContext("2d");x.scale(r,r);x.lineJoin="round";x.lineCap="round";
+    const line=(y0,amp,col,glow)=>{const pts=[];let px=0;while(px<=W+16){const sp=Math.random()<.14?amp*2.4:amp;pts.push([px,y0+(Math.random()*2-1)*sp]);px+=10+Math.random()*12}
+      const path=()=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]))};
+      x.strokeStyle=glow;x.lineWidth=11;x.globalAlpha=.16;path();x.stroke();
+      x.lineWidth=5;x.globalAlpha=.42;path();x.stroke();
+      x.strokeStyle=col;x.lineWidth=2;x.globalAlpha=1;path();x.stroke();
+      if(Math.random()<.5){const b=pts[Math.floor(Math.random()*(pts.length-4))+2],dir=Math.random()<.5?-1:1;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(b[0]+10,b[1]+dir*(14+Math.random()*16));x.lineTo(b[0]+22,b[1]+dir*(8+Math.random()*10));x.lineWidth=1.6;x.stroke()}};
+    let last=0;const tick=t=>{if(!d.isConnected)return;requestAnimationFrame(tick);if(document.hidden||t-last<60)return;last=t;
+      x.clearRect(0,0,W,H);x.save();x.translate(0,40);
+      line(0,8,"#fff7e0","#f7dc7c");line(0,11,"#fff0b8","#f7dc7c");line(80,8,"#ffe9ee","#e8546b");line(80,11,"#ffd0da","#e8546b");x.restore();x.globalAlpha=1};
+    requestAnimationFrame(tick)};
   const build=k=>{const c=CI[k];if(!c)return null;const d=document.createElement("div");d.id="cutin";
-    d.innerHTML=`<div class="ci-band"><div class="ci-art"><img class="bg" src="img/${c[0]}.webp" alt=""><img class="fg" src="img/${c[0]}.webp" alt=""></div></div><div class="ci-band ci-bolts">${elec()}</div><div class="ci-label"><b>${c[1]}</b><span>${c[2]}</span></div><div class="ci-load"><i></i>Now Loading<em>…</em></div><div class="ci-lines"></div>`;return d};
+    d.innerHTML=`<div class="ci-band"><div class="ci-art"><img class="bg" src="img/${c[0]}.webp" alt=""><img class="fg" src="img/${c[0]}.webp" alt=""></div></div><div class="ci-band ci-bolts"><canvas class="ci-cv" aria-hidden="true"></canvas></div><div class="ci-label"><b>${c[1]}</b><span>${c[2]}</span></div><div class="ci-load"><i></i>Now Loading<em>…</em></div><div class="ci-lines"></div>`;pikaBolt(d);return d};
   const keep=[];let barOK=false;
   const pre=src=>new Promise(r=>{const i=new Image();keep.push(i);i.onload=i.onerror=()=>r();i.src=src;i.decode&&i.decode().then(r,r)});
   const barP=pre("img/counter-full.webp").then(()=>{barOK=true});

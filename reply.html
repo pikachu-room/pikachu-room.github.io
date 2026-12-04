@@ -150,6 +150,7 @@ function draw(){
   cx.fillStyle=t.foot;cx.font=`700 28px ${F}`;cx.textAlign="right";cx.textBaseline="alphabetic";
   cx.fillText(FOOT+" ♡ "+HOST,W-P,H-40);cx.textAlign="left";
 }
+try{var _m=new URLSearchParams(location.search).get("m");if(_m){$("#msg").value=_m;$("#rep").value=""}}catch(_){}
 ["#msg","#rep","#tag"].forEach(s=>$(s).addEventListener("input",draw));
 const ready=()=>Promise.all([document.fonts.load("700 40px 'Zen Maru Gothic'"),document.fonts.load("900 30px 'Zen Maru Gothic'")]).catch(()=>{}).then(draw);
 ready();document.fonts&&document.fonts.ready.then(draw);

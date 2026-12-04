@@ -1089,3 +1089,17 @@ body:has(#cutin) #barbg,body:has(#cutin) .hero::before{animation-play-state:paus
 .ci-bolts .ci-el{will-change:opacity;animation:ciFl .5s steps(1) infinite}
 @keyframes ciFl{0%{opacity:1}22%{opacity:.45}41%{opacity:1}63%{opacity:.6}82%{opacity:1}}
 @media(prefers-reduced-motion:reduce){.ci-bolts .ci-el{animation:none}}
+
+/* 匿名メッセージ */
+.msgbox summary{cursor:pointer;font-weight:900;color:var(--y,#f7dc7c);letter-spacing:.06em;list-style:none}
+.msgbox summary::-webkit-details-marker{display:none}
+.msgbox summary::after{content:" ＋";opacity:.7}.msgbox[open] summary::after{content:" －"}
+.msgbox .mnote{font-size:13px;margin:10px 0 8px;opacity:.85}
+.msgbox textarea{width:100%;font:inherit;font-size:16px;color:inherit;background:rgba(20,16,28,.7);border:1.5px solid rgba(247,220,124,.35);border-radius:12px;padding:12px;line-height:1.6;resize:vertical}
+.msgbox .mrow{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;opacity:.95}
+.msgbox .mmsg{font-size:13px;margin-top:8px;min-height:1.4em}
+.msgbox .cta{margin-top:0;padding:10px 28px}
+
+/* 電流(canvas) */
+.ci-bolts .ci-cv{position:absolute;left:0;top:-40px;width:100%;height:160px;pointer-events:none}
+.ci-bolts .ci-el{display:none}
