@@ -102,7 +102,7 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
     <p class="msg" id="mMsg"></p>
     <h2 style="margin-top:14px">届いたメッセージ（新しい順）</h2>
     <ul class="l" id="mList"><li class="empty">読み込み中…</li></ul>
-    <div class="row"><button class="btn s sm" id="mReload" type="button">最新にする</button><button class="btn s sm" id="mFree" type="button">自分で入力して画像をつくる</button></div>
+    <div class="row"><button class="btn s sm" id="mReload" type="button">最新にする</button></div>
   </div>
 
   <div id="v-hero" class="card" hidden>
@@ -354,7 +354,6 @@ RT.forEach(function(t,i){var w=document.createElement("div");w.className="sc";va
 function openReply(m){$("#rMsg").value=m||"";$("#rRep").value="";$("#rsheet").hidden=false;$("#rsheet").scrollTop=0;document.body.style.overflow="hidden";if(document.fonts)document.fonts.load("700 40px 'Zen Maru Gothic'").then(paintR,function(){});paintR()}
 window.__openReply=openReply;
 $("#rClose").onclick=function(){$("#rsheet").hidden=true;document.body.style.overflow="";loadMsg()};
-$("#mFree").onclick=function(){openReply("")};
 $("#rSave").onclick=function(){rCv.toBlob(function(b){var f=new File([b],"reply.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="reply.png";a.click()},"image/png")};
 $("#rShare").onclick=function(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent("おてがみありがとう💌\n\nhttps://pikachu-room.github.io/"),"_blank","noopener");$("#rMsg2").textContent="画像は先に「画像を保存」で保存して、投稿に添付してください。"};
 
