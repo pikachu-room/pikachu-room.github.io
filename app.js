@@ -360,11 +360,14 @@ if($("#omi")){
 }
 if($("#stamps")){
   const N=10,st=ls.get("stamps",{days:[]});
-  const drawS=()=>{$("#stamps").innerHTML=Array.from({length:N},(_,i)=>`<div class="st ${i<st.days.length?'on':''} ${i===N-1?'goal':''}">${i<st.days.length?'⚡':(i===N-1?'GOAL':i+1)}</div>`).join("");
+  const PN=["bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2"];
+  st.imgs=st.imgs||[];const pickImg=()=>{const pool=PN.map((_,k)=>k).filter(k=>!st.imgs.includes(k));return (pool.length?pool:PN.map((_,k)=>k))[Math.floor(Math.random()*(pool.length||PN.length))]};
+  while(st.imgs.length<st.days.length)st.imgs.push(pickImg());
+  const drawS=()=>{$("#stamps").innerHTML=Array.from({length:N},(_,i)=>`<div class="st ${i<st.days.length?'on':''} ${i===N-1?'goal':''}">${i<st.days.length?`<img src="img/${PN[st.imgs[i]]}.webp" alt="">`:(i===N-1?'GOAL':i+1)}</div>`).join("");
     $("#stInfo").textContent=st.days.length>=N?"コンプリート！おめでとう⚡️":`あと ${N-st.days.length} 個でコンプリート`;
     const done=st.days.includes(today())||st.days.length>=N;$("#stampBtn").disabled=done;$("#stampBtn").textContent=st.days.length>=N?"コンプリート！":done?"今日は押したよ":"今日のスタンプを押す"};
   drawS();
-  $("#stampBtn").onclick=()=>{if(!st.days.includes(today())){st.days.push(today());ls.set("stamps",st);drawS();toast("スタンプゲット⚡️");{const r=$("#stampBtn").getBoundingClientRect();window.PIKAFX&&PIKAFX.burst(r.left+r.width/2,r.top,28)}}};
+  $("#stampBtn").onclick=()=>{if(!st.days.includes(today())){st.days.push(today());st.imgs.push(pickImg());ls.set("stamps",st);drawS();toast("スタンプゲット⚡️");{const r=$("#stampBtn").getBoundingClientRect();window.PIKAFX&&PIKAFX.burst(r.left+r.width/2,r.top,28)}}};
 }
 /* ===== LINKS ===== */
 if($("#links")){

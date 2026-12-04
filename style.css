@@ -1062,3 +1062,6 @@ footer .nw{white-space:nowrap}
 .ci-el{filter:drop-shadow(0 0 5px rgba(247,220,124,.85))}
 .ci-band{will-change:transform;backface-visibility:hidden}
 .ci-art img{will-change:transform}
+
+/* スタンプ：ランダムなお酒のイラスト（イラストセンター） */
+.st.on img{width:auto;height:auto;max-width:72%;max-height:86%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:pop .4s}
