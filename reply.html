@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>お返事画像メーカー | ぴかちゅー</title>
+<meta name="theme-color" content="#2f2a3a"><meta name="color-scheme" content="dark">
+<link rel="icon" href="img/icon-v2-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--y:#f7dc7c;--r:#e8546b;--ink:#2f2a3a;--txt:#fff6dc;--sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+body{font-family:var(--sans);color:var(--txt);background:linear-gradient(165deg,#2f2a3a,#241f30 40%,#3a1f30);min-height:100vh;padding:22px 18px 60px;-webkit-font-smoothing:antialiased}
+.w{max-width:620px;margin:0 auto}
+h1{font-family:"Oswald",var(--sans);color:var(--y);font-size:30px;letter-spacing:.06em;text-shadow:2px 2px 0 var(--r);line-height:1.2}
+.sub{font-size:13px;margin:6px 0 18px;opacity:.85}
+label{display:block;font-weight:700;font-size:13px;color:var(--y);letter-spacing:.1em;margin:14px 0 6px}
+textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(31,27,41,.8);border:1.5px solid rgba(247,220,124,.35);border-radius:14px;padding:12px 14px;resize:vertical;line-height:1.6}
+textarea:focus,input:focus{outline:none;border-color:var(--y);box-shadow:0 0 0 3px rgba(247,220,124,.2)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.sw{display:flex;gap:10px}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ink),0 0 12px rgba(255,255,255,.5)}
+.btn{flex:1;min-width:140px;padding:14px 18px;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:15px;letter-spacing:.1em;color:var(--ink);cursor:pointer;background:linear-gradient(90deg,var(--y),#ffb55f 60%,var(--r))}
+.btn.s{background:transparent;color:var(--y);border:1.5px solid var(--y)}
+.pv{margin-top:22px;border-radius:16px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45);line-height:0;background:#000}
+canvas{width:100%;height:auto;display:block}
+.note{font-size:12px;opacity:.8;line-height:1.8;margin-top:14px}
+.tt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--y);color:var(--ink);font-weight:900;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
+.tt.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>REPLY CARD</h1>
+<p class="sub">お返事画像メーカー（ぴかちゅー専用）</p>
+
+<label>ファンからのメッセージ</label>
+<textarea id="msg" rows="3" placeholder="届いたメッセージを貼り付け">今度の配信、楽しみにしてます！</textarea>
+<label>ぴかちゅーのお返事</label>
+<textarea id="rep" rows="3" placeholder="お返事を入力">ありがとう！いっぱい歌うね⚡️</textarea>
+<label>上の見出し</label>
+<input type="text" id="tag" value="匿名メッセージ" maxlength="14">
+<label>カラー</label>
+<div class="sw" id="sw"></div>
+
+<div class="row" style="margin-top:18px">
+<button class="btn" id="save">画像を保存</button>
+<button class="btn s" id="share">Xで共有</button>
+</div>
+
+<div class="pv"><canvas id="cv"></canvas></div>
+<p class="note">スマホでは「画像を保存」を押すと、共有メニューから「画像を保存」を選べます。保存した画像を、Xの投稿に添付してください。</p>
+</div>
+<div class="tt" id="tt"></div>
+
+<script>
+const HOST="pikachu-room.github.io", NAME="ぴかちゅー", FOOT="ぴかちゅーの店";
+const THEMES=[
+ {n:"ネオン",bg:["#2f2a3a","#3a1f30"],dot:"rgba(247,220,124,.14)",pill:"#e8546b",pillT:"#fff",card:"#fff6dc",cardT:"#2f2a3a",cardEdge:"#f7dc7c",rep:["#f7dc7c","#ffb55f"],repT:"#2f2a3a",foot:"#f7dc7c",nameT:"#f7dc7c"},
+ {n:"レッド",bg:["#3a1f30","#5a2338"],dot:"rgba(255,255,255,.1)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#fff6dc",cardT:"#2f2a3a",cardEdge:"#e8546b",rep:["#e8546b","#ff7f8f"],repT:"#fff",foot:"#fff6dc",nameT:"#fff6dc"},
+ {n:"ミッドナイト",bg:["#1f1b29","#2f2a3a"],dot:"rgba(247,220,124,.1)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#2f2a3a",cardT:"#fff6dc",cardEdge:"#f7dc7c",rep:["#e8546b","#f7dc7c"],repT:"#2f2a3a",foot:"#f7dc7c",nameT:"#f7dc7c"}
+];
+let th=0;
+const $=s=>document.querySelector(s), cv=$("#cv"), cx=cv.getContext("2d");
+const av=new Image(); av.src="img/icon-v2-192.png"; let avOk=false; av.onload=()=>{avOk=true;draw()};
+
+const sw=$("#sw");
+THEMES.forEach((t,i)=>{const b=document.createElement("button");b.title=t.n;b.style.background=`linear-gradient(135deg,${t.bg[0]} 45%,${t.pill} 45%)`;b.onclick=()=>{th=i;sync();draw()};sw.appendChild(b)});
+const sync=()=>[...sw.children].forEach((b,i)=>b.classList.toggle("on",i===th));sync();
+
+const NOHEAD="。、，．！？!?）」』】〕ーぁぃぅぇぉっゃゅょァィゥェォッャュョ…,.)";
+function wrap(text,font,maxW){
+  cx.font=font;const out=[],W=t=>cx.measureText(t).width;
+  const seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter("ja",{granularity:"word"}):null;
+  for(const para of String(text).split("\n")){
+    let toks=seg?[...seg.segment(para)].map(x=>x.segment):[...para];
+    /* 句読点などは直前の語にくっつける */
+    const t2=[];for(const k of toks){if(t2.length&&[...k].every(c=>NOHEAD.includes(c)))t2[t2.length-1]+=k;else t2.push(k)}
+    let line="";
+    for(const k of t2){
+      if(W(line+k)<=maxW){line+=k;continue}
+      if(line){out.push(line);line=""}
+      if(W(k)<=maxW){line=k;continue}
+      for(const ch of [...k]){if(W(line+ch)>maxW&&line){if(NOHEAD.includes(ch)){line+=ch;continue}out.push(line);line=ch}else line+=ch}
+    }
+    out.push(line);
+  }
+  for(let k=0;k<3;k++){
+    const n=out.length;if(n<2)break;
+    const last=[...out[n-1]];if(last.length>2)break;
+    const prev=[...out[n-2]];if(prev.length<4)break;
+    const mv=prev.pop();if(NOHEAD.includes(mv))break;
+    out[n-2]=prev.join("");out[n-1]=mv+out[n-1];
+  }
+  return out;
+}
+function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
+
+function draw(){
+  const t=THEMES[th],W=1200,P=64,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif";
+  const msg=$("#msg").value.trim()||"　",rep=$("#rep").value.trim()||"　",tag=$("#tag").value.trim();
+  const mF=`700 44px ${F}`,rF=`700 42px ${F}`;
+  const mL=wrap(msg,mF,W-P*2-80),AVW=150,rL=wrap(rep,rF,W-P*2-AVW-90);
+  const mLH=70,rLH=66;
+  const pillH=tag?70:0, mH=mL.length*mLH+64, rH=Math.max(rL.length*rLH+60,110);
+  const H=Math.max(630,P+pillH+(tag?26:0)+mH+40+Math.max(rH,AVW+40)+70+44);
+  cv.width=W;cv.height=H;
+  /* 背景 */
+  const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);cx.fillStyle=g;cx.fillRect(0,0,W,H);
+  cx.fillStyle=t.dot;for(let y=22;y<H;y+=44)for(let x=22+((y/44)%2?22:0);x<W;x+=44){cx.beginPath();cx.arc(x,y,3,0,7);cx.fill()}
+  const gl=cx.createRadialGradient(80,0,0,80,0,520);gl.addColorStop(0,"rgba(247,220,124,.22)");gl.addColorStop(1,"rgba(247,220,124,0)");cx.fillStyle=gl;cx.fillRect(0,0,W,H);
+  let y=P-6;
+  /* 見出し */
+  if(tag){
+    cx.font=`900 34px ${F}`;const lab="💌 "+tag,tw=cx.measureText(lab).width+56;
+    cx.fillStyle=t.pill;rr(P,y,tw,pillH-6,(pillH-6)/2);cx.fill();
+    cx.fillStyle=t.pillT;cx.textBaseline="middle";cx.fillText(lab,P+28,y+(pillH-6)/2+2);
+    y+=pillH+20;
+  }
+  /* メッセージ */
+  cx.save();cx.shadowColor="rgba(0,0,0,.35)";cx.shadowBlur=24;cx.shadowOffsetY=8;
+  cx.fillStyle=t.card;rr(P,y,W-P*2,mH,34);cx.fill();cx.restore();
+  cx.lineWidth=5;cx.strokeStyle=t.cardEdge;rr(P,y,W-P*2,mH,34);cx.stroke();
+  cx.fillStyle=t.cardT;cx.font=mF;cx.textBaseline="middle";
+  mL.forEach((l,i)=>cx.fillText(l,P+40,y+32+mLH/2+i*mLH));
+  y+=mH+40;
+  /* アイコン */
+  const ax=P+AVW/2,ay=y+AVW/2;
+  cx.save();cx.shadowColor="rgba(0,0,0,.4)";cx.shadowBlur=18;cx.beginPath();cx.arc(ax,ay,AVW/2,0,7);cx.fillStyle="#fff6dc";cx.fill();cx.restore();
+  cx.save();cx.beginPath();cx.arc(ax,ay,AVW/2-7,0,7);cx.clip();
+  if(avOk)cx.drawImage(av,ax-AVW/2+7,ay-AVW/2+7,AVW-14,AVW-14);cx.restore();
+  cx.lineWidth=6;cx.strokeStyle=t.cardEdge;cx.beginPath();cx.arc(ax,ay,AVW/2-3,0,7);cx.stroke();
+  cx.fillStyle=t.nameT;cx.font=`900 30px ${F}`;cx.textAlign="center";cx.fillText(NAME,ax,y+AVW+30);cx.textAlign="left";
+  /* お返事 */
+  const bx=P+AVW+36,bw=W-P-bx;
+  const by=y+Math.max(0,(AVW-rH)/2);
+  const rg=cx.createLinearGradient(bx,by,bx+bw,by+rH);rg.addColorStop(0,t.rep[0]);rg.addColorStop(1,t.rep[1]);
+  cx.save();cx.shadowColor="rgba(0,0,0,.35)";cx.shadowBlur=24;cx.shadowOffsetY=8;
+  cx.fillStyle=rg;rr(bx,by,bw,rH,34);cx.fill();
+  cx.beginPath();cx.moveTo(bx+2,by+rH/2-18);cx.lineTo(bx-26,by+rH/2);cx.lineTo(bx+2,by+rH/2+18);cx.closePath();cx.fill();cx.restore();
+  cx.fillStyle=t.repT;cx.font=rF;cx.textBaseline="middle";
+  const ty=by+rH/2-(rL.length-1)*rLH/2;
+  rL.forEach((l,i)=>cx.fillText(l,bx+42,ty+i*rLH));
+  /* フッター */
+  cx.fillStyle=t.foot;cx.font=`700 28px ${F}`;cx.textAlign="right";cx.textBaseline="alphabetic";
+  cx.fillText(FOOT+" ♡ "+HOST,W-P,H-40);cx.textAlign="left";
+}
+["#msg","#rep","#tag"].forEach(s=>$(s).addEventListener("input",draw));
+const ready=()=>Promise.all([document.fonts.load("700 40px 'Zen Maru Gothic'"),document.fonts.load("900 30px 'Zen Maru Gothic'")]).catch(()=>{}).then(draw);
+ready();document.fonts&&document.fonts.ready.then(draw);
+const tt=$("#tt"),toast=s=>{tt.textContent=s;tt.classList.add("on");setTimeout(()=>tt.classList.remove("on"),1800)};
+const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));
+$("#save").onclick=async()=>{
+  const b=await blob(),f=new File([b],"reply.png",{type:"image/png"});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="reply.png";a.click();toast("保存しました⚡️");
+};
+$("#share").onclick=()=>{
+  const u="https://twitter.com/intent/tweet?text="+encodeURIComponent("おてがみありがとう💌\n\n"+"https://"+HOST+"/");
+  window.open(u,"_blank","noopener");toast("画像は「画像を保存」から添付してね");
+};
+</script>
+</body></html>
