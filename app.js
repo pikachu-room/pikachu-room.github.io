@@ -416,12 +416,9 @@ if($("#links")){
 /* 戻るボタン（左下に常時表示・トップでは非表示） */
 (()=>{
   if(cur==="index.html")return;
-  const b=document.createElement("button");b.id="backBtn";b.type="button";b.setAttribute("aria-label","前のページに戻る");
+  const b=document.createElement("button");b.id="backBtn";b.type="button";b.setAttribute("aria-label","ホームに戻る");
   b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg><span>BACK</span>';
-  b.onclick=()=>{let same=false,k="index.html";try{const u=new URL(document.referrer);same=u.origin===location.origin;k=u.pathname.split("/").pop()||"index.html"}catch(e){}
-    const go=same&&history.length>1?()=>history.back():()=>{location.href="index.html"};
-    if(!same)k="index.html";
-    window.PIKACUT?PIKACUT.play(k,go):go()};
+  b.onclick=()=>{const go=()=>{location.href="index.html"};window.PIKACUT?PIKACUT.play("index.html",go):go()};
   document.body.appendChild(b);
 })();
 /* 流れる英字帯（トップ） */
