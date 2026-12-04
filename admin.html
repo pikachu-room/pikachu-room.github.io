@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <title>ぴかちゅー管理 | HP更新ページ</title>
 <meta name="theme-color" content="#2f2a3a"><meta name="color-scheme" content="dark">
-<link rel="icon" href="img/icon-admin-192.png"><link rel="apple-touch-icon" href="img/icon-admin-180.png"><link rel="manifest" href="admin.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HP更新"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="img/icon-admin-192.png"><link rel="apple-touch-icon" href="img/icon-admin-180.png"><link rel="manifest" href="admin.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HP更新"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -49,8 +49,8 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 .tg{width:56px;height:30px;border-radius:99px;border:0;background:#555;position:relative;cursor:pointer;flex:none}
 .tg::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .tg[aria-checked=true]{background:var(--r)}.tg[aria-checked=true]::after{left:29px}
-.opt{display:flex;gap:12px;margin:12px 0}
-.opt button{flex:1;border:2px solid transparent;border-radius:14px;background:rgba(255,255,255,.06);color:var(--txt);font:inherit;font-weight:700;padding:8px;cursor:pointer}
+.opt{display:flex;gap:10px;margin:12px 0}
+.opt button{flex:1;min-width:0;font-size:13px;border:2px solid transparent;border-radius:14px;background:rgba(255,255,255,.06);color:var(--txt);font:inherit;font-weight:700;padding:8px;cursor:pointer}
 .opt button.on{border-color:var(--y);background:rgba(247,220,124,.14)}
 .opt img{width:100%;height:120px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:6px}
 .g3{display:grid;grid-template-columns:90px 1fr;gap:8px}
@@ -59,6 +59,11 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 .dow b{color:var(--y);text-align:center}
 .dow input{padding:8px;font-size:14px}
 .nrow{background:rgba(20,16,28,.7);border:1px solid rgba(247,220,124,.25);border-radius:14px;padding:10px;margin-top:10px}
+.sheet{position:fixed;inset:0;z-index:50;background:#140f1a;overflow:auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px);-webkit-overflow-scrolling:touch}
+.sbox{max-width:620px;margin:0 auto}
+.rsw{display:flex;gap:12px;flex-wrap:wrap}.rsw .sc{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px}
+.rsw button{width:44px;height:44px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.rsw button.on{border-color:#fff;box-shadow:0 0 0 2px #2f2a3a,0 0 12px rgba(255,255,255,.5)}
 </style>
 </head>
 <body>
@@ -74,11 +79,14 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 
 <section id="mainView" hidden>
   <div class="panel" id="panel">
-    <button type="button" data-t="msg"><span class="ic">✉</span><span class="lb">メッセージ</span><span class="n" id="msgN" hidden>0</span><span class="st">匿名メッセージ</span><img class="bt" src="img/bt-1.webp" alt=""></button>
-    <a href="reply.html"><span class="ic">✿</span><span class="lb">お返事画像</span><span class="st">X用の画像</span><img class="bt" src="img/bx-1.webp" alt=""></a>
+    <button type="button" data-t="msg"><span class="ic">✉</span><span class="lb">メッセージ</span><span class="n" id="msgN" hidden>0</span><span class="st">届いたもの・お返事画像</span><img class="bt" src="img/bt-1.webp" alt=""></button>
+    <a href="https://utalis.github.io/u/pika" target="_blank" rel="noopener"><span class="ic">♪</span><span class="lb">歌える曲</span><span class="st">UTAEMOで編集</span><img class="bt" src="img/bt-0.webp" alt=""></a>
     <button type="button" data-t="hero"><span class="ic">★</span><span class="lb">トップ画像</span><span class="st">表示の切替</span><img class="bt" src="img/bt-2.webp" alt=""></button>
     <button type="button" data-t="news"><span class="ic">✦</span><span class="lb">お知らせ</span><span class="st">NEWSの編集</span><img class="bt" src="img/bt-3.webp" alt=""></button>
     <button type="button" data-t="sch"><span class="ic">◷</span><span class="lb">配信予定</span><span class="st">曜日ごと</span><img class="bt" src="img/bx-0.webp" alt=""></button>
+    <button type="button" data-t="schimg"><span class="ic">▣</span><span class="lb">予定表の画像</span><span class="st">X用の画像</span><img class="bt" src="img/bt-4.webp" alt=""></button>
+    <button type="button" data-t="evt"><span class="ic">♛</span><span class="lb">ライブ予定</span><span class="st">イベント情報</span><img class="bt" src="img/bt-5.webp" alt=""></button>
+    <button type="button" data-t="car"><span class="ic">❖</span><span class="lb">経歴</span><span class="st">出演・活動歴</span><img class="bt" src="img/bt-6.webp" alt=""></button>
     <button type="button" data-t="txt"><span class="ic">✎</span><span class="lb">紹介文</span><span class="st">キャッチ文</span><img class="bt" src="img/bx-2.webp" alt=""></button>
   </div>
   <div class="back" id="back" hidden><button type="button" id="backBtn">‹ もどる</button><b id="backT"></b></div>
@@ -88,7 +96,7 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
     <p class="msg" id="mMsg"></p>
     <h2 style="margin-top:14px">届いたメッセージ（新しい順）</h2>
     <ul class="l" id="mList"><li class="empty">読み込み中…</li></ul>
-    <div class="row"><button class="btn s sm" id="mReload" type="button">最新にする</button></div>
+    <div class="row"><button class="btn s sm" id="mReload" type="button">最新にする</button><button class="btn s sm" id="mFree" type="button">自分で入力して画像をつくる</button></div>
   </div>
 
   <div id="v-hero" class="card" hidden>
@@ -96,6 +104,12 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
     <div class="opt" id="heroOpt">
       <button data-v="chara" type="button"><img src="img/hero-full3.webp" alt="">立ち絵</button>
       <button data-v="art" type="button"><img src="img/hero-art.webp" alt="">イラスト背景</button>
+      <button data-v="custom" type="button"><img id="heroPrev" src="img/hero-art.webp" alt="" style="opacity:.55">好きな画像</button>
+    </div>
+    <div id="heroUp" hidden style="margin-top:4px">
+      <p style="font-size:13px;line-height:1.8;margin-bottom:8px">トップに使う画像を選んでください。大きい画像は自動で小さくします。</p>
+      <input id="heroFile" type="file" accept="image/*">
+      <p class="msg" id="heroImgMsg"></p>
     </div>
     <div class="row"><button class="btn" id="heroSave" type="button">保存</button><a class="btn s" href="index.html">ホームを見る</a></div>
     <p class="msg" id="heroMsg"></p>
@@ -117,6 +131,30 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
     <p class="msg" id="schMsg"></p>
   </div>
 
+
+  <div id="v-schimg" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">「配信予定」の内容から、X用の予定表の画像をつくります。予定を変えたいときは、先に「配信予定」を保存してください。</p>
+    <label>見出し</label><input id="siTitle" type="text" value="今週の配信予定">
+    <div class="row"><button class="btn" id="siSave" type="button">画像を保存</button><button class="btn s" id="siRedraw" type="button">最新の予定で作り直す</button></div>
+    <div style="margin-top:14px;border-radius:14px;overflow:hidden;line-height:0"><canvas id="siCv" style="width:100%;height:auto;display:block"></canvas></div>
+  </div>
+
+  <div id="v-evt" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">「ライブ・イベント情報」です。日付の古い順に、スケジュールのページに出ます。</p>
+    <div id="evtRows"></div>
+    <div class="row"><button class="btn s sm" id="evtAdd" type="button">＋ 1つ足す</button></div>
+    <div class="row"><button class="btn" id="evtSave" type="button">保存</button></div>
+    <p class="msg" id="evtMsg"></p>
+  </div>
+
+  <div id="v-car" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">プロフィールの「経歴」です。上から順に表示されます。</p>
+    <div id="carRows"></div>
+    <div class="row"><button class="btn s sm" id="carAdd" type="button">＋ 1つ足す</button></div>
+    <div class="row"><button class="btn" id="carSave" type="button">保存</button></div>
+    <p class="msg" id="carMsg"></p>
+  </div>
+
   <div id="v-txt" class="card" hidden>
     <label>キャッチ（一言）</label><input id="tCatch" type="text">
     <label>紹介文</label><textarea id="tLead" rows="4"></textarea>
@@ -127,6 +165,19 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 <div class="row" style="justify-content:center;margin-top:26px"><button class="btn s sm" id="refresh" type="button">最新版に更新</button></div>
 </main>
 
+
+<div id="rsheet" class="sheet" hidden>
+  <div class="sbox">
+    <div class="back"><button type="button" id="rClose">‹ とじる</button><b>お返事画像</b></div>
+    <label>メッセージ</label><textarea id="rMsg" rows="3" maxlength="300"></textarea>
+    <label>お返事</label><textarea id="rRep" rows="3" maxlength="200" placeholder="お返事を入力"></textarea>
+    <label>上の見出し</label><input id="rTag" type="text" value="匿名メッセージ" maxlength="14">
+    <label>カラー</label><div class="rsw" id="rSw"></div>
+    <div style="margin-top:14px;border-radius:14px;overflow:hidden;line-height:0"><canvas id="rCv" style="width:100%;height:auto;display:block"></canvas></div>
+    <div class="row"><button class="btn" id="rSave" type="button">画像を保存</button><button class="btn s" id="rShare" type="button">Xで共有</button></div>
+    <p class="msg" id="rMsg2">保存した画像を、Xの投稿に添付してください。</p>
+  </div>
+</div>
 <script>
 (function(){
 var SB="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
@@ -135,7 +186,7 @@ try{pass=localStorage.getItem("pika_admin_key")||""}catch(e){}
 function rpc(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error(t)})})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function say(id,t){$(id).textContent=t}
-var DEF={heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{1:{time:"22:00〜",title:"雑談配信",place:"Mirrativ"},3:{time:"22:00〜",title:"歌枠",place:"Mirrativ"},5:{time:"21:30〜",title:"ゲーム配信",place:"Mirrativ"},6:{time:"20:00〜",title:"ライブ配信",place:"TikTok"}},scheduleNote:"※予定は変更になることがあります。最新情報はXでお知らせします。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
+var DEF={events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{1:{time:"22:00〜",title:"雑談配信",place:"Mirrativ"},3:{time:"22:00〜",title:"歌枠",place:"Mirrativ"},5:{time:"21:30〜",title:"ゲーム配信",place:"Mirrativ"},6:{time:"20:00〜",title:"ライブ配信",place:"TikTok"}},scheduleNote:"※予定は変更になることがあります。最新情報はXでお知らせします。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
 function load(){return rpc("pika_texts_admin",{p_pass:pass,p_action:"get"}).then(function(d){cur=d||{};return cur})}
 function save(patch,out){var n=Object.assign({},cur,patch);return rpc("pika_texts_admin",{p_pass:pass,p_action:"save",p_data:n}).then(function(d){cur=d||n;try{localStorage.setItem("ptexts",JSON.stringify(cur))}catch(e){}say(out,"保存しました。みんなのサイトに反映されます。")}).catch(function(){say(out,"保存できませんでした。もう一度お試しください。")})}
 function val(k){return cur[k]!==undefined&&cur[k]!==null&&cur[k]!==""?cur[k]:DEF[k]}
@@ -148,29 +199,42 @@ $("#key").addEventListener("keydown",function(e){if(e.key==="Enter")$("#saveKey"
 if(pass)start();else $("#keyView").hidden=false;
 
 /* タイル */
-var TT={msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",txt:"紹介文"};
-function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];["msg","hero","news","sch","txt"].forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
-  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt()}
+var ALLV=["msg","hero","news","sch","schimg","evt","car","txt"];
+var TT={msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定表の画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
+function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];ALLV.forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
+  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar()}
 $("#panel").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(b)open_(b.dataset.t)});
-$("#backBtn").onclick=function(){$("#panel").hidden=false;$("#back").hidden=true;["msg","hero","news","sch","txt"].forEach(function(k){$("#v-"+k).hidden=true});countMsg()};
+$("#backBtn").onclick=function(){$("#panel").hidden=false;$("#back").hidden=true;ALLV.forEach(function(k){$("#v-"+k).hidden=true});countMsg()};
 
 /* メッセージ */
 function countMsg(){rpc("pika_msg_admin",{p_pass:pass,p_action:"list"}).then(function(o){var n=(o.items||[]).filter(function(x){return!x.read}).length,el=$("#msgN");el.hidden=!n;el.textContent=n}).catch(function(){})}
 function setOpen(o){$("#mTg").setAttribute("aria-checked",o?"true":"false");$("#mOpenT").textContent=o?"受け付けています":"お休み中（送れません）"}
 function fmt(t){var d=new Date(t);return d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
-function loadMsg(){rpc("pika_msg_admin",{p_pass:pass,p_action:"list"}).then(function(o){setOpen(o.open);var it=o.items||[];$("#mList").innerHTML=it.length?it.map(function(x){return '<li class="'+(x.read?"":"new")+'" data-id="'+x.id+'"><div class="body">'+esc(x.body)+'</div><div class="at">'+fmt(x.at)+(x.read?"":" ・ 未読")+'</div><div class="row" style="margin-top:10px"><a class="btn sm" href="reply.html?m='+encodeURIComponent(x.body)+'">お返事画像にする</a><button class="btn s sm" data-a="read" data-v="'+(x.read?"0":"1")+'" type="button">'+(x.read?"未読にする":"既読にする")+'</button><button class="btn d sm" data-a="del" type="button">消す</button></div></li>'}).join(""):'<li class="empty">まだメッセージはありません。</li>'}).catch(function(){$("#mList").innerHTML='<li class="empty">読み込めませんでした。</li>'})}
+function loadMsg(){rpc("pika_msg_admin",{p_pass:pass,p_action:"list"}).then(function(o){setOpen(o.open);var it=o.items||[];$("#mList").innerHTML=it.length?it.map(function(x){return '<li class="'+(x.read?"":"new")+'" data-id="'+x.id+'"><div class="body">'+esc(x.body)+'</div><div class="at">'+fmt(x.at)+(x.read?"":" ・ 未読")+'</div><div class="row" style="margin-top:10px"><button class="btn sm" data-a="reply" type="button">お返事画像をつくる</button><button class="btn s sm" data-a="read" data-v="'+(x.read?"0":"1")+'" type="button">'+(x.read?"未読にする":"既読にする")+'</button><button class="btn d sm" data-a="del" type="button">消す</button></div></li>'}).join(""):'<li class="empty">まだメッセージはありません。</li>'}).catch(function(){$("#mList").innerHTML='<li class="empty">読み込めませんでした。</li>'})}
 $("#mReload").onclick=loadMsg;
 $("#mTg").onclick=function(){var next=$("#mTg").getAttribute("aria-checked")!=="true";rpc("pika_msg_admin",{p_pass:pass,p_action:"open",p_value:next}).then(function(o){setOpen(o.open)}).catch(function(){say("#mMsg","切り替えられませんでした。")})};
 $("#mList").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var li=b.closest("li"),id=+li.dataset.id;
+  if(b.dataset.a==="reply"){openReply(li.querySelector(".body").textContent);rpc("pika_msg_admin",{p_pass:pass,p_action:"read",p_id:id,p_value:true}).then(function(){li.classList.remove("new")});return}
   if(b.dataset.a==="del"){if(!confirm("このメッセージを消します。元に戻せません。よろしいですか？"))return;rpc("pika_msg_admin",{p_pass:pass,p_action:"delete",p_id:id}).then(loadMsg)}
   else rpc("pika_msg_admin",{p_pass:pass,p_action:"read",p_id:id,p_value:b.dataset.v==="1"}).then(loadMsg)});
 
 /* トップ画像 */
-var hv="chara";
-function drawHero(){hv=val("heroStyle");syncHero()}
-function syncHero(){[].forEach.call($("#heroOpt").children,function(b){b.classList.toggle("on",b.dataset.v===hv)})}
+var hv="chara",newImg="";
+function drawHero(){hv=val("heroStyle");newImg="";try{var c=localStorage.getItem("pika_hero_img");if(c)$("#heroPrev").src=c,$("#heroPrev").style.opacity=1}catch(e){}syncHero()}
+function syncHero(){[].forEach.call($("#heroOpt").children,function(b){b.classList.toggle("on",b.dataset.v===hv)});$("#heroUp").hidden=hv!=="custom"}
 $("#heroOpt").onclick=function(e){var b=e.target.closest("button");if(!b)return;hv=b.dataset.v;syncHero()};
-$("#heroSave").onclick=function(){say("#heroMsg","保存しています…");save({heroStyle:hv},"#heroMsg")};
+$("#heroFile").onchange=function(){var f=this.files[0];if(!f)return;say("#heroImgMsg","画像を準備しています…");var u=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){var M=1600,k=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    var q=.85,d=c.toDataURL("image/webp",q);if(d.indexOf("image/webp")<0)d=c.toDataURL("image/jpeg",q);
+    while(d.length>800000&&q>.4){q-=.1;d=c.toDataURL(d.indexOf("image/webp")>=0?"image/webp":"image/jpeg",q)}
+    URL.revokeObjectURL(u);if(d.length>880000){say("#heroImgMsg","画像が大きすぎます。別の画像でお試しください。");return}
+    newImg=d;$("#heroPrev").src=d;$("#heroPrev").style.opacity=1;say("#heroImgMsg","この画像を使います。「保存」を押してください。")};
+  im.onerror=function(){say("#heroImgMsg","画像を開けませんでした。")};im.src=u};
+$("#heroSave").onclick=function(){
+  if(hv==="custom"&&!newImg&&!localStorage.getItem("pika_hero_img")&&!cur.heroImgV){say("#heroMsg","先に画像を選んでください。");return}
+  say("#heroMsg","保存しています…");
+  if(hv==="custom"&&newImg){var v=String(Date.now());rpc("pika_img_admin",{p_pass:pass,p_action:"save",p_data:newImg}).then(function(){try{localStorage.setItem("pika_hero_img",newImg);localStorage.setItem("pika_hero_img_v",v)}catch(e){}return save({heroStyle:"custom",heroImgV:v},"#heroMsg")}).catch(function(){say("#heroMsg","画像を保存できませんでした。もう一度お試しください。")})}
+  else save({heroStyle:hv},"#heroMsg")};
 
 /* お知らせ */
 var news=[];
@@ -187,6 +251,91 @@ function drawSch(){sch=JSON.parse(JSON.stringify(val("schedule")||{}));$("#schNo
   $("#schRows").innerHTML=[1,2,3,4,5,6,0].map(function(d){var s=sch[d]||{};return '<div class="dow" data-d="'+d+'"><b>'+DW[d]+'</b><input data-f="time" value="'+esc(s.time||"")+'" placeholder="22:00〜"><input data-f="title" value="'+esc(s.title||"")+'" placeholder="雑談配信"><input data-f="place" value="'+esc(s.place||"")+'" placeholder="Mirrativ"></div>'}).join("")}
 $("#schRows").addEventListener("input",function(e){var r=e.target.closest(".dow");if(!r)return;var d=r.dataset.d;sch[d]=sch[d]||{time:"",title:"",place:""};sch[d][e.target.dataset.f]=e.target.value});
 $("#schSave").onclick=function(){var o={};Object.keys(sch).forEach(function(d){var s=sch[d];if(s&&String(s.title||"").trim())o[d]={time:s.time||"",title:s.title,place:s.place||""}});say("#schMsg","保存しています…");save({schedule:o,scheduleNote:$("#schNote").value},"#schMsg")};
+
+
+/* ライブ予定 */
+var evs=[];
+function drawEvt(){evs=(val("events")||[]).map(function(r){return r.slice()});renderEvt()}
+function renderEvt(){$("#evtRows").innerHTML=evs.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><label style="margin-top:0">日付</label><input type="date" data-f="0" value="'+esc(r[0])+'"><label>タイトル</label><input data-f="2" value="'+esc(r[2])+'" placeholder="ワンマンライブ"><label>会場・時間など</label><input data-f="3" value="'+esc(r[3])+'" placeholder="会場名 / 開場 17:30・開演 18:00"><label>リンク（任意）</label><input data-f="4" value="'+esc(r[4]==="#"?"":r[4])+'" placeholder="https://..."><div class="row" style="margin-top:10px"><button class="btn d sm" data-del="'+i+'" type="button">この予定を消す</button></div></div>'}).join("")||'<p class="empty">予定はありません。</p>'}
+$("#evtRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;evs[+i.dataset.i][+e.target.dataset.f]=e.target.value});
+$("#evtRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;evs.splice(+b.dataset.del,1);renderEvt()});
+$("#evtAdd").onclick=function(){evs.push([new Date().toISOString().slice(0,10),"","","",""]);renderEvt()};
+$("#evtSave").onclick=function(){var c=evs.filter(function(r){return r[0]&&String(r[2]).trim()}).map(function(r){return[r[0],"",r[2],r[3]||"",r[4]&&r[4].trim()?r[4].trim():"#"]}).sort(function(a,b){return a[0]<b[0]?-1:1});say("#evtMsg","保存しています…");save({events:c},"#evtMsg")};
+
+/* 経歴 */
+var car=[];
+function drawCar(){car=(val("career")||[]).map(function(r){return r.slice()});renderCar()}
+function renderCar(){$("#carRows").innerHTML=car.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g3"><input data-f="0" value="'+esc(r[0])+'" placeholder="2026"><input data-f="1" value="'+esc(r[1])+'" placeholder="配信 / 歌 / 役者・声優"></div><input data-f="2" style="margin-top:8px" value="'+esc(r[2])+'" placeholder="内容"><div class="row" style="margin-top:8px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">経歴はありません。</p>'}
+$("#carRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;car[+i.dataset.i][+e.target.dataset.f]=e.target.value});
+$("#carRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;car.splice(+b.dataset.del,1);renderCar()});
+$("#carAdd").onclick=function(){car.push([String(new Date().getFullYear()),"",""]);renderCar()};
+$("#carSave").onclick=function(){var c=car.filter(function(r){return String(r[2]).trim()});say("#carMsg","保存しています…");save({career:c},"#carMsg")};
+
+/* 予定表の画像 */
+var siCv=$("#siCv"),siX=siCv.getContext("2d"),siAv=new Image();siAv.src="img/icon-v2-192.png";
+function drawSI(){load().then(function(){paintSI()}).catch(function(){paintSI()});if(document.fonts)document.fonts.load("700 30px 'Zen Maru Gothic'").then(paintSI,function(){})}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function paintSI(){var x=siX,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif",W=1200,P=60,sc=val("schedule")||{},rows=[1,2,3,4,5,6,0].filter(function(d){return sc[d]&&sc[d].title}),H=Math.max(630,P+110+Math.max(rows.length,1)*92+120);
+  siCv.width=W;siCv.height=H;var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#2f2a3a");g.addColorStop(1,"#3a1f30");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="rgba(247,220,124,.13)";for(var yy=22;yy<H;yy+=44)for(var xx=22+((yy/44)%2?22:0);xx<W;xx+=44){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
+  var gl=x.createRadialGradient(80,0,0,80,0,520);gl.addColorStop(0,"rgba(247,220,124,.22)");gl.addColorStop(1,"rgba(247,220,124,0)");x.fillStyle=gl;x.fillRect(0,0,W,H);
+  x.textBaseline="middle";var tt=$("#siTitle").value.trim()||"今週の配信予定";x.font="900 36px "+F;var tw=x.measureText("⚡ "+tt).width+56;
+  x.fillStyle="#e8546b";rr(x,P,P-6,tw,70,35);x.fill();x.fillStyle="#fff";x.fillText("⚡ "+tt,P+28,P+30);
+  var y=P+100;if(!rows.length){x.fillStyle="#fff6dc";x.font="700 40px "+F;x.fillText("予定は準備中です",P+10,y+40)}
+  rows.forEach(function(d){x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=16;x.shadowOffsetY=5;x.fillStyle="#fff6dc";rr(x,P,y,W-P*2,80,28);x.fill();x.restore();x.lineWidth=4;x.strokeStyle="#f7dc7c";rr(x,P,y,W-P*2,80,28);x.stroke();
+    x.fillStyle="#e8546b";x.beginPath();x.arc(P+52,y+40,28,0,7);x.fill();x.fillStyle="#fff";x.font="900 32px "+F;x.textAlign="center";x.fillText(DW[d],P+52,y+42);x.textAlign="left";
+    x.fillStyle="#2f2a3a";x.font="900 34px "+F;x.fillText(sc[d].time||"",P+100,y+41);x.font="700 36px "+F;x.fillText(sc[d].title,P+330,y+41);
+    x.font="700 28px "+F;x.fillStyle="#8a6a4a";x.textAlign="right";x.fillText(sc[d].place||"",W-P-30,y+41);x.textAlign="left";y+=92});
+  var nt=val("scheduleNote");if(nt){x.fillStyle="#fff6dc";x.globalAlpha=.85;x.font="700 24px "+F;x.fillText(nt,P,H-86);x.globalAlpha=1}
+  x.fillStyle="#f7dc7c";x.font="700 28px "+F;x.textAlign="right";x.fillText("ぴかちゅーの店 ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
+$("#siTitle").addEventListener("input",paintSI);$("#siRedraw").onclick=drawSI;
+$("#siSave").onclick=function(){siCv.toBlob(function(b){var f=new File([b],"schedule.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="schedule.png";a.click()},"image/png")};
+
+
+/* お返事画像（メッセージの画面から作る） */
+var RT=[
+ {n:"ネオン",bg:["#2f2a3a","#3a1f30"],dot:"rgba(247,220,124,.14)",pill:"#e8546b",pillT:"#fff",card:"#fff6dc",cardT:"#2f2a3a",edge:"#f7dc7c",rep:["#f7dc7c","#ffb55f"],repT:"#2f2a3a",foot:"#f7dc7c",nameT:"#f7dc7c"},
+ {n:"レッド",bg:["#3a1f30","#5a2338"],dot:"rgba(255,255,255,.1)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#fff6dc",cardT:"#2f2a3a",edge:"#e8546b",rep:["#e8546b","#ff7f8f"],repT:"#fff",foot:"#fff6dc",nameT:"#fff6dc"},
+ {n:"ブルー",bg:["#1d2b4a","#2f4a7a"],dot:"rgba(255,255,255,.12)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#f1f6ff",cardT:"#1d2b4a",edge:"#8fb4ff",rep:["#e8546b","#ff8aa0"],repT:"#fff",foot:"#dce8ff",nameT:"#dce8ff"},
+ {n:"ホワイト",bg:["#fff6dc","#ffe9b8"],dot:"rgba(232,84,107,.14)",pill:"#e8546b",pillT:"#fff",card:"#ffffff",cardT:"#2f2a3a",edge:"#e8546b",rep:["#f7dc7c","#ffb55f"],repT:"#2f2a3a",foot:"#2f2a3a",nameT:"#2f2a3a"},
+ {n:"ミッドナイト",bg:["#1f1b29","#2f2a3a"],dot:"rgba(247,220,124,.1)",pill:"#f7dc7c",pillT:"#2f2a3a",card:"#2f2a3a",cardT:"#fff6dc",edge:"#f7dc7c",rep:["#e8546b","#f7dc7c"],repT:"#2f2a3a",foot:"#f7dc7c",nameT:"#f7dc7c"}];
+var rth=0;try{rth=Math.min(4,+localStorage.getItem("rth")||0)}catch(e){}
+var rCv=$("#rCv"),rX=rCv.getContext("2d"),rAv=new Image(),rAvOk=false;rAv.onload=function(){rAvOk=true;paintR()};rAv.src="img/icon-v2-192.png";
+var NOHEAD="。、，．！？!?）」』】〕ーぁぃぅぇぉっゃゅょァィゥェォッャュョ…,.)";
+function rwrap(text,font,maxW){var x=rX;x.font=font;var out=[],W=function(t){return x.measureText(t).width},seg=window.Intl&&Intl.Segmenter?new Intl.Segmenter("ja",{granularity:"word"}):null;
+  String(text).split("\n").forEach(function(para){var toks=seg?Array.from(seg.segment(para)).map(function(q){return q.segment}):Array.from(para),t2=[];
+    toks.forEach(function(k){if(t2.length&&Array.from(k).every(function(c){return NOHEAD.indexOf(c)>=0}))t2[t2.length-1]+=k;else t2.push(k)});
+    var line="";t2.forEach(function(k){if(W(line+k)<=maxW){line+=k;return}if(line){out.push(line);line=""}if(W(k)<=maxW){line=k;return}
+      Array.from(k).forEach(function(ch){if(W(line+ch)>maxW&&line){if(NOHEAD.indexOf(ch)>=0){line+=ch;return}out.push(line);line=ch}else line+=ch})});out.push(line)});
+  for(var q=0;q<3;q++){var n=out.length;if(n<2)break;var last=Array.from(out[n-1]);if(last.length>2)break;var prev=Array.from(out[n-2]);if(prev.length<4)break;var mv=prev.pop();if(NOHEAD.indexOf(mv)>=0)break;out[n-2]=prev.join("");out[n-1]=mv+out[n-1]}
+  return out}
+function paintR(){var t=RT[rth],x=rX,W=1200,P=64,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif",msg=$("#rMsg").value.trim()||"　",rep=$("#rRep").value.trim()||"　",tag=$("#rTag").value.trim();
+  var mF="700 44px "+F,rF="700 42px "+F,mL=rwrap(msg,mF,W-P*2-80),AVW=150,rL=rwrap(rep,rF,W-P*2-AVW-90),mLH=70,rLH=66,pillH=tag?70:0,mH=mL.length*mLH+64,rH=Math.max(rL.length*rLH+60,110);
+  var H=Math.max(630,P+pillH+(tag?26:0)+mH+40+Math.max(rH,AVW+40)+70+44);rCv.width=W;rCv.height=H;
+  var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=t.dot;for(var yy=22;yy<H;yy+=44)for(var xx=22+((yy/44)%2?22:0);xx<W;xx+=44){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
+  var gl=x.createRadialGradient(80,0,0,80,0,520);gl.addColorStop(0,"rgba(247,220,124,.22)");gl.addColorStop(1,"rgba(247,220,124,0)");x.fillStyle=gl;x.fillRect(0,0,W,H);
+  var y=P-6;x.textBaseline="middle";
+  if(tag){x.font="900 34px "+F;var lab="💌 "+tag,tw=x.measureText(lab).width+56;x.fillStyle=t.pill;rr(x,P,y,tw,pillH-6,(pillH-6)/2);x.fill();x.fillStyle=t.pillT;x.fillText(lab,P+28,y+(pillH-6)/2+2);y+=pillH+20}
+  x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=t.card;rr(x,P,y,W-P*2,mH,34);x.fill();x.restore();x.lineWidth=5;x.strokeStyle=t.edge;rr(x,P,y,W-P*2,mH,34);x.stroke();
+  x.fillStyle=t.cardT;x.font=mF;mL.forEach(function(l,i){x.fillText(l,P+40,y+32+mLH/2+i*mLH)});y+=mH+40;
+  var ax=P+AVW/2,ay=y+AVW/2;x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=18;x.beginPath();x.arc(ax,ay,AVW/2,0,7);x.fillStyle="#fff6dc";x.fill();x.restore();
+  x.save();x.beginPath();x.arc(ax,ay,AVW/2-7,0,7);x.clip();if(rAvOk)x.drawImage(rAv,ax-AVW/2+7,ay-AVW/2+7,AVW-14,AVW-14);x.restore();
+  x.lineWidth=6;x.strokeStyle=t.edge;x.beginPath();x.arc(ax,ay,AVW/2-3,0,7);x.stroke();
+  x.fillStyle=t.nameT;x.font="900 30px "+F;x.textAlign="center";x.fillText("ぴかちゅー",ax,y+AVW+30);x.textAlign="left";
+  var bx=P+AVW+36,bw=W-P-bx,by=y+Math.max(0,(AVW-rH)/2),rg=x.createLinearGradient(bx,by,bx+bw,by+rH);rg.addColorStop(0,t.rep[0]);rg.addColorStop(1,t.rep[1]);
+  x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=rg;rr(x,bx,by,bw,rH,34);x.fill();x.beginPath();x.moveTo(bx+2,by+rH/2-18);x.lineTo(bx-26,by+rH/2);x.lineTo(bx+2,by+rH/2+18);x.closePath();x.fill();x.restore();
+  x.fillStyle=t.repT;x.font=rF;var ty=by+rH/2-(rL.length-1)*rLH/2;rL.forEach(function(l,i){x.fillText(l,bx+42,ty+i*rLH)});
+  x.fillStyle=t.foot;x.font="700 28px "+F;x.textAlign="right";x.textBaseline="alphabetic";x.fillText("ぴかちゅーの店 ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
+function rSync(){[].forEach.call($("#rSw").children,function(w,i){w.firstChild.classList.toggle("on",i===rth)})}
+RT.forEach(function(t,i){var w=document.createElement("div");w.className="sc";var b=document.createElement("button");b.type="button";b.style.background="linear-gradient(135deg,"+t.bg[0]+" 45%,"+t.pill+" 45%)";var l=document.createElement("span");l.textContent=t.n;w.appendChild(b);w.appendChild(l);b.onclick=function(){rth=i;try{localStorage.setItem("rth",i)}catch(e){}rSync();paintR()};$("#rSw").appendChild(w)});rSync();
+["#rMsg","#rRep","#rTag"].forEach(function(q){$(q).addEventListener("input",paintR)});
+function openReply(m){$("#rMsg").value=m||"";$("#rRep").value="";$("#rsheet").hidden=false;$("#rsheet").scrollTop=0;document.body.style.overflow="hidden";if(document.fonts)document.fonts.load("700 40px 'Zen Maru Gothic'").then(paintR,function(){});paintR()}
+window.__openReply=openReply;
+$("#rClose").onclick=function(){$("#rsheet").hidden=true;document.body.style.overflow="";loadMsg()};
+$("#mFree").onclick=function(){openReply("")};
+$("#rSave").onclick=function(){rCv.toBlob(function(b){var f=new File([b],"reply.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="reply.png";a.click()},"image/png")};
+$("#rShare").onclick=function(){window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent("おてがみありがとう💌\n\nhttps://pikachu-room.github.io/"),"_blank","noopener");$("#rMsg2").textContent="画像は先に「画像を保存」で保存して、投稿に添付してください。"};
 
 /* 自己紹介の文 */
 function drawTxt(){$("#tCatch").value=val("catch");$("#tLead").value=val("lead2")}
