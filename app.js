@@ -99,6 +99,11 @@ window.pikaRpc=(fn,a)=>fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Aut
   try{if(SITE.heroStyle==="custom"){const im=localStorage.getItem("pika_hero_img");if(im){SITE.heroStyle="art";SITE.heroArt=im}else SITE.heroStyle="chara"}}catch(_){}
   window.pikaRpc("pika_texts_get").then(d=>{try{localStorage.setItem("ptexts",JSON.stringify(d||{}))}catch(_){}
     try{if(d&&d.heroStyle==="custom"&&d.heroImgV&&localStorage.getItem("pika_hero_img_v")!==d.heroImgV)window.pikaRpc("pika_img_get").then(x=>{if(x&&typeof x==="string"&&x.indexOf("data:image/")===0){localStorage.setItem("pika_hero_img",x);localStorage.setItem("pika_hero_img_v",d.heroImgV)}}).catch(()=>{})}catch(_){}}).catch(()=>{})})();
+const SCHED=()=>{const sc=SITE.schedule||{},out=[],T=new Date();T.setHours(0,0,0,0);
+  if(Array.isArray(sc.days)){const st=sc.start?new Date(sc.start+"T00:00"):null;if(!st||isNaN(st))return out;
+    sc.days.slice(0,7).forEach((x,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);out.push({d,s:x&&x.title?x:null})});return out}
+  const mon=new Date(T);mon.setDate(T.getDate()-((T.getDay()+6)%7));
+  for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);out.push({d,s:sc[d.getDay()]||null})}return out};
 const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"]];
 const FORTUNES=[
  {r:"大吉",m:"今日はビリビリ絶好調！\n気になってたことに飛びこんで！",l:"ラッキー：黄色いもの"},
@@ -168,21 +173,19 @@ if($("#h-name")){
   $(".lead").innerHTML=esc(SITE.catch)+"<br><span>"+esc(SITE.lead2).replace(/\n/g,"<br>")+"</span>";
   {const bb=$(".hero .bigbolt");if(bb)bb.innerHTML=BOLT_SVG}
   (()=>{const now=new Date(),WN=["日","月","火","水","木","金","土"],el=$("#osign");if(!el)return;
-    const slot=d=>{const s=SITE.schedule[d];if(!s)return null;const m=/(\d+):(\d+)/.exec(s.time);return m?{h:+m[1],mi:+m[2],s}:null};
-    const t=slot(now.getDay());let open=false;
-    if(t){const st=new Date(now);st.setHours(t.h,t.mi,0,0);const diff=(now-st)/6e4;open=diff>=0&&diff<180}
+    const L=SCHED().filter(x=>x.s&&/(\d+):(\d+)/.test(x.s.time)).map(x=>{const m=/(\d+):(\d+)/.exec(x.s.time),st=new Date(x.d);st.setHours(+m[1],+m[2],0,0);return{st,d:x.d,s:x.s}}).sort((p,q)=>p.st-q.st);
+    const cur=L.find(x=>{const diff=(now-x.st)/6e4;return diff>=0&&diff<180});const open=!!cur;
     el.className="osign "+(open?"open":"closed");el.querySelector("b").textContent=open?"ON AIR":"OPEN";
     let txt="";
-    if(open){txt=t.s.title+"　"+t.s.place}
-    else{for(let i=0;i<8;i++){const d=(now.getDay()+i)%7,x=slot(d);if(!x)continue;const st=new Date(now);st.setDate(now.getDate()+i);st.setHours(x.h,x.mi,0,0);if(st>now){txt="次は "+(i===0?"今夜":WN[d]+"曜")+" "+x.s.time.replace("〜","")+"〜 "+x.s.title;break}}}
+    if(open){txt=cur.s.title+"　"+(cur.s.place||"")}
+    else{const nx=L.find(x=>x.st>now);if(nx){const same=nx.d.toDateString()===now.toDateString();txt="次は "+(same?"今夜":(nx.d.getMonth()+1)+"/"+nx.d.getDate()+"（"+WN[nx.d.getDay()]+"）")+" "+nx.s.time.replace("〜","")+"〜 "+nx.s.title}}
     el.querySelector("span").textContent=txt;})();
   $("#newsList").innerHTML=SITE.news.map(n=>`<li><time>${n[0]}</time><span class="tag ${n[1]==='LIVE'?'live':''}">${n[1]}</span><span>${esc(n[2])}</span></li>`).join("");
 }
 /* next live */
 function nextLive(){
   const now=new Date();
-  for(let i=0;i<8;i++){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);const s=SITE.schedule[d.getDay()];
-    if(s){const hh=parseInt(s.time)||0;if(i>0||now.getHours()<hh+3)return{d,s}}}
+  for(const x of SCHED()){if(!x.s)continue;const hh=parseInt(x.s.time)||0,st=new Date(x.d);st.setHours(hh,0,0,0);if(now<st.getTime()+3*36e5)return{d:x.d,s:x.s}}
   return null;
 }
 if($("#nextLive")){
@@ -201,9 +204,9 @@ if($("#plist")){
 }
 /* ===== SCHEDULE ===== */
 if($("#week")){
-  const t=new Date().getDay(),mon=new Date();mon.setDate(mon.getDate()-((t+6)%7));
-  $("#week").innerHTML=[1,2,3,4,5,6,0].map((w,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);const s=SITE.schedule[w];
-    return `<div class="day ${s?'':'off'} ${w===t?'today':''}"><div class="d"><small>${DOW[w]}</small>${d.getMonth()+1}/${d.getDate()}</div><div>${s?`<div class="t">${esc(s.time)}　@ ${esc(s.place)}</div><div class="ti">${esc(s.title)}</div>`:`<div class="ti" style="opacity:.6">おやすみ</div>`}</div></div>`}).join("");
+  const T=new Date().toDateString();
+  $("#week").innerHTML=SCHED().map(({d,s})=>{const w=d.getDay();
+    return `<div class="day ${s?'':'off'} ${d.toDateString()===T?'today':''}"><div class="d"><small>${DOW[w]}</small>${d.getMonth()+1}/${d.getDate()}</div><div>${s?`<div class="t">${esc(s.time)}${s.place?"　@ "+esc(s.place):""}</div><div class="ti">${esc(s.title)}</div>`:`<div class="ti" style="opacity:.6">おやすみ</div>`}</div></div>`}).join("")||`<p style="opacity:.7;padding:10px">今週の予定は準備中です。Xでお知らせします。</p>`;
   $("#weekNote").textContent=SITE.scheduleNote;$("#watch2").href=SITE.watchUrl;
   $("#events").innerHTML=SITE.events.map(e=>{const d=new Date(e[0]+"T00:00");return `<div class="event"><div class="dt"><small>${e[0].slice(0,4)}</small>${d.getMonth()+1}/${d.getDate()} <small style="display:inline">${DOW[d.getDay()]}</small></div><div class="ev"><b>${esc(e[2])}</b><span>${esc(e[3])}</span></div>${e[4]&&e[4]!=="#"?`<a href="${esc(e[4])}">詳細</a>`:""}</div>`}).join("");
 }

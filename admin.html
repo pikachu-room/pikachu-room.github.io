@@ -55,8 +55,8 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 .opt img{width:100%;height:120px;object-fit:cover;object-position:top;border-radius:8px;margin-bottom:6px}
 .g3{display:grid;grid-template-columns:90px 1fr;gap:8px}
 .g4{display:grid;grid-template-columns:86px 78px 1fr;gap:8px}
-.dow{display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:center;margin-top:10px;padding:12px;border:1px solid rgba(247,220,124,.25);border-radius:14px;background:rgba(20,16,28,.7)}
-.dow b{grid-row:span 3;font-size:18px}
+.dow{display:grid;grid-template-columns:54px 1fr;gap:8px;align-items:center;margin-top:10px;padding:12px;border:1px solid rgba(247,220,124,.25);border-radius:14px;background:rgba(20,16,28,.7)}
+.dow b{grid-row:span 4;font-size:16px;line-height:1.3;text-align:center}.dow b small{display:block;font-size:13px}.dow b.sat{color:#8fb4ff}.dow b.sun{color:#ff9aab}.dow.is-off input[type=text]{opacity:.4}.offl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--txt);margin:0}.offl input{width:20px;height:20px;margin:0;accent-color:#e8546b}
 .dow b{color:var(--y);text-align:center}
 .dow input{padding:10px 12px;font-size:16px}
 input[type=date]{display:block;min-height:46px;text-align:left}
@@ -130,10 +130,11 @@ input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:1.5em}
   </div>
 
   <div id="v-sch" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">曜日ごとの配信予定です。<br>空にした曜日はお休みです。</p>
+    <p style="font-size:13px;line-height:1.8">はじまりの日から7日分の、配信予定です。<br>HPには、この日付のまま載ります。</p>
+    <label>はじまりの日</label><input id="schStart" type="date">
     <div id="schRows"></div>
     <label>注意書き</label><textarea id="schNote" rows="2"></textarea>
-    <div class="row"><button class="btn" id="schSave" type="button">保存</button></div>
+    <div class="row"><button class="btn" id="schSave" type="button">保存</button><button class="btn d" id="schClear" type="button">予定を消す</button></div>
     <p class="msg" id="schMsg"></p>
   </div>
 
@@ -253,35 +254,29 @@ $("#newsSave").onclick=function(){var clean=news.filter(function(r){return Strin
 
 /* 配信予定 */
 var DW=["日","月","火","水","木","金","土"],sch={};
-function drawSch(){sch=JSON.parse(JSON.stringify(val("schedule")||{}));$("#schNote").value=val("scheduleNote")||"";
-  $("#schRows").innerHTML=[1,2,3,4,5,6,0].map(function(d){var s=sch[d]||{};return '<div class="dow" data-d="'+d+'"><b>'+DW[d]+'</b><input data-f="time" value="'+esc(s.time||"")+'" placeholder="22:00〜"><input data-f="title" value="'+esc(s.title||"")+'" placeholder="雑談配信"><input data-f="place" value="'+esc(s.place||"")+'" placeholder="Mirrativ"></div>'}).join("")}
-$("#schRows").addEventListener("input",function(e){var r=e.target.closest(".dow");if(!r)return;var d=r.dataset.d;sch[d]=sch[d]||{time:"",title:"",place:""};sch[d][e.target.dataset.f]=e.target.value});
-$("#schSave").onclick=function(){var o={};Object.keys(sch).forEach(function(d){var s=sch[d];if(s&&String(s.title||"").trim())o[d]={time:s.time||"",title:s.title,place:s.place||""}});say("#schMsg","保存しています…");save({schedule:o,scheduleNote:$("#schNote").value},"#schMsg")};
-
-
-/* ライブ予定 */
-var evs=[];
-function drawEvt(){evs=(val("events")||[]).map(function(r){return r.slice()});renderEvt()}
-function renderEvt(){$("#evtRows").innerHTML=evs.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><label style="margin-top:0">日付</label><input type="date" data-f="0" value="'+esc(r[0])+'"><label>タイトル</label><input data-f="2" value="'+esc(r[2])+'" placeholder="ワンマンライブ"><label>会場・時間など</label><input data-f="3" value="'+esc(r[3])+'" placeholder="会場名 / 開場 17:30・開演 18:00"><label>リンク（任意）</label><input data-f="4" value="'+esc(r[4]==="#"?"":r[4])+'" placeholder="https://..."><div class="row" style="margin-top:10px"><button class="btn d sm" data-del="'+i+'" type="button">この予定を消す</button></div></div>'}).join("")||'<p class="empty">予定はありません。</p>'}
-$("#evtRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;evs[+i.dataset.i][+e.target.dataset.f]=e.target.value});
-$("#evtRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;evs.splice(+b.dataset.del,1);renderEvt()});
-$("#evtAdd").onclick=function(){evs.push([new Date().toISOString().slice(0,10),"","","",""]);renderEvt()};
-$("#evtSave").onclick=function(){var c=evs.filter(function(r){return r[0]&&String(r[2]).trim()}).map(function(r){return[r[0],"",r[2],r[3]||"",r[4]&&r[4].trim()?r[4].trim():"#"]}).sort(function(a,b){return a[0]<b[0]?-1:1});say("#evtMsg","保存しています…");save({events:c},"#evtMsg")};
-
-/* 経歴 */
-var car=[];
-function drawCar(){car=(val("career")||[]).map(function(r){return r.slice()});renderCar()}
-function renderCar(){$("#carRows").innerHTML=car.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g2"><div><label>年</label><input data-f="0" value="'+esc(r[0])+'" placeholder="2026"></div><div><label>ジャンル</label><input data-f="1" value="'+esc(r[1])+'" placeholder="配信 / 歌 / 役者・声優"></div></div><label>内容</label><textarea data-f="2" rows="2" placeholder="内容">'+esc(r[2])+'</textarea><div class="row" style="margin-top:12px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">経歴はありません。</p>'}
-$("#carRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;car[+i.dataset.i][+e.target.dataset.f]=e.target.value});
-$("#carRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;car.splice(+b.dataset.del,1);renderCar()});
-$("#carAdd").onclick=function(){car.push([String(new Date().getFullYear()),"",""]);renderCar()};
-$("#carSave").onclick=function(){var c=car.filter(function(r){return String(r[2]).trim()});say("#carMsg","保存しています…");save({career:c},"#carMsg")};
-
+var DWN=["日","月","火","水","木","金","土"];
+function isoD(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function monOf(d){var m=new Date(d.getFullYear(),d.getMonth(),d.getDate());m.setDate(m.getDate()-((m.getDay()+6)%7));return m}
+function drawSch(){var sc=val("schedule")||{},st,days=[];
+  if(Array.isArray(sc.days)&&sc.start){st=sc.start;for(var i=0;i<7;i++)days.push(sc.days[i]&&sc.days[i].title?{time:sc.days[i].time||"",title:sc.days[i].title,place:sc.days[i].place||"",off:false}:{time:"",title:"",place:"",off:!!(sc.days[i]&&sc.days[i].off)})}
+  else{var m=new Date();m=new Date(m.getFullYear(),m.getMonth(),m.getDate());st=isoD(m);for(var j=0;j<7;j++){var d=new Date(m);d.setDate(m.getDate()+j);var o=sc[d.getDay()];days.push(o&&o.title?{time:o.time||"",title:o.title,place:o.place||"",off:false}:{time:"",title:"",place:"",off:!o})}}
+  schD={start:st,days:days};$("#schStart").value=st;$("#schNote").value=val("scheduleNote")||"";renderSch()}
+var schD={start:"",days:[]};
+function renderSch(){var st=schD.start?new Date(schD.start+"T00:00"):null;
+  $("#schRows").innerHTML=schD.days.map(function(s,i){var lb="",cl="";if(st&&!isNaN(st)){var d=new Date(st);d.setDate(st.getDate()+i);lb=(d.getMonth()+1)+"/"+d.getDate()+"<small>"+DWN[d.getDay()]+"</small>";cl=d.getDay()===6?"sat":d.getDay()===0?"sun":""}else lb="日付<small>未設定</small>";
+    return '<div class="dow'+(s.off?" is-off":"")+'" data-i="'+i+'"><b class="'+cl+'">'+lb+'</b><input type="text" data-f="time" value="'+esc(s.time)+'" placeholder="22:00〜"><input type="text" data-f="title" value="'+esc(s.title)+'" placeholder="雑談配信"><input type="text" data-f="place" value="'+esc(s.place)+'" placeholder="Mirrativ"><label class="offl"><input type="checkbox" data-f="off"'+(s.off?" checked":"")+'>お休み</label></div>'}).join("")}
+$("#schStart").addEventListener("change",function(){schD.start=this.value;renderSch()});
+$("#schRows").addEventListener("input",function(e){var r=e.target.closest(".dow");if(!r)return;var s=schD.days[+r.dataset.i],f=e.target.dataset.f;if(f==="off"){s.off=e.target.checked;r.classList.toggle("is-off",s.off)}else s[f]=e.target.value});
+$("#schSave").onclick=function(){if(!schD.start){say("#schMsg","はじまりの日を選んでください。");return}
+  var o={start:schD.start,days:schD.days.map(function(s){return !s.off&&String(s.title||"").trim()?{time:s.time||"",title:s.title,place:s.place||""}:{}})};
+  say("#schMsg","保存しています…");save({schedule:o,scheduleNote:$("#schNote").value},"#schMsg")};
+$("#schClear").onclick=function(){if(!confirm("HPの配信予定を、すべて消しますか？"))return;say("#schMsg","保存しています…");save({schedule:{days:[]}},"#schMsg");schD.days=schD.days.map(function(){return{time:"",title:"",place:"",off:true}});renderSch()};
 /* 予定表の画像 */
 var siCv=$("#siCv"),siX=siCv.getContext("2d"),siAv=new Image();siAv.src="img/icon-v2-192.png";
 function drawSI(){load().then(function(){paintSI()}).catch(function(){paintSI()});if(document.fonts)document.fonts.load("700 30px 'Zen Maru Gothic'").then(paintSI,function(){})}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-function paintSI(){var x=siX,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif",W=1200,P=60,sc=val("schedule")||{},rows=[1,2,3,4,5,6,0].filter(function(d){return sc[d]&&sc[d].title}),H=Math.max(630,P+110+Math.max(rows.length,1)*92+120);
+function schRows(){var sc=val("schedule")||{},o=[];if(Array.isArray(sc.days)&&sc.start){var st=new Date(sc.start+"T00:00");sc.days.slice(0,7).forEach(function(x,i){if(x&&x.title){var d=new Date(st);d.setDate(st.getDate()+i);o.push({w:d.getDay(),md:(d.getMonth()+1)+"/"+d.getDate(),s:x})}})}else{var m=monOf(new Date());for(var i=0;i<7;i++){var d=new Date(m);d.setDate(m.getDate()+i);var x=sc[d.getDay()];if(x&&x.title)o.push({w:d.getDay(),md:(d.getMonth()+1)+"/"+d.getDate(),s:x})}}return o}
+function paintSI(){var x=siX,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif",W=1200,P=60,sc=val("schedule")||{},rows=schRows(),H=Math.max(630,P+110+Math.max(rows.length,1)*92+120);
   siCv.width=W;siCv.height=H;var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#2f2a3a");g.addColorStop(1,"#3a1f30");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle="rgba(247,220,124,.13)";for(var yy=22;yy<H;yy+=44)for(var xx=22+((yy/44)%2?22:0);xx<W;xx+=44){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
   var gl=x.createRadialGradient(80,0,0,80,0,520);gl.addColorStop(0,"rgba(247,220,124,.22)");gl.addColorStop(1,"rgba(247,220,124,0)");x.fillStyle=gl;x.fillRect(0,0,W,H);
@@ -289,9 +284,9 @@ function paintSI(){var x=siX,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sa
   x.fillStyle="#e8546b";rr(x,P,P-6,tw,70,35);x.fill();x.fillStyle="#fff";x.fillText("⚡ "+tt,P+28,P+30);
   var y=P+100;if(!rows.length){x.fillStyle="#fff6dc";x.font="700 40px "+F;x.fillText("予定は準備中です",P+10,y+40)}
   rows.forEach(function(d){x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=16;x.shadowOffsetY=5;x.fillStyle="#fff6dc";rr(x,P,y,W-P*2,80,28);x.fill();x.restore();x.lineWidth=4;x.strokeStyle="#f7dc7c";rr(x,P,y,W-P*2,80,28);x.stroke();
-    x.fillStyle="#e8546b";x.beginPath();x.arc(P+52,y+40,28,0,7);x.fill();x.fillStyle="#fff";x.font="900 32px "+F;x.textAlign="center";x.fillText(DW[d],P+52,y+42);x.textAlign="left";
-    x.fillStyle="#2f2a3a";x.font="900 34px "+F;x.fillText(sc[d].time||"",P+100,y+41);x.font="700 36px "+F;x.fillText(sc[d].title,P+330,y+41);
-    x.font="700 28px "+F;x.fillStyle="#8a6a4a";x.textAlign="right";x.fillText(sc[d].place||"",W-P-30,y+41);x.textAlign="left";y+=92});
+    x.fillStyle="#e8546b";x.beginPath();x.arc(P+52,y+40,28,0,7);x.fill();x.fillStyle="#fff";x.font="900 32px "+F;x.textAlign="center";x.fillText(DWN[d.w],P+52,y+42);x.textAlign="left";x.fillStyle="#8a6a4a";x.font="900 32px "+F;x.fillText(d.md,P+100,y+41);
+    x.fillStyle="#2f2a3a";x.font="900 34px "+F;x.fillText(d.s.time||"",P+210,y+41);x.font="700 36px "+F;x.fillText(d.s.title,P+420,y+41);
+    x.font="700 28px "+F;x.fillStyle="#8a6a4a";x.textAlign="right";x.fillText(d.s.place||"",W-P-30,y+41);x.textAlign="left";y+=92});
   var nt=val("scheduleNote");if(nt){x.fillStyle="#fff6dc";x.globalAlpha=.85;x.font="700 24px "+F;x.fillText(nt,P,H-86);x.globalAlpha=1}
   x.fillStyle="#f7dc7c";x.font="700 28px "+F;x.textAlign="right";x.fillText("ぴかちゅーの店 ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
 $("#siTitle").addEventListener("input",paintSI);$("#siRedraw").onclick=drawSI;
