@@ -1081,3 +1081,11 @@ body:has(#cutin) #fx{display:none}
 
 /* 移行中は背景のゆっくりした動きを止める */
 body:has(#cutin) #barbg,body:has(#cutin) .hero::before{animation-play-state:paused}
+
+/* ページ移行の軽量化(3): 電流を「毎フレーム描き直し」から「点滅だけ」に */
+.ci-el path,.ci-el .e1,.ci-el .e2,.ci-el .e3,.ci-el .e4{animation:none}
+.ci-el .e1{stroke-dasharray:260 740;stroke-dashoffset:-60}.ci-el .e2{stroke-dasharray:160 840;stroke-dashoffset:-520}.ci-el .e3{stroke-dasharray:240 760;stroke-dashoffset:-300}.ci-el .e4{stroke-dasharray:150 850;stroke-dashoffset:-760}
+.ci-el path.eb{animation:none;stroke-dasharray:100;stroke-dashoffset:0;opacity:.85}
+.ci-bolts .ci-el{will-change:opacity;animation:ciFl .5s steps(1) infinite}
+@keyframes ciFl{0%{opacity:1}22%{opacity:.45}41%{opacity:1}63%{opacity:.6}82%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.ci-bolts .ci-el{animation:none}}
