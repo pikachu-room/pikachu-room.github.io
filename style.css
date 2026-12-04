@@ -1065,3 +1065,16 @@ footer .nw{white-space:nowrap}
 
 /* スタンプ：ランダムなお酒のイラスト（イラストセンター） */
 .st.on img{width:auto;height:auto;max-width:72%;max-height:86%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6));animation:pop .4s}
+
+/* ページ移行の軽量化(2): 重い描画効果を外す */
+body:has(#cutin) #fx{display:none}
+.ci-art img.bg{display:none}
+.ci-art{background:#15121d}
+.ci-band:not(.ci-bolts)::before{filter:none}
+.ci-el{filter:none}
+.ci-el path,.ci-el .e3,.ci-el .e4{filter:none}
+.ci-el .e1,.ci-el .e3{stroke-width:3}
+.ci-el .e2,.ci-el .e4{stroke-width:2.4}
+#cutin .ci-band:not(.ci-bolts){backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translate3d(-135vw,0,0)}
+#cutin.in .ci-band:not(.ci-bolts),#cutin.hold .ci-band:not(.ci-bolts){transform:translate3d(0,0,0)}
+#cutin.out .ci-band:not(.ci-bolts){transform:translate3d(135vw,0,0)}

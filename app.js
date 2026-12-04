@@ -412,7 +412,7 @@ if($("#links")){
   function play(k,cb){
     try{sessionStorage.setItem("cutin",k)}catch(_){}
     const d=build(k);document.body.appendChild(d);
-    const go=()=>{requestAnimationFrame(()=>d.classList.add("in"));window.PIKAFX&&PIKAFX.burst(innerWidth/2,innerHeight/2,18);setTimeout(cb,760);setTimeout(()=>d.remove(),4500)};
+    const go=()=>{requestAnimationFrame(()=>d.classList.add("in"));window.PIKAFX&&PIKAFX.burst(innerWidth/2,innerHeight/2,8);setTimeout(cb,760);setTimeout(()=>d.remove(),4500)};
     barOK?go():Promise.race([barP,new Promise(r=>setTimeout(r,900))]).then(go);
   }
   /* 戻る・進むで復元されたとき、出発側の幕が残って止まらないように */
