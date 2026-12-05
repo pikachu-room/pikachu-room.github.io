@@ -18,12 +18,7 @@ const SITE = {
     ["2026.11.27", "INFO", "おみくじとスタンプを追加しました。"]
   ],
   // 今週の配信予定: 曜日(0=日〜6=土)
-  schedule: {
-    1: {time:"22:00〜", title:"雑談配信", place:"Mirrativ"},
-    3: {time:"22:00〜", title:"歌枠", place:"Mirrativ"},
-    5: {time:"21:30〜", title:"ゲーム配信", place:"Mirrativ"},
-    6: {time:"20:00〜", title:"ライブ配信", place:""}
-  },
+  schedule: {},
   scheduleNote: "※予定は変更になることがあります。最新情報はXでお知らせします。",
   events: [
     ["2026-12-20","SAT","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"],
