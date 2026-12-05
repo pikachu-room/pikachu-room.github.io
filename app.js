@@ -544,7 +544,10 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.body.appendChild(a)}catch(_){}})();
 /* 他のページの画像を、ひまな時間にあらかじめ読み込んでおく（ページ移行で画像が遅れないように） */
 (()=>{if(!/^https?:/.test(location.protocol))return;const cn=navigator.connection||{};if(cn.saveData)return;
-  const L=["bar-dim","art-amongus","art-fuwa","art-goldfish","art-halloween","art-minecraft","art-neon","art-party","art-rose","art-sunglass","counter-full","hero-full3","photo-1","photo-2","photo-3","bokeh","counter","chibi-apple","mouse-sketch","hero-art","bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9"].map(n=>"img/"+n+".webp");
+  const L=["bar-dim","art-amongus","art-fuwa","art-goldfish","art-halloween","art-minecraft","art-neon","art-party","art-rose","art-sunglass","counter-full","hero-full3","photo-1","photo-2","photo-3","counter","chibi-apple","mouse-sketch","hero-art","bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9"].map(n=>"img/"+n+".webp");
   const go=()=>{let i=0;const next=()=>{if(i>=L.length)return;const im=new Image();im.decoding="async";im.onload=im.onerror=()=>setTimeout(next,60);im.src=L[i++]};next()};
   const idle=window.requestIdleCallback||(f=>setTimeout(f,1800));
   addEventListener("load",()=>idle(go,{timeout:4000}))})();
+
+/* 画像が一時的に読み込めなかったとき、1回だけ読み直す（通信が混んだときの「？」表示を防ぐ） */
+document.addEventListener("error",e=>{const t=e.target;if(!t||t.tagName!=="IMG"||t.dataset.rt)return;t.dataset.rt="1";const s=t.getAttribute("src");if(!s||s.startsWith("data:"))return;setTimeout(()=>{t.src=s+(s.includes("?")?"&":"?")+"r="+Date.now()},900)},true);
