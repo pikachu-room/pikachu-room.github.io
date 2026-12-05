@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-v2-192.png"><link rel="icon" href="img/icon-v2-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Oswald:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1204Y">
+<link rel="stylesheet" href="style.css?v=1204Z">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"ぴかちゅー","alternateName":"PIKACHU","jobTitle":["配信者","歌い手","声優"],"birthPlace":"兵庫県","sameAs":["https://x.com/pikamirrativ","https://www.tiktok.com/@utamita_yusuke","https://youtube.com/channel/UCbMO1rQFf-qX8_3Vxm3fnWQ"]}</script>
 <link rel="preload" as="image" href="img/hero-full3.webp">
 </head>
@@ -30,6 +30,13 @@
 <main>
   <section class="reveal"><div class="sec-head"><h2>NEWS</h2><small>お知らせ</small></div><div class="card"><ul class="news" id="newsList"></ul></div></section>
   <section class="reveal"><div class="sec-head"><h2>NEXT LIVE</h2><small>次の配信</small></div><div class="card next" id="nextLive"></div><a class="more" href="schedule.html">今週の予定・ライブ情報を見る →</a></section>
+  <section class="reveal" id="message"><div class="sec-head"><h2>MESSAGE</h2><small>匿名メッセージ</small></div>
+    <div class="card msgbox" id="msgBox"><div class="mtitle">✉ メッセージを送る（匿名）</div>
+      <p class="mnote">ぴかちゅーに届きます。お名前は要りません。</p>
+      <textarea id="mBody" maxlength="300" rows="4" placeholder="応援・感想・聞いてみたいことなど"></textarea>
+      <div class="mrow"><span id="mCnt">0 / 300</span><button type="button" class="cta" id="mSend">送る</button></div>
+      <p class="mmsg" id="mMsg" role="status"></p>
+    </div></section>
   <section class="reveal"><div class="sec-head"><h2>MENU</h2><small>メニュー</small></div>
     <div class="menu">
       <a class="mtile" href="profile.html"><b>PROFILE</b><span>プロフィール・経歴</span><p>ぴかちゅーのこと、出演歴。</p></a>
@@ -41,17 +48,10 @@
       <a class="mtile" href="omikuji.html"><b>OMIKUJI</b><span>おみくじ・スタンプカード</span><p>1日1回、ビリビリ運勢。</p></a>
       <a class="mtile" href="links.html"><b>LINKS</b><span>リンク・ご依頼</span><p>SNSと出演・制作依頼の窓口。</p></a>
     </div></section>
-  <section class="reveal"><div class="sec-head"><h2>MESSAGE</h2><small>匿名メッセージ</small></div>
-    <details class="card msgbox" id="msgBox"><summary>メッセージを送る（匿名）</summary>
-      <p class="mnote">ぴかちゅーに届きます。お名前は要りません。</p>
-      <textarea id="mBody" maxlength="300" rows="4" placeholder="応援・感想・聞いてみたいことなど"></textarea>
-      <div class="mrow"><span id="mCnt">0 / 300</span><button type="button" class="cta" id="mSend">送る</button></div>
-      <p class="mmsg" id="mMsg" role="status"></p>
-    </details></section>
 </main>
 <noscript><p class="ns">このサイトの表示にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
-<script src="fx.js?v=1204Y"></script>
-<script src="app.js?v=1204Y"></script>
+<script src="fx.js?v=1204Z"></script>
+<script src="app.js?v=1204Z"></script>
 <script>
 (function(){var b=document.getElementById("mBody"),c=document.getElementById("mCnt"),m=document.getElementById("mMsg"),s=document.getElementById("mSend");if(!b)return;
 b.addEventListener("input",function(){c.textContent=b.value.length+" / 300"});
