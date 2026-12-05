@@ -546,3 +546,9 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   const a=document.createElement("a");a.href="admin.html";a.textContent="‹ 管理にもどる";
   a.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:99999;padding:11px 18px;border-radius:99px;background:#2f2a3a;color:#f7dc7c;border:1.5px solid #f7dc7c;font:900 14px 'Zen Maru Gothic',sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.5)";
   document.body.appendChild(a)}catch(_){}})();
+/* 他のページの画像を、ひまな時間にあらかじめ読み込んでおく（ページ移行で画像が遅れないように） */
+(()=>{if(!/^https?:/.test(location.protocol))return;const cn=navigator.connection||{};if(cn.saveData)return;
+  const L=["bar-dim","counter-full","hero-full3","photo-1","photo-2","photo-3","bokeh","counter","chibi-apple","mouse-sketch","hero-art","bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2"].map(n=>"img/"+n+".webp");
+  const go=()=>{let i=0;const next=()=>{if(i>=L.length)return;const im=new Image();im.decoding="async";im.onload=im.onerror=()=>setTimeout(next,60);im.src=L[i++]};next()};
+  const idle=window.requestIdleCallback||(f=>setTimeout(f,1800));
+  addEventListener("load",()=>idle(go,{timeout:4000}))})();
