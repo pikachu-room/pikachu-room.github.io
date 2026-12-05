@@ -7,15 +7,15 @@
 <title>ぴかちゅー管理 | HP更新ページ</title>
 <meta name="theme-color" content="#2f2a3a"><meta name="color-scheme" content="dark">
 <link rel="icon" href="img/icon-admin-192.png"><link rel="apple-touch-icon" href="img/icon-admin-180.png"><link rel="manifest" href="admin.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="HP更新"><meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Kaisei+Decol:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 :root{--y:#f7dc7c;--r:#e8546b;--ink:#2f2a3a;--txt:#fff6dc}
-body{background-image:linear-gradient(rgba(20,15,26,.55),rgba(20,15,26,.82)),url(img/bar-dim.webp);background-size:cover;background-position:40% 8%;background-attachment:fixed;font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;color:var(--txt);background-color:#1c1724;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px calc(env(safe-area-inset-bottom,0px) + 70px)}
+body{background-image:linear-gradient(rgba(20,15,26,.55),rgba(20,15,26,.82)),url(img/bar-dim.webp);background-size:cover;background-position:40% 8%;background-attachment:fixed;font-family:"Kaisei Decol","Hiragino Mincho ProN",serif;color:var(--txt);background-color:#1c1724;min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px calc(env(safe-area-inset-bottom,0px) + 70px)}
 main{max-width:640px;margin:0 auto}
-h1{font-family:Oswald,"Zen Maru Gothic",sans-serif;color:#ffe9a8;font-size:30px;letter-spacing:.08em;text-shadow:0 0 6px rgba(247,220,124,.9),0 0 18px rgba(247,220,124,.55),0 0 34px rgba(232,84,107,.45);line-height:1.25}
-h1 small{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:13px;color:var(--txt);text-shadow:none;letter-spacing:.04em;margin-top:6px;opacity:.9}
+h1{font-family:Staatliches,"Kaisei Decol",sans-serif;color:#ffe9a8;font-size:30px;letter-spacing:.08em;text-shadow:0 0 6px rgba(247,220,124,.9),0 0 18px rgba(247,220,124,.55),0 0 34px rgba(232,84,107,.45);line-height:1.25}
+h1 small{display:block;font-family:"Kaisei Decol",sans-serif;font-size:13px;color:var(--txt);text-shadow:none;letter-spacing:.04em;margin-top:6px;opacity:.9}
 h2{font-size:15px;color:var(--y);letter-spacing:.08em;margin:6px 0 10px}
 .card{background:rgba(24,19,32,.82);border:1.5px solid rgba(247,220,124,.4);border-radius:18px;padding:18px;margin:18px 0;box-shadow:0 0 18px rgba(247,220,124,.12),inset 0 0 22px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 label{display:block;font-weight:700;font-size:13px;color:var(--y);margin:12px 0 6px}
@@ -86,7 +86,7 @@ h1{font-size:25px}h1 small{font-size:11.5px;margin-top:3px}
 .gimg{display:flex;gap:12px;align-items:center}.gprev{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(247,220,124,.35);background:#211a2c;flex:none}.gbt{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .row.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:5;margin:14px -8px 0;padding:18px 8px 6px;background:linear-gradient(rgba(24,19,32,0),rgba(24,19,32,.96) 38%);border-radius:0 0 14px 14px}
 .back{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px;background:linear-gradient(rgba(20,15,26,.97) 80%,rgba(20,15,26,0))}
-</style>
+html{font-synthesis:none}</style>
 </head>
 <body>
 <main>
@@ -380,10 +380,10 @@ $("#fortSave").onclick=function(){var o=fort.map(function(r){var l=r.list.filter
 
 /* 予定表の画像 */
 var siCv=$("#siCv"),siX=siCv.getContext("2d"),siAv=new Image();siAv.src="img/icon-v2-192.png";
-function drawSI(){load().then(function(){paintSI()}).catch(function(){paintSI()});if(document.fonts)document.fonts.load("700 30px 'Zen Maru Gothic'").then(paintSI,function(){})}
+function drawSI(){load().then(function(){paintSI()}).catch(function(){paintSI()});if(document.fonts)document.fonts.load("700 30px 'Kaisei Decol'").then(paintSI,function(){})}
 function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
 function schRows(){var sc=val("schedule")||{},o=[];if(Array.isArray(sc.days)&&sc.start){var st=new Date(sc.start+"T00:00");sc.days.slice(0,7).forEach(function(x,i){if(x&&x.title){var d=new Date(st);d.setDate(st.getDate()+i);o.push({w:d.getDay(),md:(d.getMonth()+1)+"/"+d.getDate(),s:x})}})}else{var m=monOf(new Date());for(var i=0;i<7;i++){var d=new Date(m);d.setDate(m.getDate()+i);var x=sc[d.getDay()];if(x&&x.title)o.push({w:d.getDay(),md:(d.getMonth()+1)+"/"+d.getDate(),s:x})}}return o}
-function paintSI(){var x=siX,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif",W=1200,P=60,sc=val("schedule")||{},rows=schRows(),H=Math.max(630,P+110+Math.max(rows.length,1)*92+120);
+function paintSI(){var x=siX,F="'Kaisei Decol','Hiragino Mincho ProN',serif",W=1200,P=60,sc=val("schedule")||{},rows=schRows(),H=Math.max(630,P+110+Math.max(rows.length,1)*92+120);
   siCv.width=W;siCv.height=H;var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#2f2a3a");g.addColorStop(1,"#3a1f30");x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle="rgba(247,220,124,.13)";for(var yy=22;yy<H;yy+=44)for(var xx=22+((yy/44)%2?22:0);xx<W;xx+=44){x.beginPath();x.arc(xx,yy,3,0,7);x.fill()}
   var gl=x.createRadialGradient(80,0,0,80,0,520);gl.addColorStop(0,"rgba(247,220,124,.22)");gl.addColorStop(1,"rgba(247,220,124,0)");x.fillStyle=gl;x.fillRect(0,0,W,H);
@@ -417,7 +417,7 @@ function rwrap(text,font,maxW){var x=rX;x.font=font;var out=[],W=function(t){ret
       Array.from(k).forEach(function(ch){if(W(line+ch)>maxW&&line){if(NOHEAD.indexOf(ch)>=0){line+=ch;return}out.push(line);line=ch}else line+=ch})});out.push(line)});
   for(var q=0;q<3;q++){var n=out.length;if(n<2)break;var last=Array.from(out[n-1]);if(last.length>2)break;var prev=Array.from(out[n-2]);if(prev.length<4)break;var mv=prev.pop();if(NOHEAD.indexOf(mv)>=0)break;out[n-2]=prev.join("");out[n-1]=mv+out[n-1]}
   return out}
-function paintR(){var t=RT[rth],x=rX,W=1200,P=64,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif",msg=$("#rMsg").value.trim()||"　",rep=$("#rRep").value.trim()||"　",tag=$("#rTag").value.trim();
+function paintR(){var t=RT[rth],x=rX,W=1200,P=64,F="'Kaisei Decol','Hiragino Mincho ProN',serif",msg=$("#rMsg").value.trim()||"　",rep=$("#rRep").value.trim()||"　",tag=$("#rTag").value.trim();
   var mF="700 44px "+F,rF="700 42px "+F,mL=rwrap(msg,mF,W-P*2-80),AVW=150,rL=rwrap(rep,rF,W-P*2-AVW-90),mLH=70,rLH=66,pillH=tag?70:0,mH=mL.length*mLH+64,rH=Math.max(rL.length*rLH+60,110);
   var H=Math.max(630,P+pillH+(tag?26:0)+mH+40+Math.max(rH,AVW+40)+70+44);rCv.width=W;rCv.height=H;
   var g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,t.bg[0]);g.addColorStop(1,t.bg[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
@@ -430,7 +430,7 @@ function paintR(){var t=RT[rth],x=rX,W=1200,P=64,F="'Zen Maru Gothic','Hiragino 
   var ax=P+AVW/2,ay=y+AVW/2;x.save();x.shadowColor="rgba(0,0,0,.4)";x.shadowBlur=18;x.beginPath();x.arc(ax,ay,AVW/2,0,7);x.fillStyle="#fff6dc";x.fill();x.restore();
   x.save();x.beginPath();x.arc(ax,ay,AVW/2-7,0,7);x.clip();if(rAvOk)x.drawImage(rAv,ax-AVW/2+7,ay-AVW/2+7,AVW-14,AVW-14);x.restore();
   x.lineWidth=6;x.strokeStyle=t.edge;x.beginPath();x.arc(ax,ay,AVW/2-3,0,7);x.stroke();
-  x.fillStyle=t.nameT;x.font="900 30px "+F;x.textAlign="center";x.fillText("ぴかちゅー",ax,y+AVW+30);x.textAlign="left";
+  x.fillStyle=t.nameT;x.font="700 30px "+F;x.textAlign="center";x.fillText("ぴかちゅー",ax,y+AVW+30);x.textAlign="left";
   var bx=P+AVW+36,bw=W-P-bx,by=y+Math.max(0,(AVW-rH)/2),rg=x.createLinearGradient(bx,by,bx+bw,by+rH);rg.addColorStop(0,t.rep[0]);rg.addColorStop(1,t.rep[1]);
   x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=rg;rr(x,bx,by,bw,rH,34);x.fill();x.beginPath();x.moveTo(bx+2,by+rH/2-18);x.lineTo(bx-26,by+rH/2);x.lineTo(bx+2,by+rH/2+18);x.closePath();x.fill();x.restore();
   x.fillStyle=t.repT;x.font=rF;var ty=by+rH/2-(rL.length-1)*rLH/2;rL.forEach(function(l,i){x.fillText(l,bx+42,ty+i*rLH)});
@@ -438,7 +438,7 @@ function paintR(){var t=RT[rth],x=rX,W=1200,P=64,F="'Zen Maru Gothic','Hiragino 
 function rSync(){[].forEach.call($("#rSw").children,function(w,i){w.firstChild.classList.toggle("on",i===rth)})}
 RT.forEach(function(t,i){var w=document.createElement("div");w.className="sc";var b=document.createElement("button");b.type="button";b.style.background="linear-gradient(135deg,"+t.bg[0]+" 45%,"+t.pill+" 45%)";var l=document.createElement("span");l.textContent=t.n;w.appendChild(b);w.appendChild(l);b.onclick=function(){rth=i;try{localStorage.setItem("rth",i)}catch(e){}rSync();paintR()};$("#rSw").appendChild(w)});rSync();
 ["#rMsg","#rRep","#rTag"].forEach(function(q){$(q).addEventListener("input",paintR)});
-function openReply(m){$("#rMsg").value=m||"";$("#rRep").value="";$("#rsheet").hidden=false;$("#rsheet").scrollTop=0;document.body.style.overflow="hidden";if(document.fonts)document.fonts.load("700 40px 'Zen Maru Gothic'").then(paintR,function(){});paintR()}
+function openReply(m){$("#rMsg").value=m||"";$("#rRep").value="";$("#rsheet").hidden=false;$("#rsheet").scrollTop=0;document.body.style.overflow="hidden";if(document.fonts)document.fonts.load("700 40px 'Kaisei Decol'").then(paintR,function(){});paintR()}
 window.__openReply=openReply;
 $("#rClose").onclick=function(){$("#rsheet").hidden=true;document.body.style.overflow="";loadMsg()};
 $("#rSave").onclick=function(){rCv.toBlob(function(b){var f=new File([b],"reply.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="reply.png";a.click()},"image/png")};

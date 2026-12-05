@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#2f2a3a"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="color-scheme" content="dark">
 <link rel="icon" href="img/icon-v2-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Staatliches&family=Kaisei+Decol:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--y:#f7dc7c;--r:#e8546b;--ink:#2f2a3a;--txt:#fff6dc;--sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
+:root{--y:#f7dc7c;--r:#e8546b;--ink:#2f2a3a;--txt:#fff6dc;--sans:"Kaisei Decol","Hiragino Mincho ProN",serif}
 body{font-family:var(--sans);color:var(--txt);background:linear-gradient(165deg,#2f2a3a,#241f30 40%,#3a1f30);min-height:100vh;padding:calc(env(safe-area-inset-top,0px) + 22px) 18px calc(env(safe-area-inset-bottom,0px) + 60px);-webkit-font-smoothing:antialiased}
 .w{max-width:620px;margin:0 auto}
 .back{display:inline-block;margin-bottom:14px;padding:8px 16px;border:1.5px solid var(--y);border-radius:99px;color:var(--y);font-weight:900;font-size:14px;text-decoration:none}
-h1{font-family:"Oswald",var(--sans);color:var(--y);font-size:30px;letter-spacing:.06em;text-shadow:2px 2px 0 var(--r);line-height:1.2}
+h1{font-family:"Staatliches",var(--sans);color:var(--y);font-size:30px;letter-spacing:.06em;text-shadow:2px 2px 0 var(--r);line-height:1.2}
 .sub{font-size:13px;margin:6px 0 18px;opacity:.85}
 label{display:block;font-weight:700;font-size:13px;color:var(--y);letter-spacing:.1em;margin:14px 0 6px}
 textarea,input[type=text]{width:100%;font:inherit;font-size:16px;color:var(--txt);background:rgba(31,27,41,.8);border:1.5px solid rgba(247,220,124,.35);border-radius:14px;padding:12px 14px;resize:vertical;line-height:1.6}
@@ -31,7 +31,7 @@ canvas{width:100%;height:auto;display:block}
 .note{font-size:12px;opacity:.8;line-height:1.8;margin-top:14px}
 .tt{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--y);color:var(--ink);font-weight:900;padding:10px 20px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s}
 .tt.on{opacity:1}
-</style>
+html{font-synthesis:none}</style>
 </head>
 <body>
 <div class="w">
@@ -104,7 +104,7 @@ function wrap(text,font,maxW){
 function rr(x,y,w,h,r){cx.beginPath();cx.moveTo(x+r,y);cx.arcTo(x+w,y,x+w,y+h,r);cx.arcTo(x+w,y+h,x,y+h,r);cx.arcTo(x,y+h,x,y,r);cx.arcTo(x,y,x+w,y,r);cx.closePath()}
 
 function draw(){
-  const t=THEMES[th],W=1200,P=64,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sans-serif";
+  const t=THEMES[th],W=1200,P=64,F="'Kaisei Decol','Hiragino Mincho ProN',serif";
   const msg=$("#msg").value.trim()||"　",rep=$("#rep").value.trim()||"　",tag=$("#tag").value.trim();
   const mF=`700 44px ${F}`,rF=`700 42px ${F}`;
   const mL=wrap(msg,mF,W-P*2-80),AVW=150,rL=wrap(rep,rF,W-P*2-AVW-90);
@@ -137,7 +137,7 @@ function draw(){
   cx.save();cx.beginPath();cx.arc(ax,ay,AVW/2-7,0,7);cx.clip();
   if(avOk)cx.drawImage(av,ax-AVW/2+7,ay-AVW/2+7,AVW-14,AVW-14);cx.restore();
   cx.lineWidth=6;cx.strokeStyle=t.cardEdge;cx.beginPath();cx.arc(ax,ay,AVW/2-3,0,7);cx.stroke();
-  cx.fillStyle=t.nameT;cx.font=`900 30px ${F}`;cx.textAlign="center";cx.fillText(NAME,ax,y+AVW+30);cx.textAlign="left";
+  cx.fillStyle=t.nameT;cx.font=`700 30px ${F}`;cx.textAlign="center";cx.fillText(NAME,ax,y+AVW+30);cx.textAlign="left";
   /* お返事 */
   const bx=P+AVW+36,bw=W-P-bx;
   const by=y+Math.max(0,(AVW-rH)/2);
@@ -154,7 +154,7 @@ function draw(){
 }
 try{var _m=new URLSearchParams(location.search).get("m");if(_m){$("#msg").value=_m;$("#rep").value=""}}catch(_){}
 ["#msg","#rep","#tag"].forEach(s=>$(s).addEventListener("input",draw));
-const ready=()=>Promise.all([document.fonts.load("700 40px 'Zen Maru Gothic'"),document.fonts.load("900 30px 'Zen Maru Gothic'")]).catch(()=>{}).then(draw);
+const ready=()=>Promise.all([document.fonts.load("700 40px 'Kaisei Decol'"),document.fonts.load("700 30px 'Kaisei Decol'")]).catch(()=>{}).then(draw);
 ready();document.fonts&&document.fonts.ready.then(draw);
 const tt=$("#tt"),toast=s=>{tt.textContent=s;tt.classList.add("on");setTimeout(()=>tt.classList.remove("on"),1800)};
 const blob=()=>new Promise(r=>cv.toBlob(r,"image/png"));

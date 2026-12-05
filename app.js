@@ -540,7 +540,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
 /* 管理画面から来たときだけ「管理にもどる」ボタンを出す */
 (()=>{try{if(/[?&]admin=1/.test(location.search))sessionStorage.setItem("pika_from_admin","1");if(sessionStorage.getItem("pika_from_admin")!=="1")return;
   const a=document.createElement("a");a.href="admin.html";a.textContent="‹ 管理にもどる";
-  a.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:99999;padding:11px 18px;border-radius:99px;background:#2f2a3a;color:#f7dc7c;border:1.5px solid #f7dc7c;font:900 14px 'Zen Maru Gothic',sans-serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.5)";
+  a.style.cssText="position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);z-index:99999;padding:11px 18px;border-radius:99px;background:#2f2a3a;color:#f7dc7c;border:1.5px solid #f7dc7c;font:700 14px 'Kaisei Decol',serif;text-decoration:none;box-shadow:0 4px 16px rgba(0,0,0,.5)";
   document.body.appendChild(a)}catch(_){}})();
 /* 他のページの画像を、ひまな時間にあらかじめ読み込んでおく（ページ移行で画像が遅れないように） */
 (()=>{if(!/^https?:/.test(location.protocol))return;const cn=navigator.connection||{};if(cn.saveData)return;
