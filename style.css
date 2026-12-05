@@ -1105,3 +1105,5 @@ body:has(#cutin) #barbg,body:has(#cutin) .hero::before{animation-play-state:paus
 .ci-bolts .ci-el{display:none}
 
 .msgbox .mtitle{font-weight:900;color:var(--y,#f7dc7c);letter-spacing:.06em;font-size:16px}.msgbox .mnote{margin-top:6px}
+
+#message{scroll-margin-top:84px}

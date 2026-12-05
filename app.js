@@ -104,7 +104,7 @@ const SCHED=()=>{const sc=SITE.schedule||{},out=[],T=new Date();T.setHours(0,0,0
     sc.days.slice(0,7).forEach((x,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);out.push({d,s:x&&x.title?x:null})});return out}
   const mon=new Date(T);mon.setDate(T.getDate()-((T.getDay()+6)%7));
   for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);out.push({d,s:sc[d.getDay()]||null})}return out};
-const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"]];
+const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"],["index.html#message","MESSAGE","匿名メッセージ"]];
 const FORTUNES=[
  {r:"大吉",m:"今日はビリビリ絶好調！\n気になってたことに飛びこんで！",l:"ラッキー：黄色いもの"},
  {r:"吉",m:"いい流れが来てるよ。\n好きな歌を口ずさんでみて。",l:"ラッキー：イヤホン"},
@@ -135,8 +135,9 @@ const DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"], DOWJ=["日","月","火","
     <nav><a class="logo" href="index.html">${MOUSE_IMG}<span>${esc(SITE.name)}</span></a>
       <ul>${PAGES.slice(1).map(p=>`<li><a href="${p[0]}" class="${p[0]===cur?'cur':''}">${p[1]}</a></li>`).join("")}</ul>
       <button class="burger" id="burger" aria-label="menu"><i></i></button></nav>
-    <div class="mmenu shelfmenu" id="mmenu" role="navigation" aria-label="メニュー">${PAGES.map((p,i)=>{const L=[[6,0,1,-1],[58,-4,1.05,-1],[20,3,.95,-1],[104,0,1.1,0,22],[40,6,1,-1],[10,-2,1.05,-1],[84,0,.95,1,16],[30,-6,1.05,-1],[66,2,1,2,14]][i];return `<a href="${p[0]}" class="${p[0]===cur?"cur":""}" style="--d:${i*.05}s;--x:${L[0]}px;--r:${L[1]}deg;--s:${L[2]}"><span>${p[1]}<small>${p[2]}</small></span><img class="bt" src="img/bt-${i}.webp" alt="">${L[3]>=0?`<img class="bx" style="--x:${L[4]}px" src="img/bx-${L[3]}.webp" alt="">`:""}</a>`}).join("")}</div>
+    <div class="mmenu shelfmenu" id="mmenu" role="navigation" aria-label="メニュー">${PAGES.map((p,i)=>{const L=[[6,0,1,-1],[58,-4,1.05,-1],[20,3,.95,-1],[104,0,1.1,0,22],[40,6,1,-1],[10,-2,1.05,-1],[84,0,.95,1,16],[30,-6,1.05,-1],[66,2,1,2,14],[28,-3,1.02,1,20]][i];return `<a href="${p[0]}" class="${p[0]===cur?"cur":""}" style="--d:${i*.05}s;--x:${L[0]}px;--r:${L[1]}deg;--s:${L[2]}"><span>${p[1]}<small>${p[2]}</small></span><img class="bt" src="img/bt-${i}.webp" alt="">${L[3]>=0?`<img class="bx" style="--x:${L[4]}px" src="img/bx-${L[3]}.webp" alt="">`:""}</a>`}).join("")}</div>
     <div class="toast" id="toast"></div>`);
+  $("#mmenu").addEventListener("click",e=>{const a=e.target.closest("a[href*=\"#\"]");if(a&&a.getAttribute("href").startsWith(cur)){$("#burger").classList.remove("open");$("#mmenu").classList.remove("open")}});
   $("#burger").onclick=()=>{$("#burger").classList.toggle("open");$("#mmenu").classList.toggle("open")};
   document.body.insertAdjacentHTML("beforeend",`<footer><div>© 2026 ${esc(SITE.name)}. All Rights Reserved.</div><details class="cr"><summary>クレジット</summary><div>歌える曲リスト：<a href="https://utalis.github.io/" target="_blank" rel="noopener">UTAEMO</a>（<span class="nw">エモカラ収録曲データ提供：真君</span> ／ <span class="nw">情報元：<a href="https://separated-windscreen-557.notion.site/15b0f290a47d80a7a8ccdd12f67e530d?v=1740f290a47d802aa07f000c735a0c76" target="_blank" rel="noopener">エモカラ収録曲リスト（Notion）</a></span>）</div><div>バーカウンター写真：<a href="https://www.pakutaso.com/20200607153ibus-1.html" target="_blank" rel="noopener">ぱくたそ</a></div><div>お酒のイラスト（メニュー）：<a href="https://illustcenter.com/2026/03/01/alcohol/" target="_blank" rel="noopener">イラストセンター</a></div><div>サイト制作：<a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント / IROHA MINTO</a>（湊音ヒロ）</div></details></footer>`);
   /* opening (home, first visit per session only) */
@@ -374,7 +375,7 @@ if($("#omi")){
 }
 if($("#stamps")){
   const N=10,st=ls.get("stamps",{days:[]});
-  const PN=["bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2"];
+  const PN=["bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9"];
   st.imgs=st.imgs||[];const pickImg=()=>{const pool=PN.map((_,k)=>k).filter(k=>!st.imgs.includes(k));return (pool.length?pool:PN.map((_,k)=>k))[Math.floor(Math.random()*(pool.length||PN.length))]};
   while(st.imgs.length<st.days.length)st.imgs.push(pickImg());
   const drawS=()=>{$("#stamps").innerHTML=Array.from({length:N},(_,i)=>`<div class="st ${i<st.days.length?'on':''} ${i===N-1?'goal':''}">${i<st.days.length?`<img src="img/${PN[st.imgs[i]]}.webp" alt="">`:(i===N-1?'GOAL':i+1)}</div>`).join("");
@@ -548,7 +549,7 @@ if("serviceWorker" in navigator&&location.protocol.startsWith("http")){navigator
   document.body.appendChild(a)}catch(_){}})();
 /* 他のページの画像を、ひまな時間にあらかじめ読み込んでおく（ページ移行で画像が遅れないように） */
 (()=>{if(!/^https?:/.test(location.protocol))return;const cn=navigator.connection||{};if(cn.saveData)return;
-  const L=["bar-dim","art-amongus","art-fuwa","art-goldfish","art-halloween","art-minecraft","art-neon","art-party","art-rose","art-sunglass","counter-full","hero-full3","photo-1","photo-2","photo-3","bokeh","counter","chibi-apple","mouse-sketch","hero-art","bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2"].map(n=>"img/"+n+".webp");
+  const L=["bar-dim","art-amongus","art-fuwa","art-goldfish","art-halloween","art-minecraft","art-neon","art-party","art-rose","art-sunglass","counter-full","hero-full3","photo-1","photo-2","photo-3","bokeh","counter","chibi-apple","mouse-sketch","hero-art","bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9"].map(n=>"img/"+n+".webp");
   const go=()=>{let i=0;const next=()=>{if(i>=L.length)return;const im=new Image();im.decoding="async";im.onload=im.onerror=()=>setTimeout(next,60);im.src=L[i++]};next()};
   const idle=window.requestIdleCallback||(f=>setTimeout(f,1800));
   addEventListener("load",()=>idle(go,{timeout:4000}))})();
