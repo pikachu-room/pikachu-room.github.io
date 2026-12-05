@@ -210,7 +210,7 @@ if($("#week")){
 /* ===== SONGS ===== */
 if($("#songEmbed")){
   const box=$("#songEmbed");
-  const fallback=()=>{box.className="embed smenu";box.innerHTML=SITE.songsUrl?`<div class="sm-h"><b>SONG MENU</b></div><p class="sm-fb">歌える曲リストは、うたえもで公開しています。</p><a class="cta sm-go" href="${esc(SITE.songsUrl)}" target="_blank" rel="noopener">歌える曲リストを見る ↗</a>`:`<div class="empty-embed">🎤 歌える曲リストは準備中です。</div>`};
+  const fallback=()=>{box.className="embed smenu";box.innerHTML=SITE.songsUrl?`<div class="sm-h"><b>SONG MENU</b></div><p class="sm-fb">歌える曲リストは、うたえもで公開しています。</p><a class="cta sm-go" href="${esc(SITE.songsUrl)}" target="_blank" rel="noopener">歌える曲リストを見る</a>`:`<div class="empty-embed">🎤 歌える曲リストは準備中です。</div>`};
   const MK={signature:["おはこ","sg"],favorite:["お気に入り","fv"],learning:["練習中","ln"]};
   const fillSel=()=>{};
   fillSel(SITE.songs.map(s=>({t:s[0],a:s[1]})));
@@ -381,7 +381,7 @@ if($("#stamps")){
 }
 /* ===== LINKS ===== */
 if($("#links")){
-  $("#links").innerHTML=SITE.links.map(l=>`<a class="lk" href="${esc(l[2])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span>${esc(l[1])} ↗</span></a>`).join("");
+  $("#links").innerHTML=SITE.links.map(l=>`<a class="lk" href="${esc(l[2])}" target="_blank" rel="noopener"><b>${esc(l[0])}</b><span>${esc(l[1])}</span></a>`).join("");
   $("#jobForm").onsubmit=e=>{e.preventDefault();
     const kinds=[...document.querySelectorAll("#jobForm input[type=checkbox]:checked")].map(x=>x.value).join("・")||"未選択";
     const body=`【ご依頼の種類】${kinds}\n【お名前】${$("#jName").value}\n【ご連絡先】${$("#jContact").value}\n【ご依頼内容】\n${$("#jMsg").value}`;
