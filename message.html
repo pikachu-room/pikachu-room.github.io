@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head><link rel="preload" as="image" href="img/bar-dim.webp">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MESSAGE | ぴかちゅー OFFICIAL</title>
+<link rel="canonical" href="https://pikachu-room.github.io/message.html">
+<meta name="description" content="ぴかちゅーへ匿名でメッセージが送れます。">
+<meta name="theme-color" content="#2f2a3a">
+<meta property="og:title" content="MESSAGE | ぴかちゅー OFFICIAL"><meta property="og:description" content="ぴかちゅーへ匿名でメッセージが送れます。"><meta property="og:image" content="https://pikachu-room.github.io/img/og.jpg"><meta name="twitter:image" content="https://pikachu-room.github.io/img/og.jpg"><meta property="og:url" content="https://pikachu-room.github.io/message.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta name="twitter:card" content="summary_large_image"><meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="img/icon-v2-192.png"><link rel="icon" href="img/icon-v2-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Oswald:wght@300;400;500;700&family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1205B">
+</head>
+<body>
+<header class="page-head"><h1>MESSAGE</h1><small>匿名メッセージ</small></header>
+<main>
+  <section class="reveal" style="padding-top:44px">
+    <div class="card msgbox" id="msgBox"><div class="mtitle">✉ メッセージを送る（匿名）</div>
+      <p class="mnote">ぴかちゅーに届きます。お名前は要りません。</p>
+      <textarea id="mBody" maxlength="300" rows="4" placeholder="応援・感想・聞いてみたいことなど"></textarea>
+      <div class="mrow"><span id="mCnt">0 / 300</span><button type="button" class="cta" id="mSend">送る</button></div>
+      <p class="mmsg" id="mMsg" role="status"></p>
+    </div></section>
+</main>
+<noscript><p class="ns">このサイトの表示にはJavaScriptが必要です。ブラウザの設定で有効にしてください。</p></noscript>
+<script src="fx.js?v=1205B"></script>
+<script src="app.js?v=1205B"></script>
+<script>
+(function(){var b=document.getElementById("mBody"),c=document.getElementById("mCnt"),m=document.getElementById("mMsg"),s=document.getElementById("mSend");if(!b)return;
+b.addEventListener("input",function(){c.textContent=b.value.length+" / 300"});
+function msg(t){m.textContent=t}
+if(window.pikaRpc)pikaRpc("pika_msg_status").then(function(o){if(o===false){b.disabled=s.disabled=true;msg("いまメッセージはお休み中です。")}}).catch(function(){});
+s.addEventListener("click",function(){var v=b.value.trim();if(!v){msg("メッセージを入力してください。");return}
+var last=+localStorage.getItem("pika_msg_last")||0;if(Date.now()-last<30000){msg("少し時間をおいて、もう一度送ってください。");return}
+s.disabled=true;msg("送っています…");
+pikaRpc("pika_msg_submit",{p_body:v}).then(function(){try{localStorage.setItem("pika_msg_last",Date.now())}catch(e){}b.value="";c.textContent="0 / 300";msg("届きました。ありがとうございます！")}).catch(function(e){var t=String(e&&e.message||"");msg(/closed/.test(t)?"いまメッセージはお休み中です。":/busy/.test(t)?"混み合っています。少し待ってください。":"送れませんでした。時間をおいてもう一度お試しください。")}).then(function(){s.disabled=false})})})();
+</script>
+</body></html>
