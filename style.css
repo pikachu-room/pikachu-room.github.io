@@ -1111,3 +1111,8 @@ body:has(#cutin) #barbg,body:has(#cutin) .hero::before{animation-play-state:paus
 /* 棚の瓶：画像下の透明余白(約3.5%)を差し引き、全部の底を棚板の上面（板の上から2px内）にそろえる */
 .shelfmenu a img.bt{bottom:calc(5px - .035*62px*var(--s,1))}
 .shelfmenu a img.bx{bottom:calc(5px - .037*40px)}
+
+/* スタンプ：画像の大きさで列がふくらまないよう固定し、コースターの形と大きさをそろえる */
+.stamps{grid-template-columns:repeat(5,minmax(0,1fr))}
+.st{min-width:0;overflow:visible}
+.st.on img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:62%;max-height:72%;object-fit:contain}
