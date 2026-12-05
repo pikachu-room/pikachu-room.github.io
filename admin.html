@@ -392,7 +392,7 @@ function paintSI(){var x=siX,F="'Zen Maru Gothic','Hiragino Maru Gothic ProN',sa
     x.fillStyle="#2f2a3a";x.font="900 34px "+F;x.fillText(d.s.time||"",P+210,y+41);x.font="700 36px "+F;x.fillText(d.s.title,P+420,y+41);
     x.font="700 28px "+F;x.fillStyle="#8a6a4a";x.textAlign="right";x.fillText(d.s.place||"",W-P-30,y+41);x.textAlign="left";y+=92});
   var nt=val("scheduleNote");if(nt){x.fillStyle="#fff6dc";x.globalAlpha=.85;x.font="700 24px "+F;x.fillText(nt,P,H-86);x.globalAlpha=1}
-  x.fillStyle="#f7dc7c";x.font="700 28px "+F;x.textAlign="right";x.fillText("ぴかちゅーの店 ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
+  x.fillStyle="#f7dc7c";x.font="700 28px "+F;x.textAlign="right";x.fillText("ぴかちゅー OFFICIAL ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
 $("#siTitle").addEventListener("input",paintSI);$("#siRedraw").onclick=drawSI;
 $("#siSave").onclick=function(){siCv.toBlob(function(b){var f=new File([b],"schedule.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return}var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="schedule.png";a.click()},"image/png")};
 
@@ -431,7 +431,7 @@ function paintR(){var t=RT[rth],x=rX,W=1200,P=64,F="'Zen Maru Gothic','Hiragino 
   var bx=P+AVW+36,bw=W-P-bx,by=y+Math.max(0,(AVW-rH)/2),rg=x.createLinearGradient(bx,by,bx+bw,by+rH);rg.addColorStop(0,t.rep[0]);rg.addColorStop(1,t.rep[1]);
   x.save();x.shadowColor="rgba(0,0,0,.35)";x.shadowBlur=24;x.shadowOffsetY=8;x.fillStyle=rg;rr(x,bx,by,bw,rH,34);x.fill();x.beginPath();x.moveTo(bx+2,by+rH/2-18);x.lineTo(bx-26,by+rH/2);x.lineTo(bx+2,by+rH/2+18);x.closePath();x.fill();x.restore();
   x.fillStyle=t.repT;x.font=rF;var ty=by+rH/2-(rL.length-1)*rLH/2;rL.forEach(function(l,i){x.fillText(l,bx+42,ty+i*rLH)});
-  x.fillStyle=t.foot;x.font="700 28px "+F;x.textAlign="right";x.textBaseline="alphabetic";x.fillText("ぴかちゅーの店 ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
+  x.fillStyle=t.foot;x.font="700 28px "+F;x.textAlign="right";x.textBaseline="alphabetic";x.fillText("ぴかちゅー OFFICIAL ♡ pikachu-room.github.io",W-P,H-40);x.textAlign="left"}
 function rSync(){[].forEach.call($("#rSw").children,function(w,i){w.firstChild.classList.toggle("on",i===rth)})}
 RT.forEach(function(t,i){var w=document.createElement("div");w.className="sc";var b=document.createElement("button");b.type="button";b.style.background="linear-gradient(135deg,"+t.bg[0]+" 45%,"+t.pill+" 45%)";var l=document.createElement("span");l.textContent=t.n;w.appendChild(b);w.appendChild(l);b.onclick=function(){rth=i;try{localStorage.setItem("rth",i)}catch(e){}rSync();paintR()};$("#rSw").appendChild(w)});rSync();
 ["#rMsg","#rRep","#rTag"].forEach(function(q){$(q).addEventListener("input",paintR)});
