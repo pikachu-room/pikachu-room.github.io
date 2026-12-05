@@ -22,7 +22,7 @@ const SITE = {
     1: {time:"22:00〜", title:"雑談配信", place:"Mirrativ"},
     3: {time:"22:00〜", title:"歌枠", place:"Mirrativ"},
     5: {time:"21:30〜", title:"ゲーム配信", place:"Mirrativ"},
-    6: {time:"20:00〜", title:"ライブ配信", place:"TikTok"}
+    6: {time:"20:00〜", title:"ライブ配信", place:""}
   },
   scheduleNote: "※予定は変更になることがあります。最新情報はXでお知らせします。",
   events: [
