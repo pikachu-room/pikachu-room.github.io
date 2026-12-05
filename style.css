@@ -1,8 +1,8 @@
 :root{
   --y:#f7dc7c; --r:#e8546b; --ink:#2f2a3a; --ink2:#1f1b29; --ink3:#15121d;
   --card:rgba(47,42,58,.66); --line:rgba(247,220,124,.22); --txt:#fff6dc;
-  --sans:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
-  --disp:"Oswald","Zen Maru Gothic",sans-serif;
+  --sans:"Kaisei Decol","Hiragino Mincho ProN","Hiragino Sans",serif;
+  --disp:"Staatliches","Kaisei Decol",sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -557,10 +557,10 @@ body.menu-open #progress{opacity:0}
 #opening.op2 .op-en{padding:7px 18px 7px calc(18px + .7em);border:1px solid #ff9db0;border-radius:99px;box-shadow:0 0 6px #e8546b,inset 0 0 6px rgba(232,84,107,.5);color:#ffd3dc;font-size:11px;letter-spacing:.55em}
 #opening.op2 .op-en b{font-weight:300}
 #opening.op2 h1{margin-top:22px}
-#opening.op2 h1 span{font-family:"Zen Maru Gothic",var(--disp),sans-serif}
+#opening.op2 h1 span{font-family:"Kaisei Decol",var(--disp),sans-serif}
 @keyframes opOn2{0%{color:#0d0b12;text-shadow:none}10%{color:#fff7e0;text-shadow:0 0 2px #fff,0 0 12px #f7dc7c,0 0 30px rgba(232,84,107,.7)}18%{color:#1a1620;text-shadow:none}30%{color:#fff7e0;text-shadow:0 0 2px #fff,0 0 12px #f7dc7c,0 0 28px rgba(232,84,107,.6)}38%{color:#2a2430;text-shadow:0 0 4px rgba(247,220,124,.25)}55%,100%{color:#fff3d6;text-shadow:0 0 2px #fff,0 0 8px rgba(247,220,124,.95),0 0 20px rgba(232,84,107,.65),0 0 38px rgba(232,84,107,.35)}}
 #opening.op2 .op-ref{position:relative;z-index:1;display:flex;gap:.04em;margin:2px 0 0;font-size:clamp(46px,14vw,104px);font-weight:700;letter-spacing:.06em;line-height:1;transform:scaleY(-1);opacity:.22;filter:blur(1.5px);-webkit-mask-image:linear-gradient(to bottom,transparent 45%,#000);mask-image:linear-gradient(to bottom,transparent 45%,#000);pointer-events:none;margin-top:-.12em}
-#opening.op2 .op-ref span{font-family:"Zen Maru Gothic",var(--disp),sans-serif;color:#0d0b12;animation:opOn2 .8s calc(1s + var(--i)*.5s) both}
+#opening.op2 .op-ref span{font-family:"Kaisei Decol",var(--disp),sans-serif;color:#0d0b12;animation:opOn2 .8s calc(1s + var(--i)*.5s) both}
 #opening.op2 .op-line.l2{margin-top:6px}
 #opening.op2 .op-bar{position:absolute;left:0;right:0;bottom:0;height:7svh;z-index:1;background:linear-gradient(#2a1a22,#0b080d);border-top:1px solid #6b4a3a;box-shadow:0 -1px 14px rgba(247,180,120,.25);opacity:0;animation:opFade 1.4s 4.2s both}
 #opening.op2 .obc{z-index:2;bottom:calc(7svh - 4px)}
@@ -908,8 +908,8 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 .pcard .photo img{padding:0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 .pcard .floor{position:relative;height:8px;margin:-4px auto 0;width:86%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),transparent);filter:blur(2px)}
 .nameplate{position:relative;margin-top:10px}
-.nameplate b{display:block;font:900 30px/1.2 "Zen Maru Gothic",sans-serif;color:#ffe9a8;letter-spacing:.1em;text-shadow:0 0 6px rgba(247,220,124,.85),0 0 20px rgba(232,84,107,.55)}
-.nameplate small{display:block;margin-top:2px;font:400 11px/1 Oswald,sans-serif;letter-spacing:.5em;text-indent:.5em;color:#f5b6c1}
+.nameplate b{display:block;font:900 30px/1.2 "Kaisei Decol",sans-serif;color:#ffe9a8;letter-spacing:.1em;text-shadow:0 0 6px rgba(247,220,124,.85),0 0 20px rgba(232,84,107,.55)}
+.nameplate small{display:block;margin-top:2px;font:400 11px/1 Staatliches,sans-serif;letter-spacing:.5em;text-indent:.5em;color:#f5b6c1}
 .nameplate .roles{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
 .nameplate .roles span{font-size:12.5px;letter-spacing:.1em;padding:3px 13px;border-radius:99px;border:1.5px solid var(--y);background:rgba(47,42,58,.6)}
 .pcard .msg{position:relative;margin:16px 0 0;text-align:left;font-size:13.5px;line-height:1.9;padding:12px 14px;border-radius:16px;background:rgba(232,84,107,.14);border:1px solid rgba(232,84,107,.45)}
@@ -922,9 +922,9 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 @media(min-width:721px){.pcard{max-width:420px}}
 .pcard{padding:22px 14px 18px}.pcard .msg{font-size:12.5px;padding:11px 10px;letter-spacing:0}
 /* OPEN / CLOSED sign */
-.osign{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-bottom:14px;padding:7px 16px 7px 14px;border-radius:12px;border:2px solid;font-family:Oswald,sans-serif;position:relative;z-index:3;background:rgba(10,6,14,.72)}
+.osign{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-bottom:14px;padding:7px 16px 7px 14px;border-radius:12px;border:2px solid;font-family:Staatliches,sans-serif;position:relative;z-index:3;background:rgba(10,6,14,.72)}
 .osign b{font-weight:500;font-size:22px;letter-spacing:.2em;line-height:1}
-.osign span{font:500 12px/1.3 "Zen Maru Gothic",sans-serif;letter-spacing:.06em;color:#f3e9d8}
+.osign span{font:500 12px/1.3 "Kaisei Decol",sans-serif;letter-spacing:.06em;color:#f3e9d8}
 .osign.open{border-color:#ff6f86;color:#ff8da0;box-shadow:0 0 8px rgba(232,84,107,.9),0 0 26px rgba(232,84,107,.55),inset 0 0 12px rgba(232,84,107,.35);animation:osFlick 5s infinite}
 .osign.open b{text-shadow:0 0 6px #ff8da0,0 0 18px #e8546b}
 .osign.closed{border-color:rgba(247,220,124,.38);color:rgba(247,220,124,.5);box-shadow:0 0 10px rgba(247,220,124,.14)}
@@ -934,14 +934,14 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 /* coaster stamp card */
 .stamp-card{background:linear-gradient(180deg,rgba(24,16,28,.8),rgba(12,8,16,.88));border-color:rgba(247,220,124,.4)}
 .stamps{gap:10px 8px}
-.st{position:relative;border:0;opacity:1;color:rgba(255,235,200,.55);font:500 13px/1 Oswald,sans-serif;letter-spacing:.06em;background:radial-gradient(circle at 50% 50%,rgba(8,5,10,.55) 0 58%,transparent 59%),url(img/counter.webp) center/cover;box-shadow:inset 0 0 0 2px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,220,160,.18),0 3px 6px rgba(0,0,0,.55)}
+.st{position:relative;border:0;opacity:1;color:rgba(255,235,200,.55);font:500 13px/1 Staatliches,sans-serif;letter-spacing:.06em;background:radial-gradient(circle at 50% 50%,rgba(8,5,10,.55) 0 58%,transparent 59%),url(img/counter.webp) center/cover;box-shadow:inset 0 0 0 2px rgba(0,0,0,.45),inset 0 0 0 4px rgba(255,220,160,.18),0 3px 6px rgba(0,0,0,.55)}
 .st:nth-child(odd){transform:rotate(-4deg)}.st:nth-child(even){transform:rotate(3deg)}
 .st.on{border:0;background:radial-gradient(circle at 50% 50%,rgba(40,14,22,.8) 0 58%,transparent 59%),url(img/counter.webp) center/cover;color:#ffe9a8;font-size:22px;text-shadow:0 0 6px #f7dc7c,0 0 16px #e8546b;box-shadow:inset 0 0 0 2px rgba(247,220,124,.85),0 0 10px rgba(247,220,124,.55),0 0 22px rgba(232,84,107,.4);animation:pop .4s}
 .st.goal{font-size:11px;letter-spacing:.14em;color:#ff8da0;text-shadow:0 0 8px rgba(232,84,107,.8);box-shadow:inset 0 0 0 2px rgba(232,84,107,.8),0 0 10px rgba(232,84,107,.45),0 3px 6px rgba(0,0,0,.55)}
 /* blackboard schedule */
 .board{position:relative;padding:18px 14px 14px;border-radius:10px;background:radial-gradient(120% 90% at 30% 10%,rgba(255,255,255,.07),transparent 60%),#1b2420;border:10px solid transparent;border-image:url(img/counter.webp) 40 round;box-shadow:0 10px 26px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.55)}
 .board .bh{text-align:center;margin-bottom:12px}
-.board .bh b{display:block;font:500 20px/1.2 Oswald,sans-serif;letter-spacing:.2em;color:#f3efe2;text-shadow:0 0 2px rgba(255,255,255,.5)}
+.board .bh b{display:block;font:500 20px/1.2 Staatliches,sans-serif;letter-spacing:.2em;color:#f3efe2;text-shadow:0 0 2px rgba(255,255,255,.5)}
 .board .bh small{display:block;margin-top:3px;font-size:11.5px;letter-spacing:.3em;color:#cfc9b6}
 .board .bh::after{content:"";display:block;margin:10px auto 0;width:70%;border-top:1.5px dashed rgba(243,239,226,.45)}
 .board .week{gap:2px}
@@ -952,7 +952,7 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 .board .day .ti{color:#f3efe2;font-weight:500}
 .board .day.off{opacity:.5}
 .board .day.today{border-bottom:1px dotted rgba(243,239,226,.3);box-shadow:none;background:linear-gradient(90deg,rgba(247,220,124,.14),transparent 85%)}
-.board .day.today .d::after{content:"TONIGHT";display:block;margin-top:4px;font:500 9px/1 Oswald,sans-serif;letter-spacing:.14em;color:#ff8da0}
+.board .day.today .d::after{content:"TONIGHT";display:block;margin-top:4px;font:500 9px/1 Staatliches,sans-serif;letter-spacing:.14em;color:#ff8da0}
 .board{border:9px solid #4a2f1c;border-image:none;box-shadow:0 10px 26px rgba(0,0,0,.6),inset 0 0 40px rgba(0,0,0,.55),0 0 0 1px #2a190d,inset 0 0 0 1px rgba(255,200,140,.25)}
 /* record-style cover */
 .pl-cover{position:relative;border-radius:50%;border:2px solid rgba(255,243,214,.6);box-shadow:0 0 0 5px rgba(10,6,14,.85),0 0 0 6px rgba(247,220,124,.4),0 0 18px rgba(232,84,107,.35)}
@@ -965,7 +965,7 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 .req.card{background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(176,70,86,.22) 31px 32px),#f2e8d2;color:#2f2a3a;border:0;border-radius:6px;position:relative;padding:22px 20px 20px;box-shadow:0 12px 26px rgba(0,0,0,.55);transform:rotate(-.6deg);backdrop-filter:none}
 .req.card::before{content:"";position:absolute;left:0;right:0;top:-5px;height:10px;background:radial-gradient(circle at 6px 0,transparent 5px,#f2e8d2 5.5px) 0 0/12px 10px repeat-x;filter:drop-shadow(0 -1px 1px rgba(0,0,0,.25))}
 .req h3{color:#b0364a;display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
-.req h3 small{font:500 11px/1 "Zen Maru Gothic",sans-serif;letter-spacing:.3em;color:#7a6a58}
+.req h3 small{font:500 11px/1 "Kaisei Decol",sans-serif;letter-spacing:.3em;color:#7a6a58}
 .req .sub{color:#4a4152}
 .req input,.req select,.req textarea{background:transparent!important;color:#2f2a3a!important;border:0!important;border-bottom:1.5px solid #8a7a68!important;border-radius:0!important;box-shadow:none!important;padding:8px 2px}
 .req input::placeholder,.req textarea::placeholder{color:#8a7a68}
@@ -978,7 +978,7 @@ footer .fshelf .pair{position:relative;left:auto;right:auto;bottom:auto}
 /* song menu (UTAEMO feed) */
 .embed.smenu{background:linear-gradient(180deg,rgba(24,16,28,.82),rgba(12,8,16,.9));border:1.5px solid rgba(247,220,124,.45);border-radius:22px;padding:18px 14px 14px;box-shadow:0 0 20px rgba(247,220,124,.14)}
 .sm-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:10px}
-.sm-h b{font:500 22px/1 Oswald,sans-serif;letter-spacing:.14em;color:#ffe9a8;text-shadow:0 0 8px rgba(247,220,124,.6)}
+.sm-h b{font:500 22px/1 Staatliches,sans-serif;letter-spacing:.14em;color:#ffe9a8;text-shadow:0 0 8px rgba(247,220,124,.6)}
 .sm-h small{font-size:11.5px;letter-spacing:.1em;color:#f5b6c1}
 .sm-q{width:100%;padding:10px 14px;border-radius:99px;border:1.5px solid rgba(247,220,124,.5);background:rgba(255,255,255,.05);color:#fff7e0;font:inherit;font-size:14px}
 .sm-g{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}
@@ -1041,11 +1041,11 @@ body.hero-art .hero .lead{text-shadow:0 1px 8px #2f2a3a,0 0 3px #2f2a3a}
 
 /* オーダー済み表示・ご注文票への近道 */
 .sm-l li button.on{background:#e8546b;border-color:#e8546b;color:#fff;font-weight:700}
-#ordbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#b0364a;color:#fff7e0;border:0;border-radius:99px;padding:11px 20px;font:700 14px "Zen Maru Gothic",sans-serif;box-shadow:0 4px 0 #7a2232,0 8px 18px rgba(0,0,0,.5);cursor:pointer}
+#ordbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;background:#b0364a;color:#fff7e0;border:0;border-radius:99px;padding:11px 20px;font:700 14px "Kaisei Decol",sans-serif;box-shadow:0 4px 0 #7a2232,0 8px 18px rgba(0,0,0,.5);cursor:pointer}
 #ordbar[hidden]{display:none}
-.oclr{background:transparent;border:1.5px solid #7a6a58;color:#5a4a3c;text-decoration:none;border-radius:99px;padding:10px 18px;font:700 13px "Zen Maru Gothic",sans-serif;cursor:pointer}
+.oclr{background:transparent;border:1.5px solid #7a6a58;color:#5a4a3c;text-decoration:none;border-radius:99px;padding:10px 18px;font:700 13px "Kaisei Decol",sans-serif;cursor:pointer}
 .oclr:active{transform:translateY(2px)}
-.olist li button.o1{border:1.5px solid #b0364a;border-radius:99px;color:#b0364a;font:700 12px "Zen Maru Gothic",sans-serif;padding:4px 12px;flex:none}
+.olist li button.o1{border:1.5px solid #b0364a;border-radius:99px;color:#b0364a;font:700 12px "Kaisei Decol",sans-serif;padding:4px 12px;flex:none}
 .obtn{flex-direction:column;align-items:flex-start;gap:16px}
 .oclr{margin-top:6px}
 /* ボイスのプレーヤー枠が右にはみ出さないように */
@@ -1125,7 +1125,10 @@ body:has(#cutin) #barbg,body:has(#cutin) .hero::before{animation-play-state:paus
 @media(prefers-reduced-motion:reduce){.st.on img{animation:none}}
 
 /* スタンプカードの字体：看板風の英数字(Staatliches)＋Kaisei Decol */
-.stamp-card h3{font-family:"Staatliches","Oswald",sans-serif;font-weight:400;font-size:30px;letter-spacing:.1em}
-.stamp-card .sub,.stamp-card .stinfo,.stamp-card .cta{font-family:"Kaisei Decol","Zen Maru Gothic",serif}
-.stamp-card .st{font-family:"Staatliches","Oswald",sans-serif;font-weight:400;font-size:17px;letter-spacing:.06em}
+.stamp-card h3{font-family:"Staatliches","Staatliches",sans-serif;font-weight:400;font-size:30px;letter-spacing:.1em}
+.stamp-card .sub,.stamp-card .stinfo,.stamp-card .cta{font-family:"Kaisei Decol","Kaisei Decol",serif}
+.stamp-card .st{font-family:"Staatliches","Staatliches",sans-serif;font-weight:400;font-size:17px;letter-spacing:.06em}
 .stamp-card .st.goal{font-size:15px;letter-spacing:.1em}
+html{font-synthesis:none}
+#weekNote{letter-spacing:0;font-size:11.5px;line-height:1.7}
+footer .credit{letter-spacing:0;font-size:11px}

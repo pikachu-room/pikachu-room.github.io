@@ -19,7 +19,7 @@ const SITE = {
   ],
   // 今週の配信予定: 曜日(0=日〜6=土)
   schedule: {},
-  scheduleNote: "※予定は変更になることがあります。最新情報はXでお知らせします。",
+  scheduleNote: "※予定は変更になることがあります。最新情報はXへ。",
   events: [
     ["2026-12-20","SAT","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"],
     ["2027-01-11","MON","サンプル：出演イベント","イベント名 / 配信あり","#"]
@@ -134,7 +134,7 @@ const DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"], DOWJ=["日","月","火","
     <div class="toast" id="toast"></div>`);
   $("#mmenu").addEventListener("click",e=>{const a=e.target.closest("a[href*=\"#\"]");if(a&&a.getAttribute("href").startsWith(cur)){$("#burger").classList.remove("open");$("#mmenu").classList.remove("open")}});
   $("#burger").onclick=()=>{$("#burger").classList.toggle("open");$("#mmenu").classList.toggle("open")};
-  document.body.insertAdjacentHTML("beforeend",`<footer><div>© 2026 ${esc(SITE.name)}. All Rights Reserved.</div><details class="cr"><summary>クレジット</summary><div>歌える曲リスト：<a href="https://utalis.github.io/" target="_blank" rel="noopener">UTAEMO</a>（<span class="nw">エモカラ収録曲データ提供：真君</span> ／ <span class="nw">情報元：<a href="https://separated-windscreen-557.notion.site/15b0f290a47d80a7a8ccdd12f67e530d?v=1740f290a47d802aa07f000c735a0c76" target="_blank" rel="noopener">エモカラ収録曲リスト（Notion）</a></span>）</div><div>バーカウンター写真：<a href="https://www.pakutaso.com/20200607153ibus-1.html" target="_blank" rel="noopener">ぱくたそ</a></div><div>お酒のイラスト（メニュー）：<a href="https://illustcenter.com/2026/03/01/alcohol/" target="_blank" rel="noopener">イラストセンター</a></div><div>サイト制作：<a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント / IROHA MINTO</a>（湊音ヒロ）</div></details></footer>`);
+  document.body.insertAdjacentHTML("beforeend",`<footer><div>© 2026 ${esc(SITE.name)}. All Rights Reserved.</div><details class="cr"><summary>クレジット</summary><div>歌える曲リスト：<a href="https://utalis.github.io/" target="_blank" rel="noopener">UTAEMO</a>（<span class="nw">エモカラ収録曲データ提供：真君</span> ／ <span class="nw">情報元：<a href="https://separated-windscreen-557.notion.site/15b0f290a47d80a7a8ccdd12f67e530d?v=1740f290a47d802aa07f000c735a0c76" target="_blank" rel="noopener">エモカラ収録曲リスト（Notion）</a></span>）</div><div>バーカウンター写真：<a href="https://www.pakutaso.com/20200607153ibus-1.html" target="_blank" rel="noopener">ぱくたそ</a></div><div>お酒のイラスト（メニュー）：<a href="https://illustcenter.com/2026/03/01/alcohol/" target="_blank" rel="noopener">イラストセンター</a></div><div>サイト制作：<br><a href="https://minatohiro-official.github.io/iroha-minto/" target="_blank" rel="noopener">イロハミント / IROHA MINTO</a>（湊音ヒロ）</div></details></footer>`);
   /* opening (home, first visit per session only) */
   let _in=false;try{_in=!!sessionStorage.getItem("cutin")||!!sessionStorage.getItem("opened")}catch(e){}
   if(cur==="index.html"&&!_in){
@@ -264,8 +264,8 @@ if($("#voices")){
   const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
   const I={play:'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
     pause:'<svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>',
-    back:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13"/><text x="12" y="15.2" font-size="6.4" text-anchor="middle" fill="currentColor" stroke="none" font-family="Oswald,sans-serif" font-weight="600">10</text></svg>',
-    fwd:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13"/><text x="12" y="15.2" font-size="6.4" text-anchor="middle" fill="currentColor" stroke="none" font-family="Oswald,sans-serif" font-weight="600">10</text></svg>',
+    back:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5v5h5"/><path d="M4.6 10A8 8 0 1 1 4 13"/><text x="12" y="15.2" font-size="6.4" text-anchor="middle" fill="currentColor" stroke="none" font-family="Staatliches,sans-serif" font-weight="600">10</text></svg>',
+    fwd:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13"/><text x="12" y="15.2" font-size="6.4" text-anchor="middle" fill="currentColor" stroke="none" font-family="Staatliches,sans-serif" font-weight="600">10</text></svg>',
     loop:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>'};
   const players=[];
   $("#voices").innerHTML=SITE.voices.map((v,i)=>v[1]?`<div class="player" data-i="${i}">

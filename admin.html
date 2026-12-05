@@ -241,7 +241,7 @@ try{pass=localStorage.getItem("pika_admin_key")||""}catch(e){}
 function rpc(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error(t)})})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function say(id,t){$(id).textContent=t}
-var DEF={events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{days:[]},scheduleNote:"※予定は変更になることがあります。最新情報はXでお知らせします。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
+var DEF={events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{days:[]},scheduleNote:"※予定は変更になることがあります。最新情報はXへ。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
 function load(){return rpc("pika_texts_admin",{p_pass:pass,p_action:"get"}).then(function(d){cur=d||{};return cur})}
 function save(patch,out){var n=Object.assign({},cur,patch);return rpc("pika_texts_admin",{p_pass:pass,p_action:"save",p_data:n}).then(function(d){cur=d||n;try{localStorage.setItem("ptexts",JSON.stringify(cur))}catch(e){}say(out,"保存しました。みんなのサイトに反映されます。")}).catch(function(){say(out,"保存できませんでした。もう一度お試しください。")})}
 function val(k){return cur[k]!==undefined&&cur[k]!==null&&cur[k]!==""?cur[k]:DEF[k]}
