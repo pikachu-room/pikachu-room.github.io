@@ -400,7 +400,7 @@ if($("#links")){
 /* ページ移動：カットイン演出（イラスト＋ページ名） */
 (()=>{
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const CI={"index.html":["art-goldfish","HOME","トップ"],"profile.html":["art-sunglass","PROFILE","プロフィール"],"schedule.html":["art-halloween","SCHEDULE","配信・ライブ予定"],"songs.html":["art-party","SONGS","歌える曲・リクエスト"],"media.html":["art-minecraft","MEDIA","動画・アーカイブ"],"voice.html":["art-neon","VOICE","ボイスサンプル"],"gallery.html":["art-rose","GALLERY","イラスト・写真"],"goods.html":["art-jump","GOODS","グッズ"],"omikuji.html":["art-amongus","OMIKUJI","おみくじ・スタンプ"],"links.html":["art-fuwa","LINKS","リンク・ご依頼"],"message.html":["art-neon","MESSAGE","匿名メッセージ"]};
+  const CI={"index.html":["art-goldfish","HOME","トップ"],"profile.html":["art-sunglass","PROFILE","プロフィール"],"schedule.html":["art-halloween","SCHEDULE","配信・ライブ予定"],"songs.html":["art-party","SONGS","歌える曲・リクエスト"],"media.html":["art-minecraft","MEDIA","動画・アーカイブ"],"voice.html":["art-neon","VOICE","ボイスサンプル"],"gallery.html":["art-rose","GALLERY","イラスト・写真"],"goods.html":["art-party","GOODS","グッズ"],"omikuji.html":["art-amongus","OMIKUJI","おみくじ・スタンプ"],"links.html":["art-fuwa","LINKS","リンク・ご依頼"],"message.html":["art-neon","MESSAGE","匿名メッセージ"]};
   const zig=(y,amp)=>{let p="M0 "+y;for(let x=22;x<=1000;x+=22){const sp=Math.random()<.12?amp*2.6:amp;p+=" L"+x+" "+(y+(Math.random()*2-1)*sp).toFixed(1)}return p};
   const bolt=(x,y,dir,len)=>{let p="M"+x+" "+y,cx=x,cy=y,n=5+Math.floor(Math.random()*4);for(let i=0;i<n;i++){cy+=dir*len/n;cx+=(Math.random()*2-1)*14;p+=" L"+cx.toFixed(1)+" "+cy.toFixed(1)}return p};
   const br=()=>{let s="";for(let i=0;i<9;i++){const up=i%2===0,x=60+Math.random()*880,len=45+Math.random()*75,y=up?9:191;s+=`<path class="eb${up?" u":" d"}" pathLength="100" style="animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(.55+Math.random()*.5).toFixed(2)}s" d="${bolt(x,y,up?-1:1,len)}"/>`}return s};
@@ -420,13 +420,19 @@ if($("#links")){
       line(0,8,"#fff7e0","#f7dc7c");line(0,11,"#fff0b8","#f7dc7c");line(80,8,"#ffe9ee","#e8546b");line(80,11,"#ffd0da","#e8546b");x.restore();x.globalAlpha=1};
     requestAnimationFrame(tick)};
   const build=k=>{const c=CI[k];if(!c)return null;const d=document.createElement("div");d.id="cutin";
-    d.innerHTML=`<div class="ci-band"><div class="ci-art"><img class="bg" src="img/${c[0]}.webp" alt=""><img class="fg" src="img/${c[0]}.webp" alt=""></div></div><div class="ci-band ci-bolts"><canvas class="ci-cv" aria-hidden="true"></canvas></div><div class="ci-label"><b>${c[1]}</b><span>${c[2]}</span></div><div class="ci-load"><i></i>Now Loading<em>…</em></div><div class="ci-lines"></div>`;pikaBolt(d);return d};
+    d.innerHTML=`<div class="ci-band"><div class="ci-art"><img class="bg" src="${esc(artFor(k))}" alt=""><img class="fg" src="${esc(artFor(k))}" alt=""></div></div><div class="ci-band ci-bolts"><canvas class="ci-cv" aria-hidden="true"></canvas></div><div class="ci-label"><b>${c[1]}</b><span>${c[2]}</span></div><div class="ci-load"><i></i>Now Loading<em>…</em></div><div class="ci-lines"></div>`;pikaBolt(d);return d};
   const keep=[];let barOK=false;
   const pre=src=>new Promise(r=>{const i=new Image();keep.push(i);i.onload=i.onerror=()=>r();i.src=src;i.decode&&i.decode().then(r,r)});
   const barP=pre("img/counter-full.webp").then(()=>{barOK=true});
   /* 他のページを先に読み込んでおく（移動の待ち時間を減らす） */
   (window.requestIdleCallback||(f=>setTimeout(f,1500)))(()=>{try{Object.keys(CI).forEach(k=>{if(k===cur)return;const l=document.createElement("link");l.rel="prefetch";l.href=k;document.head.appendChild(l)})}catch(_){}});
-  Object.values(CI).forEach(c=>pre("img/"+c[0]+".webp"));
+  /* 演出に使う絵：管理画面で「演出に使う」にチェックした絵を、ページ順に割り当てる */
+  const GIc=ls.get("pika_gimgs",{});
+  const ciOn=p=>p.ci!==undefined?p.ci!==false:!/art-(jump|bear)\.webp$/.test(p.src||"");
+  const pool=()=>(SITE.arts||[]).filter(ciOn).map(p=>p.img?(GIc[p.img]||""):(p.src||"")).filter(Boolean);
+  const artFor=k=>{const c=CI[k],def="img/"+c[0]+".webp",pl=pool();if(!pl.length||pl.indexOf(def)>=0)return def;return pl[Object.keys(CI).indexOf(k)%pl.length]};
+  if((SITE.arts||[]).some(p=>p.img&&!GIc[p.img]))window.pikaRpc("pika_gimg_get").then(d=>{if(d){Object.assign(GIc,d);ls.set("pika_gimgs",d);Object.keys(CI).forEach(k=>pre(artFor(k)))}}).catch(()=>{});
+  Object.keys(CI).forEach(k=>pre(artFor(k)));
   // 到着側：覆っている状態から抜ける
   let arrive=null;try{arrive=sessionStorage.getItem("cutin");sessionStorage.removeItem("cutin")}catch(e){}
   if(arrive&&!$("#opening")){const d=build(arrive);if(d){d.classList.add("hold");document.body.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>{d.classList.remove("hold");d.classList.add("out");setTimeout(()=>d.remove(),700)}));setTimeout(()=>d.remove(),2500)}}
