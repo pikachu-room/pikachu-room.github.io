@@ -255,7 +255,7 @@ if($("#songEmbed")){
 /* ===== MEDIA ===== */
 if($("#vgrid")){
   const T={mv:"MV",sing:"歌唱動画",archive:"配信アーカイブ",highlight:"ハイライト"};
-  const draw=f=>{const ms=SITE.media.filter(m=>f==="all"||m.type===f);$("#vgrid").innerHTML=ms.length?ms.map(m=>`<div class="vcard"><div class="th">${m.id?`<iframe loading="lazy" allowfullscreen src="https://www.youtube.com/embed/${esc(m.id)}"></iframe>`:`<div class="play">▶</div>`}</div><div class="info"><span>${T[m.type]}</span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></div></div>`).join(""):`<p style="text-align:center;opacity:.7;padding:18px 0;grid-column:1/-1">まだありません。</p>`};
+  const draw=f=>{const ms=SITE.media.filter(m=>f==="all"||m.type===f);$("#vgrid").innerHTML=ms.length?ms.map(m=>`<div class="vcard"><div class="th">${m.id?`<iframe loading="lazy" allowfullscreen src="https://www.youtube.com/embed/${esc(m.id)}"></iframe>`:`<div class="play">▶</div>`}</div><div class="info"><span>${T[m.type]}</span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></div></div>`).join(""):`<p style="text-align:center;opacity:.7;padding:18px 0;width:100%">まだありません。</p>`};
   draw("all");
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");draw(b.dataset.f)});
 }
@@ -341,7 +341,7 @@ if($("#ggrid")){
 }
 /* ===== GOODS ===== */
 if($("#goods")){
-  const GI=ls.get("pika_gimgs",{}),drawGoods=()=>{$("#goods").innerHTML=!SITE.goods.length?`<p style="text-align:center;opacity:.7;padding:18px 0;grid-column:1/-1">まだありません。</p>`:SITE.goods.map(g=>{const im=g.img&&GI[g.img];return `<div class="gd sz-${g.sz==="s"||g.sz==="l"?g.sz:"m"}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(g.name)}" style="width:100%;height:100%;object-fit:${g.fit==="contain"?"contain":"cover"}">`:"GOODS"}</div><div class="b"><b>${esc(g.name)}</b><div class="pr">${esc(g.price)}</div>${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">ショップへ</a>`:`<a href="#" onclick="return false">準備中</a>`}</div></div>`}).join("")};
+  const GI=ls.get("pika_gimgs",{}),drawGoods=()=>{$("#goods").innerHTML=!SITE.goods.length?`<p style="text-align:center;opacity:.7;padding:18px 0;width:100%">まだありません。</p>`:SITE.goods.map(g=>{const im=g.img&&GI[g.img];return `<div class="gd sz-${g.sz==="s"||g.sz==="l"?g.sz:"m"}"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(g.name)}" style="width:100%;height:100%;object-fit:${g.fit==="contain"?"contain":"cover"}">`:"GOODS"}</div><div class="b"><b>${esc(g.name)}</b><div class="pr">${esc(g.price)}</div>${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">ショップへ</a>`:""}</div></div>`}).join("")};
   drawGoods();
   if(SITE.goods.some(g=>g.img))window.pikaRpc("pika_gimg_get").then(d=>{if(d&&JSON.stringify(d)!==JSON.stringify(GI)){Object.keys(GI).forEach(k=>delete GI[k]);Object.assign(GI,d);ls.set("pika_gimgs",d);drawGoods()}}).catch(()=>{});
 }
