@@ -76,9 +76,9 @@ body{display:flex;flex-direction:column;min-height:100dvh;padding-bottom:calc(en
 main{flex:1;display:flex;flex-direction:column;width:100%}
 #mainView{flex:1;display:flex;flex-direction:column}
 h1{font-size:25px}h1 small{font-size:11.5px;margin-top:3px}
-.panel{flex:1;gap:9px;margin-top:12px;grid-auto-rows:minmax(58px,1fr);align-content:stretch}
-.panel button,.panel a{height:auto;min-height:58px;max-height:none;padding:8px 54px 8px 13px;justify-content:center;gap:2px;border-radius:16px}
-.panel .ic{font-size:19px}.panel .lb{font-size:17px;margin-top:3px}.panel .st{font-size:11.5px;line-height:1.35}
+.panel{flex:1;gap:8px;margin-top:10px;grid-auto-rows:minmax(50px,1fr);align-content:stretch}
+.panel button,.panel a{height:auto;min-height:50px;max-height:none;padding:6px 54px 6px 13px;justify-content:center;gap:2px;border-radius:16px}
+.panel .ic{font-size:15px;line-height:1.05}.panel .lb{font-size:16px;margin-top:1px;line-height:1.2}.panel .st{font-size:11.5px;line-height:1.35}
 .panel .bt{height:min(86%,88px);max-width:44px;right:8px;bottom:50%;transform:translateY(50%)}
 .panel .n{top:8px;right:10px}
 #panel[hidden]{display:none!important}
@@ -86,7 +86,7 @@ h1{font-size:25px}h1 small{font-size:11.5px;margin-top:3px}
 .gimg{display:flex;gap:12px;align-items:center}.gprev{width:84px;height:84px;object-fit:cover;border-radius:12px;border:1.5px solid rgba(247,220,124,.35);background:#211a2c;flex:none}.gbt{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .row.stk{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 10px);z-index:5;margin:14px -8px 0;padding:18px 8px 6px;background:linear-gradient(rgba(24,19,32,0),rgba(24,19,32,.96) 38%);border-radius:0 0 14px 14px}
 .back{position:sticky;top:0;z-index:20;margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 8px) 16px 10px;background:linear-gradient(rgba(20,15,26,.97) 80%,rgba(20,15,26,0))}
-html{font-synthesis:none}</style>
+html{font-synthesis:none}.nrow select{padding:10px 36px 10px 12px;font-size:16px;color:var(--txt);background:rgba(10,8,16,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f7dc7c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid rgba(247,220,124,.35);border-radius:10px;font-family:inherit}.gprev{max-height:160px}</style>
 </head>
 <body>
 <main>
@@ -112,7 +112,9 @@ html{font-synthesis:none}</style>
     <button type="button" data-t="txt"><span class="ic">✎</span><span class="lb">紹介文</span><span class="st">キャッチ文</span><img class="bt" src="img/ab-bx-2.webp" alt=""></button>
     <button type="button" data-t="goods"><span class="ic">◆</span><span class="lb">グッズ</span><span class="st">ショップの商品</span><img class="bt" src="img/ab-bt-7.webp" alt=""></button>
     <button type="button" data-t="fort"><span class="ic">☆</span><span class="lb">おみくじ</span><span class="st">運勢ごとの文</span><img class="bt" src="img/ab-bt-8.webp" alt=""></button>
-    <button type="button" data-t="photo"><span class="ic">▤</span><span class="lb">写真の説明</span><span class="st">PHOTOの文</span><img class="bt" src="img/ab-bx-1.webp" alt=""></button>
+    <button type="button" data-t="art"><span class="ic">✿</span><span class="lb">イラスト</span><span class="st">変更・削除・文</span><img class="bt" src="img/ab-gc-1-4.webp" alt=""></button>
+    <button type="button" data-t="photo"><span class="ic">▤</span><span class="lb">写真</span><span class="st">変更・削除・文</span><img class="bt" src="img/ab-bx-1.webp" alt=""></button>
+    <button type="button" data-t="media"><span class="ic">▶</span><span class="lb">MEDIA</span><span class="st">動画の編集</span><img class="bt" src="img/ab-gc-2-7.webp" alt=""></button>
     <button type="button" data-t="links"><span class="ic">↗</span><span class="lb">リンク集</span><span class="st">X・配信先など</span><img class="bt" src="img/ab-bt-9.webp" alt=""></button>
     <a href="index.html?admin=1"><span class="ic">⌂</span><span class="lb">HPを見る</span><span class="st">公開中のHP</span><img class="bt" src="img/ab-bt-11.webp" alt=""></a>
   </div>
@@ -196,11 +198,26 @@ html{font-synthesis:none}</style>
     <div class="row"><button class="btn" id="fortSave" type="button">保存</button></div>
     <p class="msg" id="fortMsg"></p>
   </div>
+  <div id="v-art" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">ギャラリーの「イラスト」です。<br>変更・削除・並べ替え・説明の書き換えができます。</p>
+    <div id="artRows"></div>
+    <div class="row"><button class="btn s sm" id="artAdd" type="button">＋ 1枚足す</button></div>
+    <div class="row"><button class="btn" id="artSave" type="button">保存</button></div>
+    <p class="msg" id="artMsg"></p>
+  </div>
   <div id="v-photo" class="card" hidden>
-    <p style="font-size:13px;line-height:1.8">ギャラリーの活動写真の説明です。<br>上から順に、3枚ぶんです。</p>
-    <label>1枚目</label><input id="ph0" type="text"><label>2枚目</label><input id="ph1" type="text"><label>3枚目</label><input id="ph2" type="text">
+    <p style="font-size:13px;line-height:1.8">ギャラリーの「写真」です。<br>変更・削除・並べ替え・説明の書き換えができます。</p>
+    <div id="photoRows"></div>
+    <div class="row"><button class="btn s sm" id="photoAdd" type="button">＋ 1枚足す</button></div>
     <div class="row"><button class="btn" id="photoSave" type="button">保存</button></div>
     <p class="msg" id="photoMsg"></p>
+  </div>
+  <div id="v-media" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">「MEDIA」の動画です。<br>YouTubeのリンクを貼ると、動画が表示されます。</p>
+    <div id="mediaRows"></div>
+    <div class="row"><button class="btn s sm" id="mediaAdd" type="button">＋ 1つ足す</button></div>
+    <div class="row"><button class="btn" id="mediaSave" type="button">保存</button></div>
+    <p class="msg" id="mediaMsg"></p>
   </div>
   <div id="v-links" class="card" hidden>
     <p style="font-size:13px;line-height:1.8">「LINKS」のリンク集です。<br>上から順に表示されます。</p>
@@ -254,10 +271,10 @@ $("#key").addEventListener("keydown",function(e){if(e.key==="Enter")$("#saveKey"
 if(pass)start();else $("#keyView").hidden=false;
 
 /* タイル */
-var ALLV=["goods","fort","photo","links","msg","hero","news","sch","schimg","evt","car","txt"];
-var TT={goods:"グッズ",fort:"おみくじ",photo:"写真の説明",links:"リンク集",msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
+var ALLV=["goods","fort","photo","art","media","links","msg","hero","news","sch","schimg","evt","car","txt"];
+var TT={goods:"グッズ",fort:"おみくじ",photo:"写真",art:"イラスト",media:"MEDIA",links:"リンク集",msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
 function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];ALLV.forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
-  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar();if(t==="goods")drawGoods();if(t==="fort")drawFort();if(t==="photo")drawPhoto();if(t==="links")drawLinks()}
+  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar();if(t==="goods")drawGoods();if(t==="fort")drawFort();if(t==="photo")drawGal("photo");if(t==="art")drawGal("art");if(t==="media")drawMedia();if(t==="links")drawLinks()}
 $("#panel").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(b)open_(b.dataset.t)});
 $("#backBtn").onclick=function(){$("#panel").hidden=false;$("#back").hidden=true;ALLV.forEach(function(k){$("#v-"+k).hidden=true});countMsg()};
 
@@ -336,9 +353,9 @@ $("#evtSave").onclick=function(){var c=evs.filter(function(r){return r[0]&&Strin
 /* 経歴 */
 var car=[];
 function drawCar(){car=(val("career")||[]).map(function(r){return r.slice()});renderCar()}
-function renderCar(){$("#carRows").innerHTML=car.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g2"><div><label>年</label><input data-f="0" value="'+esc(r[0])+'" placeholder="2026"></div><div><label>ジャンル</label><input data-f="1" value="'+esc(r[1])+'" placeholder="配信 / 歌 / 役者・声優"></div></div><label>内容</label><textarea data-f="2" rows="2" placeholder="内容">'+esc(r[2])+'</textarea><div class="row" style="margin-top:12px"><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">経歴はありません。</p>'}
+function renderCar(){$("#carRows").innerHTML=car.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g2"><div><label>年</label><input data-f="0" value="'+esc(r[0])+'" placeholder="2026"></div><div><label>ジャンル</label><input data-f="1" value="'+esc(r[1])+'" placeholder="配信 / 歌 / 役者・声優"></div></div><label>内容</label><textarea data-f="2" rows="2" placeholder="内容">'+esc(r[2])+'</textarea><div class="row" style="margin-top:12px"><button class="btn s sm" data-mv="'+i+':-1" type="button"'+(i?'':' disabled')+'>↑ 上へ</button><button class="btn s sm" data-mv="'+i+':1" type="button"'+(i<car.length-1?'':' disabled')+'>↓ 下へ</button><button class="btn d sm" data-del="'+i+'" type="button">この行を消す</button></div></div>'}).join("")||'<p class="empty">経歴はありません。</p>'}
 $("#carRows").addEventListener("input",function(e){var i=e.target.closest(".nrow");if(!i)return;car[+i.dataset.i][+e.target.dataset.f]=e.target.value});
-$("#carRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;car.splice(+b.dataset.del,1);renderCar()});
+$("#carRows").addEventListener("click",function(e){var m=e.target.closest("[data-mv]");if(m){var p=m.dataset.mv.split(":"),i=+p[0],j=i+ +p[1];if(j>=0&&j<car.length){var t=car[i];car[i]=car[j];car[j]=t;renderCar()}return}var b=e.target.closest("[data-del]");if(!b)return;car.splice(+b.dataset.del,1);renderCar()});
 $("#carAdd").onclick=function(){car.push([String(new Date().getFullYear()),"",""]);renderCar()};
 $("#carSave").onclick=function(){var c=car.filter(function(r){return String(r[2]).trim()});say("#carMsg","保存しています…");save({career:c},"#carMsg")};
 
@@ -350,7 +367,7 @@ DEF.fortunes=[{m:"今日はビリビリ絶好調！\n気になってたことに
 var goods=[],links=[],FN=["大吉","吉","中吉","小吉","末吉","凶"];
 function drawGoods(){goods=(val("goods")||[]).map(function(g){return{name:g.name||"",price:g.price||"",url:g.url||"",img:g.img||"",newImg:""}});oldIds=goods.map(function(g){return g.img}).filter(Boolean);loadGI();renderGoods()}
 var oldIds=[],GIm={};
-function loadGI(){rpc("pika_gimg_get",{}).then(function(d){GIm=d||{};renderGoods()}).catch(function(){})}
+function loadGI(){rpc("pika_gimg_get",{}).then(function(d){GIm=d||{};renderGoods();if(!$("#v-art").hidden)renderGal("art");if(!$("#v-photo").hidden)renderGal("photo")}).catch(function(){})}
 function imgSrc(g){return g.newImg||(g.img&&GIm[g.img])||""}
 function renderGoods(){$("#goodsRows").innerHTML=goods.map(function(g,i){return '<div class="nrow" data-i="'+i+'"><label>商品名</label><input type="text" data-f="name" value="'+esc(g.name)+'" placeholder="アクリルスタンド"><label>値段</label><input type="text" data-f="price" value="'+esc(g.price)+'" placeholder="¥1,500"><label>画像</label><div class="gimg"><img class="gprev" '+(imgSrc(g)?'src="'+imgSrc(g)+'"':'hidden')+' alt=""><div class="gbt"><label class="btn s sm" style="display:inline-block;margin:0">画像を選ぶ<input type="file" accept="image/*" data-file="1" hidden></label>'+(imgSrc(g)?'<button class="btn d sm" data-rmimg="'+i+'" type="button">画像を消す</button>':'')+'</div></div><label>購入ページのリンク（任意）</label><input type="text" data-f="url" value="'+esc(g.url)+'" placeholder="https://..."><div class="row" style="margin-top:12px"><button class="btn d sm" data-del="'+i+'" type="button">この商品を消す</button></div></div>'}).join("")||'<p class="empty">商品はありません。</p>'}
 $("#goodsRows").addEventListener("input",function(e){var r=e.target.closest(".nrow");if(!r)return;goods[+r.dataset.i][e.target.dataset.f]=e.target.value});
@@ -363,14 +380,44 @@ $("#goodsSave").onclick=function(){var list=goods.filter(function(g){return Stri
   list.forEach(function(g){if(g.newImg){var id=g.img||("g"+Date.now().toString(36)+Math.floor(Math.random()*1e3).toString(36));g.img=id;jobs.push(rpc("pika_gimg_admin",{p_pass:pass,p_action:"save",p_id:id,p_data:g.newImg}).then(function(){GIm[id]=g.newImg;g.newImg=""}))}});
   var keep=list.map(function(g){return g.img}).filter(Boolean);oldIds.forEach(function(id){if(keep.indexOf(id)<0)jobs.push(rpc("pika_gimg_admin",{p_pass:pass,p_action:"clear",p_id:id}).catch(function(){}))});
   Promise.all(jobs).then(function(){oldIds=keep.slice();return save({goods:list.map(function(g){var o={name:g.name,price:g.price,url:g.url};if(g.img)o.img=g.img;return o})},"#goodsMsg")}).then(function(){renderGoods()}).catch(function(){say("#goodsMsg","保存できませんでした。もう一度お試しください。")})};
+
+/* ===== イラスト・写真 ===== */
+var DEFART=[["art-party","乾杯！"],["art-rose","ハムスターとバラのカクテル"],["art-neon","Pika"],["art-halloween","ハロウィン"],["art-goldfish","金魚"],["art-minecraft","マイクラ"],["art-amongus","アモアス"],["art-fuwa","ふわふわ"],["art-sunglass","秘敵組"],["art-jump","ジャンプ！"],["art-bear","きぐるみ"]].map(function(x){return{src:"img/"+x[0]+".webp",cap:x[1]}});
+var DEFPH=["photo-3","photo-1","photo-2"].map(function(x){return{src:"img/"+x+".webp",cap:"PHOTO"}});
+var GAL={art:{key:"arts",pre:"a",box:"#artRows",msg:"#artMsg",list:[],old:[]},photo:{key:"photos",pre:"p",box:"#photoRows",msg:"#photoMsg",list:[],old:[]}};
+function drawGal(k){var g=GAL[k],base=val(g.key);if(!Array.isArray(base)){base=k==="art"?DEFART:DEFPH.map(function(x,i){var c=val("photoCaps")||[];return{src:x.src,cap:c[i]||("PHOTO 0"+(i+1))}})}
+  g.list=base.map(function(x){return{src:x.src||"",img:x.img||"",cap:x.cap||"",newImg:""}});g.old=g.list.map(function(x){return x.img}).filter(Boolean);loadGI();renderGal(k)}
+function galSrc(x){return x.newImg||(x.img&&GIm[x.img])||x.src||""}
+function renderGal(k){var g=GAL[k];$(g.box).innerHTML=g.list.map(function(x,i){var s=galSrc(x);return '<div class="nrow" data-i="'+i+'"><div class="gimg"><img class="gprev" '+(s?'src="'+esc(s)+'"':'hidden')+' alt="" style="object-fit:contain"><div class="gbt"><label class="btn s sm" style="display:inline-block;margin:0">'+(s?'画像を変える':'画像を選ぶ')+'<input type="file" accept="image/*" data-file="1" hidden></label></div></div><label>説明</label><input type="text" data-f="cap" value="'+esc(x.cap)+'" placeholder="説明を入れる"><div class="row" style="margin-top:12px"><button class="btn s sm" data-mv="'+i+':-1" type="button"'+(i?'':' disabled')+'>↑ 上へ</button><button class="btn s sm" data-mv="'+i+':1" type="button"'+(i<g.list.length-1?'':' disabled')+'>↓ 下へ</button><button class="btn d sm" data-del="'+i+'" type="button">削除</button></div></div>'}).join("")||'<p class="empty">まだありません。</p>'}
+function galPick(k,file,i){var g=GAL[k],x=g.list[i],u=URL.createObjectURL(file),im=new Image();say(g.msg,"画像を準備しています…");
+  im.onload=function(){var M=1000,s=Math.min(1,M/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);var q=.85,d=c.toDataURL("image/webp",q),t=d.indexOf("image/webp")>=0?"image/webp":"image/jpeg";if(t==="image/jpeg")d=c.toDataURL(t,q);while(d.length>220000&&q>.35){q-=.1;d=c.toDataURL(t,q)}URL.revokeObjectURL(u);if(d.length>300000){say(g.msg,"画像が大きすぎます。別の画像でお試しください。");return}x.newImg=d;say(g.msg,"画像を選びました。「保存」を押してください。");renderGal(k)};
+  im.onerror=function(){say(g.msg,"画像を開けませんでした。")};im.src=u}
+function galSave(k){var g=GAL[k],list=g.list.filter(function(x){return galSrc(x)}),jobs=[];say(g.msg,"保存しています…");
+  list.forEach(function(x){if(x.newImg){var id=x.img||(g.pre+Date.now().toString(36)+Math.floor(Math.random()*1e3).toString(36));x.img=id;jobs.push(rpc("pika_gimg_admin",{p_pass:pass,p_action:"save",p_id:id,p_data:x.newImg}).then(function(){GIm[id]=x.newImg;x.newImg=""}))}});
+  var keep=list.map(function(x){return x.img}).filter(Boolean);g.old.forEach(function(id){if(keep.indexOf(id)<0)jobs.push(rpc("pika_gimg_admin",{p_pass:pass,p_action:"clear",p_id:id}).catch(function(){}))});
+  Promise.all(jobs).then(function(){g.old=keep.slice();var p={};p[g.key]=list.map(function(x){var o={cap:x.cap};if(x.img)o.img=x.img;else o.src=x.src;return o});return save(p,g.msg)}).then(function(){g.list=list;renderGal(k)}).catch(function(){say(g.msg,"保存できませんでした。もう一度お試しください。")})}
+["art","photo"].forEach(function(k){var g=GAL[k],box=$(g.box);
+  box.addEventListener("input",function(e){var r=e.target.closest(".nrow");if(!r||e.target.dataset.f!=="cap")return;g.list[+r.dataset.i].cap=e.target.value});
+  box.addEventListener("click",function(e){var m=e.target.closest("[data-mv]");if(m){var p=m.dataset.mv.split(":"),i=+p[0],j=i+ +p[1];if(j>=0&&j<g.list.length){var t=g.list[i];g.list[i]=g.list[j];g.list[j]=t;renderGal(k)}return}var b=e.target.closest("[data-del]");if(!b)return;g.list.splice(+b.dataset.del,1);renderGal(k)});
+  box.addEventListener("change",function(e){var f=e.target.files&&e.target.files[0],r=e.target.closest(".nrow");if(!f||!r||!e.target.dataset.file)return;galPick(k,f,+r.dataset.i)});
+  $("#"+k+"Add").onclick=function(){g.list.push({src:"",img:"",cap:"",newImg:""});renderGal(k)};
+  $("#"+k+"Save").onclick=function(){galSave(k)}});
+/* ===== MEDIA ===== */
+var media=[],MT=[["mv","MV"],["sing","歌唱動画"],["archive","配信アーカイブ"],["highlight","ハイライト"]];
+function ytId(s){s=String(s||"").trim();if(!s)return"";var m=s.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);if(m)return m[1];return/^[A-Za-z0-9_-]{11}$/.test(s)?s:""}
+function drawMedia(){var b=val("media");if(!Array.isArray(b))b=[];media=b.map(function(m){return{type:m.type||"mv",title:m.title||"",sub:m.sub||"",id:m.id?"https://youtu.be/"+m.id:""}});renderMedia()}
+function renderMedia(){$("#mediaRows").innerHTML=media.map(function(m,i){return '<div class="nrow" data-i="'+i+'"><label>種類</label><select data-f="type">'+MT.map(function(t){return '<option value="'+t[0]+'"'+(t[0]===m.type?' selected':'')+'>'+t[1]+'</option>'}).join("")+'</select><label>タイトル</label><input type="text" data-f="title" value="'+esc(m.title)+'" placeholder="タイトル"><label>説明（任意）</label><input type="text" data-f="sub" value="'+esc(m.sub)+'" placeholder="オリジナル曲 など"><label>YouTubeのリンク</label><input type="text" data-f="id" value="'+esc(m.id)+'" placeholder="https://youtu.be/..."><div class="row" style="margin-top:12px"><button class="btn s sm" data-mv="'+i+':-1" type="button"'+(i?'':' disabled')+'>↑ 上へ</button><button class="btn s sm" data-mv="'+i+':1" type="button"'+(i<media.length-1?'':' disabled')+'>↓ 下へ</button><button class="btn d sm" data-del="'+i+'" type="button">削除</button></div></div>'}).join("")||'<p class="empty">まだありません。</p>'}
+$("#mediaRows").addEventListener("input",function(e){var r=e.target.closest(".nrow");if(!r||!e.target.dataset.f)return;media[+r.dataset.i][e.target.dataset.f]=e.target.value});
+$("#mediaRows").addEventListener("click",function(e){var m=e.target.closest("[data-mv]");if(m){var p=m.dataset.mv.split(":"),i=+p[0],j=i+ +p[1];if(j>=0&&j<media.length){var t=media[i];media[i]=media[j];media[j]=t;renderMedia()}return}var b=e.target.closest("[data-del]");if(!b)return;media.splice(+b.dataset.del,1);renderMedia()});
+$("#mediaAdd").onclick=function(){media.push({type:"mv",title:"",sub:"",id:""});renderMedia()};
+$("#mediaSave").onclick=function(){var bad=media.filter(function(m){return String(m.id).trim()&&!ytId(m.id)});if(bad.length){say("#mediaMsg","「"+(bad[0].title||"タイトルなし")+"」のYouTubeリンクが読み取れませんでした。リンクをもう一度確認してください。");return}
+  var list=media.filter(function(m){return String(m.title).trim()}).map(function(m){return{type:m.type,title:m.title.trim(),sub:m.sub.trim(),id:ytId(m.id)}});say("#mediaMsg","保存しています…");save({media:list},"#mediaMsg")};
 function drawLinks(){links=(val("links")||[]).map(function(r){return r.slice()});renderLinks()}
 function renderLinks(){$("#linksRows").innerHTML=links.map(function(r,i){return '<div class="nrow" data-i="'+i+'"><div class="g2"><div><label>サービス名</label><input type="text" data-f="0" value="'+esc(r[0])+'" placeholder="X"></div><div><label>表示する文</label><input type="text" data-f="1" value="'+esc(r[1])+'" placeholder="@アカウント名"></div></div><label>リンク</label><input type="text" data-f="2" value="'+esc(r[2])+'" placeholder="https://..."><div class="row" style="margin-top:12px"><button class="btn d sm" data-del="'+i+'" type="button">このリンクを消す</button></div></div>'}).join("")||'<p class="empty">リンクはありません。</p>'}
 $("#linksRows").addEventListener("input",function(e){var r=e.target.closest(".nrow");if(!r)return;links[+r.dataset.i][+e.target.dataset.f]=e.target.value});
 $("#linksRows").addEventListener("click",function(e){var b=e.target.closest("[data-del]");if(!b)return;links.splice(+b.dataset.del,1);renderLinks()});
 $("#linksAdd").onclick=function(){links.push(["","",""]);renderLinks()};
 $("#linksSave").onclick=function(){say("#linksMsg","保存しています…");save({links:links.filter(function(r){return String(r[0]).trim()&&String(r[2]).trim()})},"#linksMsg")};
-function drawPhoto(){var c=val("photoCaps")||[];for(var i=0;i<3;i++)$("#ph"+i).value=c[i]||""}
-$("#photoSave").onclick=function(){say("#photoMsg","保存しています…");save({photoCaps:[0,1,2].map(function(i){return $("#ph"+i).value})},"#photoMsg")};
 var fort=[];
 function drawFort(){var f=val("fortunes")||[];fort=FN.map(function(n,i){var x=f[i]||DEF.fortunes[i];return{list:[{m:x.m||"",l:x.l||""}].concat((x.alts||[]).map(function(y){return{m:y.m||"",l:y.l||""}}))}});renderFort()}
 function renderFort(){$("#fortRows").innerHTML=fort.map(function(o,i){return '<div class="nrow" data-i="'+i+'"><b style="color:var(--y);font-size:16px">'+FN[i]+'</b><span style="font-size:12px;opacity:.7">　'+o.list.length+'通り（当たった日にランダム）</span>'+o.list.map(function(x,j){return '<div class="fe" data-j="'+j+'" style="margin-top:12px;padding-top:10px;border-top:1px dashed rgba(247,220,124,.3)"><label style="margin-top:0">メッセージ'+(o.list.length>1?" "+(j+1):"")+'</label><textarea data-f="m" rows="3">'+esc(x.m)+'</textarea><label>ラッキー</label><input type="text" data-f="l" value="'+esc(x.l)+'">'+(o.list.length>1?'<div class="row" style="margin-top:8px"><button class="btn d sm" data-del="'+j+'" type="button">この文を消す</button></div>':'')+'</div>'}).join("")+'<div class="row" style="margin-top:12px"><button class="btn s sm" data-add="1" type="button">＋ '+FN[i]+'の文を足す</button></div></div>'}).join("")}

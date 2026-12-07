@@ -90,7 +90,7 @@ const SITE = {
 /* 管理画面で編集した文面(Supabase)。前回取得ぶんを即反映し、裏で最新を取り直す */
 const SB_URL="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",SB_KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
 window.pikaRpc=(fn,a)=>fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(r=>r.ok?r.json():r.text().then(t=>Promise.reject(new Error(t))));
-(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
+(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
   try{if(SITE.heroStyle==="custom"){const im=localStorage.getItem("pika_hero_img");if(im){SITE.heroStyle="art";SITE.heroArt=im}else SITE.heroStyle="chara"}}catch(_){}
   window.pikaRpc("pika_texts_get").then(d=>{try{localStorage.setItem("ptexts",JSON.stringify(d||{}))}catch(_){}
     try{if(d&&d.heroStyle==="custom"&&d.heroImgV&&localStorage.getItem("pika_hero_img_v")!==d.heroImgV)window.pikaRpc("pika_img_get").then(x=>{if(x&&typeof x==="string"&&x.indexOf("data:image/")===0){localStorage.setItem("pika_hero_img",x);localStorage.setItem("pika_hero_img_v",d.heroImgV)}}).catch(()=>{})}catch(_){}}).catch(()=>{})})();
@@ -255,7 +255,7 @@ if($("#songEmbed")){
 /* ===== MEDIA ===== */
 if($("#vgrid")){
   const T={mv:"MV",sing:"歌唱動画",archive:"配信アーカイブ",highlight:"ハイライト"};
-  const draw=f=>$("#vgrid").innerHTML=SITE.media.filter(m=>f==="all"||m.type===f).map(m=>`<div class="vcard"><div class="th">${m.id?`<iframe loading="lazy" allowfullscreen src="https://www.youtube.com/embed/${esc(m.id)}"></iframe>`:`<div class="play">▶</div>`}</div><div class="info"><span>${T[m.type]}</span><b>${esc(m.title)}</b><small>${esc(m.sub)}</small></div></div>`).join("");
+  const draw=f=>{const ms=SITE.media.filter(m=>f==="all"||m.type===f);$("#vgrid").innerHTML=ms.length?ms.map(m=>`<div class="vcard"><div class="th">${m.id?`<iframe loading="lazy" allowfullscreen src="https://www.youtube.com/embed/${esc(m.id)}"></iframe>`:`<div class="play">▶</div>`}</div><div class="info"><span>${T[m.type]}</span><b>${esc(m.title)}</b><small>${esc(m.sub||"")}</small></div></div>`).join(""):`<p style="text-align:center;opacity:.7;padding:18px 0;grid-column:1/-1">まだありません。</p>`};
   draw("all");
   document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");draw(b.dataset.f)});
 }
@@ -318,19 +318,23 @@ if($("#voices")){
 }
 /* ===== GALLERY ===== */
 if($("#ggrid")){
-  const list=[...SITE.arts.map(p=>Object.assign({g:"a"},p)),...SITE.photos.map((p,n)=>Object.assign({g:"p"},p,{cap:(SITE.photoCaps&&SITE.photoCaps[n])||["PHOTO 01","PHOTO 02","PHOTO 03"][n]}))];
+  const DEFS=["art-party","art-rose","art-neon","art-halloween","art-goldfish","art-minecraft","art-amongus","art-fuwa","art-sunglass","art-jump","art-bear","photo-3","photo-1","photo-2"].map(n=>"img/"+n+".webp");
+  const GI2=ls.get("pika_gimgs",{});
+  const srcOf=p=>(p.img&&GI2[p.img])||p.src||"";
+  const list=[...SITE.arts.map(p=>Object.assign({g:"a"},p)),...SITE.photos.map((p,n)=>Object.assign({g:"p"},p,{cap:(p.cap&&p.cap!=="PHOTO")?p.cap:((SITE.photoCaps&&SITE.photoCaps[n])||"PHOTO 0"+(n+1))}))];
   const FACE=[[60,30,1.3],[52,40,1.3],[55,45,1.1],[42,35,1.3],[55,45,1.2],[42,45,1.2],[40,50,1.2],[48,50,1.2],[50,40,1.1],[22,12,2.4],[50,22,1.3],[50,32,1.2],[84,17,3.2],[44,6,2.3]];
-  const rows=(arr,off)=>`<div class="menubook">${arr.map((p,m)=>{const n=off+m;return `<button class="mrow" data-n="${n}" aria-label="${esc(p.cap)}を見る"><span class="th"><img src="${esc(p.src)}" alt="" loading="lazy" style="object-position:${FACE[n][0]}% ${FACE[n][1]}%;transform-origin:${FACE[n][0]}% ${FACE[n][1]}%;transform:scale(${FACE[n][2]})"></span><span class="nm">${esc(p.cap).replace("ハムスターと","ハムスターと<br>")}</span><i class="dots"></i><span class="no">No.${String(m+1).padStart(2,"0")}</span></button>`}).join("")}</div>`;
-  $("#ggrid").innerHTML=rows(list.filter(p=>p.g==="a"),0);
-  $("#pgrid").innerHTML=rows(list.filter(p=>p.g==="p"),SITE.arts.length);
+  const faceOf=p=>{const i=DEFS.indexOf(p.src);return i>=0?FACE[i]:[50,40,1]};
+  const rows=(arr,off)=>arr.length?`<div class="menubook">${arr.map((p,m)=>{const n=list.indexOf(p),f=faceOf(p);return `<button class="mrow" data-n="${n}" aria-label="${esc(p.cap)}を見る"><span class="th"><img src="${esc(srcOf(p))}" alt="" loading="lazy" style="object-position:${f[0]}% ${f[1]}%;transform-origin:${f[0]}% ${f[1]}%;transform:scale(${f[2]})"></span><span class="nm">${esc(p.cap).replace("ハムスターと","ハムスターと<br>")}</span><i class="dots"></i><span class="no">No.${String(m+1).padStart(2,"0")}</span></button>`}).join("")}</div>`:`<p style="text-align:center;opacity:.7;padding:18px 0">まだありません。</p>`;
+  const paint=()=>{$("#ggrid").innerHTML=rows(list.filter(p=>p.g==="a"),0);$("#pgrid").innerHTML=rows(list.filter(p=>p.g==="p"),0)};paint();
+  if(list.some(p=>p.img&&!GI2[p.img]))window.pikaRpc("pika_gimg_get").then(d=>{if(d){Object.keys(d).forEach(k=>GI2[k]=d[k]);ls.set("pika_gimgs",d);paint()}}).catch(()=>{});
   document.body.insertAdjacentHTML("beforeend",`<div class="gview" id="gview" aria-hidden="true"><div class="gv-bg"></div><button class="gv-x" aria-label="閉じる">×</button><div class="gv-card"><img alt=""></div><div class="gv-cap"><button class="gv-p" aria-label="前へ">‹</button><span><b></b><small></small></span><button class="gv-n" aria-label="次へ">›</button></div></div>`);
   const gv=$("#gview"),card=gv.querySelector(".gv-card"),im=card.querySelector("img");let cu=0,busy=false;
   const setCap=()=>{gv.querySelector(".gv-cap b").textContent=list[cu].cap;gv.querySelector(".gv-cap small").textContent=(cu+1)+" / "+list.length};
-  const load=(n,cb)=>{const t=new Image();t.onload=t.onerror=()=>{im.src=list[n].src;cb&&cb()};t.src=list[n].src};
+  const load=(n,cb)=>{const t=new Image();t.onload=t.onerror=()=>{im.src=srcOf(list[n]);cb&&cb()};t.src=srcOf(list[n])};
   const openG=n=>{cu=n;setCap();load(n,()=>{gv.classList.add("on");gv.setAttribute("aria-hidden","false");requestAnimationFrame(()=>card.classList.add("in"))})};
   const closeG=()=>{card.classList.add("out");card.classList.remove("in");gv.classList.remove("on");gv.setAttribute("aria-hidden","true");setTimeout(()=>card.classList.remove("out"),500)};
   const go=d=>{if(busy)return;busy=true;card.classList.toggle("nx",d>0);const n=(cu+d+list.length)%list.length;card.classList.remove("in");card.classList.add("out");setTimeout(()=>{cu=n;setCap();load(n,()=>{card.classList.remove("out");card.classList.add("pre");void card.offsetWidth;card.classList.remove("pre");card.classList.add("in");setTimeout(()=>busy=false,400)})},360)};
-  document.querySelectorAll(".menubook").forEach(r=>r.addEventListener("click",e=>{const b=e.target.closest(".mrow");if(!b)return;b.classList.add("up");setTimeout(()=>b.classList.remove("up"),420);setTimeout(()=>openG(+b.dataset.n),220)}));
+  [$("#ggrid"),$("#pgrid")].forEach(r=>r.addEventListener("click",e=>{const b=e.target.closest(".mrow");if(!b)return;b.classList.add("up");setTimeout(()=>b.classList.remove("up"),420);setTimeout(()=>openG(+b.dataset.n),220)}));
   gv.querySelector(".gv-bg").onclick=gv.querySelector(".gv-x").onclick=closeG;
   gv.querySelector(".gv-p").onclick=()=>go(-1);gv.querySelector(".gv-n").onclick=()=>go(1);
   document.addEventListener("keydown",e=>{if(!gv.classList.contains("on"))return;if(e.key==="Escape")closeG();else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});
