@@ -99,7 +99,7 @@ const SCHED=()=>{const sc=SITE.schedule||{},out=[],T=new Date();T.setHours(0,0,0
     sc.days.slice(0,7).forEach((x,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);out.push({d,s:x&&x.title?x:null})});return out}
   const mon=new Date(T);mon.setDate(T.getDate()-((T.getDay()+6)%7));
   for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);out.push({d,s:sc[d.getDay()]||null})}return out};
-const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","イラスト・写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"],["message.html","MESSAGE","匿名メッセージ"]];
+const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","イラスト・写真"],["goods.html","GOODS","グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"],["message.html","MESSAGE","匿名メッセージ"]];
 const FORTUNES=[
  {r:"大吉",m:"今日はビリビリ絶好調！\n気になってたことに飛びこんで！",l:"ラッキー：黄色いもの"},
  {r:"吉",m:"いい流れが来てるよ。\n好きな歌を口ずさんでみて。",l:"ラッキー：イヤホン"},
@@ -130,7 +130,7 @@ const DOW=["SUN","MON","TUE","WED","THU","FRI","SAT"], DOWJ=["日","月","火","
     <nav><a class="logo" href="index.html">${MOUSE_IMG}<span>${esc(SITE.name)}</span></a>
       <ul>${PAGES.slice(1).map(p=>`<li><a href="${p[0]}" class="${p[0]===cur?'cur':''}">${p[1]}</a></li>`).join("")}</ul>
       <button class="burger" id="burger" aria-label="menu"><i></i></button></nav>
-    <div class="mmenu shelfmenu" id="mmenu" role="navigation" aria-label="メニュー">${PAGES.map((p,i)=>{const L=[[6,0,1,-1],[58,-4,1.05,-1],[20,3,.95,-1],[104,0,1.1,0,22],[40,6,1,-1],[10,-2,1.05,-1],[84,0,.95,1,16],[30,-6,1.05,-1],[66,2,1,2,14],[66,-3,1.02,1,14]][i];return `<a href="${p[0]}" class="${p[0]===cur?"cur":""}" style="--d:${i*.05}s;--x:${L[0]}px;--r:${L[1]}deg;--s:${L[2]}"><span>${p[1]}<small>${p[2]}</small></span><img class="bt" src="img/bt-${i}.webp" alt="">${L[3]>=0?`<img class="bx" style="--x:${L[4]}px" src="img/bx-${L[3]}.webp" alt="">`:""}</a>`}).join("")}</div>
+    <div class="mmenu shelfmenu" id="mmenu" role="navigation" aria-label="メニュー">${PAGES.map((p,i)=>{const L=[[6,0,1,-1],[58,-4,1.05,-1],[20,3,.95,-1],[104,0,1.1,0,22],[40,6,1,-1],[10,-2,1.05,-1],[84,0,.95,1,16],[52,3,1,-1],[30,-6,1.05,-1],[66,2,1,2,14],[66,-3,1.02,1,14]][i];return `<a href="${p[0]}" class="${p[0]===cur?"cur":""}" style="--d:${i*.05}s;--x:${L[0]}px;--r:${L[1]}deg;--s:${L[2]}"><span>${p[1]}<small>${p[2]}</small></span><img class="bt" src="img/bt-${[0,1,2,3,4,5,6,10,7,8,9][i]}.webp" alt="">${L[3]>=0?`<img class="bx" style="--x:${L[4]}px" src="img/bx-${L[3]}.webp" alt="">`:""}</a>`}).join("")}</div>
     <div class="toast" id="toast"></div>`);
   $("#mmenu").addEventListener("click",e=>{const a=e.target.closest("a[href*=\"#\"]");if(a&&a.getAttribute("href").startsWith(cur)){$("#burger").classList.remove("open");$("#mmenu").classList.remove("open")}});
   $("#burger").onclick=()=>{$("#burger").classList.toggle("open");$("#mmenu").classList.toggle("open")};
@@ -338,7 +338,10 @@ if($("#ggrid")){
   gv.querySelector(".gv-bg").onclick=gv.querySelector(".gv-x").onclick=closeG;
   gv.querySelector(".gv-p").onclick=()=>go(-1);gv.querySelector(".gv-n").onclick=()=>go(1);
   document.addEventListener("keydown",e=>{if(!gv.classList.contains("on"))return;if(e.key==="Escape")closeG();else if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1)});
-  const GI=ls.get("pika_gimgs",{}),drawGoods=()=>{$("#goods").innerHTML=SITE.goods.map(g=>{const im=g.img&&GI[g.img];return `<div class="gd"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(g.name)}" style="width:100%;height:100%;object-fit:cover">`:"GOODS"}</div><div class="b"><b>${esc(g.name)}</b><div class="pr">${esc(g.price)}</div>${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">ショップへ</a>`:`<a href="#" onclick="return false">準備中</a>`}</div></div>`}).join("")};
+}
+/* ===== GOODS ===== */
+if($("#goods")){
+  const GI=ls.get("pika_gimgs",{}),drawGoods=()=>{$("#goods").innerHTML=!SITE.goods.length?`<p style="text-align:center;opacity:.7;padding:18px 0">まだありません。</p>`:SITE.goods.map(g=>{const im=g.img&&GI[g.img];return `<div class="gd"><div class="ph">${im?`<img src="${esc(im)}" alt="${esc(g.name)}" style="width:100%;height:100%;object-fit:cover">`:"GOODS"}</div><div class="b"><b>${esc(g.name)}</b><div class="pr">${esc(g.price)}</div>${g.url?`<a href="${esc(g.url)}" target="_blank" rel="noopener">ショップへ</a>`:`<a href="#" onclick="return false">準備中</a>`}</div></div>`}).join("")};
   drawGoods();
   if(SITE.goods.some(g=>g.img))window.pikaRpc("pika_gimg_get").then(d=>{if(d&&JSON.stringify(d)!==JSON.stringify(GI)){Object.keys(GI).forEach(k=>delete GI[k]);Object.assign(GI,d);ls.set("pika_gimgs",d);drawGoods()}}).catch(()=>{});
 }
@@ -374,7 +377,7 @@ if($("#omi")){
 }
 if($("#stamps")){
   const N=10,st=ls.get("stamps",{days:[]});
-  const PN=["bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9"];
+  const PN=["bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9","bt-10"];
   st.imgs=st.imgs||[];const pickImg=()=>{const pool=PN.map((_,k)=>k).filter(k=>!st.imgs.includes(k));return (pool.length?pool:PN.map((_,k)=>k))[Math.floor(Math.random()*(pool.length||PN.length))]};
   while(st.imgs.length<st.days.length)st.imgs.push(pickImg());
   const drawS=()=>{$("#stamps").innerHTML=Array.from({length:N},(_,i)=>`<div class="st ${i<st.days.length?'on':''} ${i===N-1?'goal':''}">${i<st.days.length?`<img src="img/${PN[st.imgs[i]]}.webp" alt="">`:(i===N-1?'GOAL':i+1)}</div>`).join("");
@@ -397,7 +400,7 @@ if($("#links")){
 /* ページ移動：カットイン演出（イラスト＋ページ名） */
 (()=>{
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const CI={"index.html":["art-goldfish","HOME","トップ"],"profile.html":["art-sunglass","PROFILE","プロフィール"],"schedule.html":["art-halloween","SCHEDULE","配信・ライブ予定"],"songs.html":["art-party","SONGS","歌える曲・リクエスト"],"media.html":["art-minecraft","MEDIA","動画・アーカイブ"],"voice.html":["art-neon","VOICE","ボイスサンプル"],"gallery.html":["art-rose","GALLERY","イラスト・写真・グッズ"],"omikuji.html":["art-amongus","OMIKUJI","おみくじ・スタンプ"],"links.html":["art-fuwa","LINKS","リンク・ご依頼"],"message.html":["art-neon","MESSAGE","匿名メッセージ"]};
+  const CI={"index.html":["art-goldfish","HOME","トップ"],"profile.html":["art-sunglass","PROFILE","プロフィール"],"schedule.html":["art-halloween","SCHEDULE","配信・ライブ予定"],"songs.html":["art-party","SONGS","歌える曲・リクエスト"],"media.html":["art-minecraft","MEDIA","動画・アーカイブ"],"voice.html":["art-neon","VOICE","ボイスサンプル"],"gallery.html":["art-rose","GALLERY","イラスト・写真"],"goods.html":["art-jump","GOODS","グッズ"],"omikuji.html":["art-amongus","OMIKUJI","おみくじ・スタンプ"],"links.html":["art-fuwa","LINKS","リンク・ご依頼"],"message.html":["art-neon","MESSAGE","匿名メッセージ"]};
   const zig=(y,amp)=>{let p="M0 "+y;for(let x=22;x<=1000;x+=22){const sp=Math.random()<.12?amp*2.6:amp;p+=" L"+x+" "+(y+(Math.random()*2-1)*sp).toFixed(1)}return p};
   const bolt=(x,y,dir,len)=>{let p="M"+x+" "+y,cx=x,cy=y,n=5+Math.floor(Math.random()*4);for(let i=0;i<n;i++){cy+=dir*len/n;cx+=(Math.random()*2-1)*14;p+=" L"+cx.toFixed(1)+" "+cy.toFixed(1)}return p};
   const br=()=>{let s="";for(let i=0;i<9;i++){const up=i%2===0,x=60+Math.random()*880,len=45+Math.random()*75,y=up?9:191;s+=`<path class="eb${up?" u":" d"}" pathLength="100" style="animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(.55+Math.random()*.5).toFixed(2)}s" d="${bolt(x,y,up?-1:1,len)}"/>`}return s};
