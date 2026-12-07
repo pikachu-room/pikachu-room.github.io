@@ -58,7 +58,7 @@ const SITE = {
     {src:"img/art-jump.webp", cap:"ジャンプ！"},
     {src:"img/art-bear.webp", cap:"きぐるみ"}
   ],
-  photos: [ // 活動写真（ぴかちゅーさん素材）
+  photos: [ // 写真（ぴかちゅーさん素材）
     {src:"img/photo-3.webp", cap:"PHOTO"},
     {src:"img/photo-1.webp", cap:"PHOTO"},
     {src:"img/photo-2.webp", cap:"PHOTO"}
@@ -99,7 +99,7 @@ const SCHED=()=>{const sc=SITE.schedule||{},out=[],T=new Date();T.setHours(0,0,0
     sc.days.slice(0,7).forEach((x,i)=>{const d=new Date(st);d.setDate(st.getDate()+i);out.push({d,s:x&&x.title?x:null})});return out}
   const mon=new Date(T);mon.setDate(T.getDate()-((T.getDay()+6)%7));
   for(let i=0;i<7;i++){const d=new Date(mon);d.setDate(mon.getDate()+i);out.push({d,s:sc[d.getDay()]||null})}return out};
-const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"],["message.html","MESSAGE","匿名メッセージ"]];
+const PAGES=[["index.html","HOME","トップ"],["profile.html","PROFILE","プロフィール・経歴"],["schedule.html","SCHEDULE","配信・ライブ予定"],["songs.html","SONGS","歌える曲・リクエスト"],["media.html","MEDIA","動画・アーカイブ"],["voice.html","VOICE","ボイスサンプル"],["gallery.html","GALLERY","イラスト・写真・グッズ"],["omikuji.html","OMIKUJI","おみくじ・スタンプ"],["links.html","LINKS","リンク・ご依頼"],["message.html","MESSAGE","匿名メッセージ"]];
 const FORTUNES=[
  {r:"大吉",m:"今日はビリビリ絶好調！\n気になってたことに飛びこんで！",l:"ラッキー：黄色いもの"},
  {r:"吉",m:"いい流れが来てるよ。\n好きな歌を口ずさんでみて。",l:"ラッキー：イヤホン"},
@@ -397,7 +397,7 @@ if($("#links")){
 /* ページ移動：カットイン演出（イラスト＋ページ名） */
 (()=>{
   if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const CI={"index.html":["art-goldfish","HOME","トップ"],"profile.html":["art-sunglass","PROFILE","プロフィール"],"schedule.html":["art-halloween","SCHEDULE","配信・ライブ予定"],"songs.html":["art-party","SONGS","歌える曲・リクエスト"],"media.html":["art-minecraft","MEDIA","動画・アーカイブ"],"voice.html":["art-neon","VOICE","ボイスサンプル"],"gallery.html":["art-rose","GALLERY","写真・グッズ"],"omikuji.html":["art-amongus","OMIKUJI","おみくじ・スタンプ"],"links.html":["art-fuwa","LINKS","リンク・ご依頼"],"message.html":["art-neon","MESSAGE","匿名メッセージ"]};
+  const CI={"index.html":["art-goldfish","HOME","トップ"],"profile.html":["art-sunglass","PROFILE","プロフィール"],"schedule.html":["art-halloween","SCHEDULE","配信・ライブ予定"],"songs.html":["art-party","SONGS","歌える曲・リクエスト"],"media.html":["art-minecraft","MEDIA","動画・アーカイブ"],"voice.html":["art-neon","VOICE","ボイスサンプル"],"gallery.html":["art-rose","GALLERY","イラスト・写真・グッズ"],"omikuji.html":["art-amongus","OMIKUJI","おみくじ・スタンプ"],"links.html":["art-fuwa","LINKS","リンク・ご依頼"],"message.html":["art-neon","MESSAGE","匿名メッセージ"]};
   const zig=(y,amp)=>{let p="M0 "+y;for(let x=22;x<=1000;x+=22){const sp=Math.random()<.12?amp*2.6:amp;p+=" L"+x+" "+(y+(Math.random()*2-1)*sp).toFixed(1)}return p};
   const bolt=(x,y,dir,len)=>{let p="M"+x+" "+y,cx=x,cy=y,n=5+Math.floor(Math.random()*4);for(let i=0;i<n;i++){cy+=dir*len/n;cx+=(Math.random()*2-1)*14;p+=" L"+cx.toFixed(1)+" "+cy.toFixed(1)}return p};
   const br=()=>{let s="";for(let i=0;i<9;i++){const up=i%2===0,x=60+Math.random()*880,len=45+Math.random()*75,y=up?9:191;s+=`<path class="eb${up?" u":" d"}" pathLength="100" style="animation-delay:${(Math.random()*.9).toFixed(2)}s;animation-duration:${(.55+Math.random()*.5).toFixed(2)}s" d="${bolt(x,y,up?-1:1,len)}"/>`}return s};
