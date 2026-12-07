@@ -90,7 +90,7 @@ const SITE = {
 /* 管理画面で編集した文面(Supabase)。前回取得ぶんを即反映し、裏で最新を取り直す */
 const SB_URL="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",SB_KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
 window.pikaRpc=(fn,a)=>fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(r=>r.ok?r.json():r.text().then(t=>Promise.reject(new Error(t))));
-(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
+(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media","cutins"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
   try{if(SITE.heroStyle==="custom"){const im=localStorage.getItem("pika_hero_img");if(im){SITE.heroStyle="art";SITE.heroArt=im}else SITE.heroStyle="chara"}}catch(_){}
   window.pikaRpc("pika_texts_get").then(d=>{try{localStorage.setItem("ptexts",JSON.stringify(d||{}))}catch(_){}
     try{if(d&&d.heroStyle==="custom"&&d.heroImgV&&localStorage.getItem("pika_hero_img_v")!==d.heroImgV)window.pikaRpc("pika_img_get").then(x=>{if(x&&typeof x==="string"&&x.indexOf("data:image/")===0){localStorage.setItem("pika_hero_img",x);localStorage.setItem("pika_hero_img_v",d.heroImgV)}}).catch(()=>{})}catch(_){}}).catch(()=>{})})();
@@ -430,7 +430,8 @@ if($("#links")){
   const GIc=ls.get("pika_gimgs",{});
   const ciOn=p=>p.ci!==undefined?p.ci!==false:!/art-(jump|bear)\.webp$/.test(p.src||"");
   const pool=()=>(SITE.arts||[]).filter(ciOn).map(p=>p.img?(GIc[p.img]||""):(p.src||"")).filter(Boolean);
-  const artFor=k=>{const c=CI[k],def="img/"+c[0]+".webp",pl=pool();if(!pl.length||pl.indexOf(def)>=0)return def;return pl[Object.keys(CI).indexOf(k)%pl.length]};
+  const pick=k=>{const t=SITE.cutins&&SITE.cutins[k];if(!t)return "";const f=(SITE.arts||[]).filter(x=>(x.img||x.src)===t)[0];return f?(f.img?(GIc[f.img]||""):(f.src||"")):""};
+  const artFor=k=>{const c=CI[k],def="img/"+c[0]+".webp",pl=pool();const pk=pick(k);if(pk)return pk;if(!pl.length||pl.indexOf(def)>=0)return def;return pl[Object.keys(CI).indexOf(k)%pl.length]};
   if((SITE.arts||[]).some(p=>p.img&&!GIc[p.img]))window.pikaRpc("pika_gimg_get").then(d=>{if(d){Object.assign(GIc,d);ls.set("pika_gimgs",d);Object.keys(CI).forEach(k=>pre(artFor(k)))}}).catch(()=>{});
   Object.keys(CI).forEach(k=>pre(artFor(k)));
   // 到着側：覆っている状態から抜ける
