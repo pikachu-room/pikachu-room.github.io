@@ -90,7 +90,7 @@ const SITE = {
 /* 管理画面で編集した文面(Supabase)。前回取得ぶんを即反映し、裏で最新を取り直す */
 const SB_URL="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",SB_KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
 window.pikaRpc=(fn,a)=>fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(r=>r.ok?r.json():r.text().then(t=>Promise.reject(new Error(t))));
-(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media","cutins"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
+(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media","cutins","voices"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
   try{if(SITE.heroStyle==="custom"){const im=localStorage.getItem("pika_hero_img");if(im){SITE.heroStyle="art";SITE.heroArt=im}else SITE.heroStyle="chara"}}catch(_){}
   window.pikaRpc("pika_texts_get").then(d=>{try{localStorage.setItem("ptexts",JSON.stringify(d||{}))}catch(_){}
     try{if(d&&d.heroStyle==="custom"&&d.heroImgV&&localStorage.getItem("pika_hero_img_v")!==d.heroImgV)window.pikaRpc("pika_img_get").then(x=>{if(x&&typeof x==="string"&&x.indexOf("data:image/")===0){localStorage.setItem("pika_hero_img",x);localStorage.setItem("pika_hero_img_v",d.heroImgV)}}).catch(()=>{})}catch(_){}}).catch(()=>{})})();
@@ -268,15 +268,16 @@ if($("#voices")){
     fwd:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 5v5h-5"/><path d="M19.4 10A8 8 0 1 0 20 13"/><text x="12" y="15.2" font-size="6.4" text-anchor="middle" fill="currentColor" stroke="none" font-family="Staatliches,sans-serif" font-weight="600">10</text></svg>',
     loop:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>'};
   const players=[];
-  $("#voices").innerHTML=SITE.voices.map((v,i)=>v[1]?`<div class="player" data-i="${i}">
-    <div class="pl-top"><div class="pl-cover"><img src="img/art-neon.webp" alt=""></div><div class="pl-meta"><small>VOICE SAMPLE</small><b>${esc(v[0].replace(/（[^）]*）/g,"").trim())}</b><span>${esc(SITE.name)}</span></div></div>
+  const VO=SITE.voices.map(v=>Array.isArray(v)?{t:v[0],src:v[1]}:v).filter(v=>v&&(v.src||v.id));
+  $("#voices").innerHTML=!VO.length?`<div class="player"><div class="pl-meta"><b>ボイスサンプル</b><span class="ns">まだありません</span></div></div>`:VO.map((v,i)=>`<div class="player" data-i="${i}">
+    <div class="pl-top"><div class="pl-cover"><img src="img/art-neon.webp" alt=""></div><div class="pl-meta"><small>VOICE SAMPLE</small><b>${esc(String(v.t||"").replace(/（[^）]*）/g,"").trim()||"ボイスサンプル")}</b><span>${esc(SITE.name)}</span></div></div>
     <canvas class="pl-vis" aria-hidden="true"></canvas>
     <div class="pl-seek"><span class="t-cur">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="再生位置"><span class="t-dur">-:--</span></div>
     <div class="pl-ctl"><span class="pl-sp"></span><button type="button" class="b-loop" aria-pressed="false" aria-label="リピート">${I.loop}</button><button type="button" class="b-back" aria-label="10秒戻る">${I.back}</button><button type="button" class="b-play" aria-label="再生">${I.play}</button><button type="button" class="b-fwd" aria-label="10秒進む">${I.fwd}</button></div>
-    <audio preload="metadata" src="${esc(v[1])}"></audio></div>`:`<div class="player"><div class="pl-meta"><b>${esc(v[0])}</b><span class="ns">音声は素材を受け取ったら入ります</span></div></div>`).join("");
+    <audio preload="${v.src?"metadata":"none"}"${v.src?` src="${esc(v.src)}"`:` data-vid="${esc(v.id)}" data-d="${+v.d||0}"`}></audio></div>`).join("");
   document.querySelectorAll(".player[data-i]").forEach(root=>{
     const au=root.querySelector("audio"),rg=root.querySelector("input[type=range]"),cur=root.querySelector(".t-cur"),dur=root.querySelector(".t-dur"),bp=root.querySelector(".b-play"),cv=root.querySelector(".pl-vis"),cx=cv.getContext("2d");
-    const title=root.querySelector(".pl-meta b").textContent;let raf=0,an=null,data=null,seeking=false,t0=0;
+    const title=root.querySelector(".pl-meta b").textContent;const vid=au.dataset.vid;if(vid&&+au.dataset.d)dur.textContent=fmt(+au.dataset.d);let vloading=false;let raf=0,an=null,data=null,seeking=false,t0=0;
     const N=44,reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
     const fit=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)};fit();addEventListener("resize",fit);
     const setP=()=>{const p=au.duration?au.currentTime/au.duration:0;if(!seeking)rg.value=Math.round(p*1000);root.style.setProperty("--p",(rg.value/10)+"%");cur.textContent=fmt(au.currentTime)};
@@ -298,7 +299,9 @@ if($("#voices")){
     const start=()=>{if(!raf)raf=requestAnimationFrame(loop)};
     const ensureAudioCtx=()=>{if(an||reduce||!/^https?:/.test(location.protocol))return;try{const AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaElementSource(au);an=ac.createAnalyser();an.fftSize=128;an.smoothingTimeConstant=.78;src.connect(an);an.connect(ac.destination);data=new Uint8Array(an.frequencyBinCount);au._ac=ac}catch(e){an=null}};
     const pauseOthers=()=>document.querySelectorAll(".player[data-i] audio").forEach(o=>{if(o!==au)o.pause()});
-    bp.onclick=()=>{if(au.paused){pauseOthers();ensureAudioCtx();au._ac&&au._ac.state==="suspended"&&au._ac.resume();au.play().catch(()=>toast("再生できませんでした"))}else au.pause()};
+    const vload=()=>{if(vloading)return Promise.resolve(false);vloading=true;bp.classList.add("busy");toast("読み込んでいます…");return window.pikaRpc("pika_voice_get",{p_id:vid}).then(d=>{if(!d)throw 0;return fetch(d)}).then(r=>r.blob()).then(b=>{au.src=URL.createObjectURL(b);au.load();return true}).catch(()=>{toast("読み込めませんでした");return false}).finally(()=>{vloading=false;bp.classList.remove("busy")})};
+    bp.onclick=()=>{if(vid&&!au.src){pauseOthers();vload().then(ok=>{if(ok){ensureAudioCtx();au.play().catch(()=>toast("読み込みました。もう一度再生を押してください"))}});return}
+      if(au.paused){pauseOthers();ensureAudioCtx();au._ac&&au._ac.state==="suspended"&&au._ac.resume();au.play().catch(()=>toast("再生できませんでした"))}else au.pause()};
     au.addEventListener("play",()=>{root.classList.add("playing");bp.innerHTML=I.pause;bp.setAttribute("aria-label","一時停止");start();
       if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title,artist:SITE.name,album:"VOICE SAMPLE",artwork:[{src:"img/icon-v2-512.png",sizes:"512x512",type:"image/png"}]});
         navigator.mediaSession.setActionHandler("play",()=>au.play());navigator.mediaSession.setActionHandler("pause",()=>au.pause());

@@ -59,7 +59,7 @@ ul.l .at{font-size:11px;opacity:.7;margin-top:6px}
 input[type=checkbox]{width:22px;height:22px;flex:none;padding:0;border-radius:6px;background:rgba(20,16,28,.8);position:relative}input[type=checkbox]:checked{background:#f7dc7c;border-color:#f7dc7c}input[type=checkbox]:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:12px;border:solid #2f2a3a;border-width:0 3px 3px 0;transform:rotate(45deg)}
 details.acc{padding:0}details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 16px;font-weight:700;font-size:15px}details.acc>summary::-webkit-details-marker{display:none}details.acc>summary::after{content:"";margin-left:auto;flex:none;width:9px;height:9px;border:solid #f7dc7c;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);transition:transform .2s}details.acc[open]>summary::after{transform:rotate(-135deg)}details.acc>summary .at{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}details.acc>summary .ap{color:#f7dc7c;font-size:13px;flex:none}details.acc[open]>summary{border-bottom:1px solid rgba(247,220,124,.25);margin-bottom:10px}details.acc>.ab{padding:0 14px 14px}
 .gpics{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.gpic{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;border:1px solid rgba(247,220,124,.35);background:#1c1726}.gpic img{width:100%;height:100%;object-fit:cover;display:block}.gpic button{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(20,16,28,.85);color:#f7dc7c;font-size:16px;line-height:1;padding:0;cursor:pointer}.gpadd{width:76px;height:76px;border-radius:10px;border:1.5px dashed rgba(247,220,124,.55);display:flex;align-items:center;justify-content:center;font-size:28px;color:#f7dc7c;cursor:pointer;margin:0}
-.dow b{grid-row:span 4;font-size:16px;line-height:1.3;text-align:center}.dow b small{display:block;font-size:13px}.dow b.sat{color:#8fb4ff}.dow b.sun{color:#ff9aab}.dow.is-off input[type=text]{opacity:.4}.offl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--txt);margin:0}.offl input{width:20px;height:20px;margin:0;accent-color:#e8546b}
+.panel>:last-child:nth-child(odd){grid-column:1/-1}.dow b{grid-row:span 4;font-size:16px;line-height:1.3;text-align:center}.dow b small{display:block;font-size:13px}.dow b.sat{color:#8fb4ff}.dow b.sun{color:#ff9aab}.dow.is-off input[type=text]{opacity:.4}.offl{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--txt);margin:0}.offl input{width:20px;height:20px;margin:0;accent-color:#e8546b}
 .dow b{color:var(--y);text-align:center}
 .dow input{padding:10px 12px;font-size:16px}
 .dow select{box-sizing:border-box;width:100%;min-width:0;padding:10px 12px;font-size:16px;color:var(--txt);-webkit-appearance:none;appearance:none;background:rgba(10,8,16,.55) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23f7dc7c' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;padding-right:36px;border:1px solid rgba(247,220,124,.35);border-radius:10px;font-family:inherit}.dow.is-off select{opacity:.4}
@@ -118,6 +118,7 @@ html{font-synthesis:none}.nrow select{padding:10px 36px 10px 12px;font-size:16px
     <button type="button" data-t="art"><span class="ic">✿</span><span class="lb">イラスト</span><span class="st">変更・削除・文</span><img class="bt" src="img/ab-gc-1-4.webp" alt=""></button>
     <button type="button" data-t="photo"><span class="ic">▤</span><span class="lb">写真</span><span class="st">変更・削除・文</span><img class="bt" src="img/ab-bx-1.webp" alt=""></button>
     <button type="button" data-t="media"><span class="ic">▶</span><span class="lb">MEDIA</span><span class="st">動画の編集</span><img class="bt" src="img/ab-gc-2-7.webp" alt=""></button>
+    <button type="button" data-t="voice"><span class="ic">♫</span><span class="lb">ボイス</span><span class="st">音声の差し替え</span><img class="bt" src="img/ab-gc-1-4.webp" alt=""></button>
     <button type="button" data-t="links"><span class="ic">↗</span><span class="lb">リンク集</span><span class="st">X・配信先など</span><img class="bt" src="img/ab-bt-9.webp" alt=""></button>
     <a href="index.html?admin=1"><span class="ic">⌂</span><span class="lb">HPを見る</span><span class="st">公開中のHP</span><img class="bt" src="img/ab-bt-11.webp" alt=""></a>
   </div>
@@ -223,6 +224,13 @@ html{font-synthesis:none}.nrow select{padding:10px 36px 10px 12px;font-size:16px
     <div class="row"><button class="btn" id="mediaSave" type="button">保存</button></div>
     <p class="msg" id="mediaMsg"></p>
   </div>
+  <div id="v-voice" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">「VOICE」のボイスサンプルです。<br>最大5本、1本5MBまで。mp3・m4aなどが使えます。</p>
+    <div id="voiceRows"></div>
+    <div class="row"><button class="btn s sm" id="voiceAdd" type="button">＋ 1本足す</button></div>
+    <div class="row"><button class="btn" id="voiceSave" type="button">保存</button></div>
+    <p class="msg" id="voiceMsg"></p>
+  </div>
   <div id="v-links" class="card" hidden>
     <p style="font-size:13px;line-height:1.8">「LINKS」のリンク集です。<br>上から順に表示されます。</p>
     <div id="linksRows"></div>
@@ -262,7 +270,7 @@ try{pass=localStorage.getItem("pika_admin_key")||""}catch(e){}
 function rpc(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error(t)})})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function say(id,t){$(id).textContent=t}
-var DEF={events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{days:[]},scheduleNote:"※予定は変更になることがあります。最新情報はXへ。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
+var DEF={voices:[{t:"ボイスサンプル",src:"audio/voice-1.mp4",d:223}],events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{days:[]},scheduleNote:"※予定は変更になることがあります。最新情報はXへ。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
 function load(){return rpc("pika_texts_admin",{p_pass:pass,p_action:"get"}).then(function(d){cur=d||{};return cur})}
 function save(patch,out){var n=Object.assign({},cur,patch);return rpc("pika_texts_admin",{p_pass:pass,p_action:"save",p_data:n}).then(function(d){cur=d||n;try{localStorage.setItem("ptexts",JSON.stringify(cur))}catch(e){}say(out,"保存しました。HPに反映されます。")}).catch(function(){say(out,"保存できませんでした。もう一度お試しください。")})}
 function val(k){return cur[k]!==undefined&&cur[k]!==null&&cur[k]!==""?cur[k]:DEF[k]}
@@ -275,10 +283,10 @@ $("#key").addEventListener("keydown",function(e){if(e.key==="Enter")$("#saveKey"
 if(pass)start();else $("#keyView").hidden=false;
 
 /* タイル */
-var ALLV=["goods","fort","photo","art","media","links","msg","hero","news","sch","schimg","evt","car","txt"];
-var TT={goods:"グッズ",fort:"おみくじ",photo:"写真",art:"イラスト",media:"MEDIA",links:"リンク集",msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
+var ALLV=["voice","goods","fort","photo","art","media","links","msg","hero","news","sch","schimg","evt","car","txt"];
+var TT={voice:"ボイス",goods:"グッズ",fort:"おみくじ",photo:"写真",art:"イラスト",media:"MEDIA",links:"リンク集",msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
 function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];ALLV.forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
-  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar();if(t==="goods")drawGoods();if(t==="fort")drawFort();if(t==="photo")drawGal("photo");if(t==="art")drawGal("art");if(t==="media")drawMedia();if(t==="links")drawLinks()}
+  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar();if(t==="goods")drawGoods();if(t==="fort")drawFort();if(t==="photo")drawGal("photo");if(t==="art")drawGal("art");if(t==="media")drawMedia();if(t==="voice")drawVoice();if(t==="links")drawLinks()}
 $("#panel").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(b)open_(b.dataset.t)});
 $("#backBtn").onclick=function(){$("#panel").hidden=false;$("#back").hidden=true;ALLV.forEach(function(k){$("#v-"+k).hidden=true});countMsg()};
 
@@ -395,6 +403,28 @@ var DEFPH=["photo-3","photo-1","photo-2"].map(function(x){return{src:"img/"+x+".
 var GAL={art:{key:"arts",pre:"a",box:"#artRows",msg:"#artMsg",list:[],old:[]},photo:{key:"photos",pre:"p",box:"#photoRows",msg:"#photoMsg",list:[],old:[]}};
 function drawGal(k){var g=GAL[k],base=val(g.key);if(!Array.isArray(base)){base=k==="art"?DEFART:DEFPH.map(function(x,i){var c=val("photoCaps")||[];return{src:x.src,cap:c[i]||("PHOTO 0"+(i+1))}})}
   g.list=base.map(function(x){return{src:x.src||"",img:x.img||"",cap:x.cap||"",newImg:"",ci:x.ci!==undefined?x.ci!==false:!/art-(jump|bear)\.webp$/.test(x.src||"")}});g.old=g.list.map(function(x){return x.img}).filter(Boolean);if(k==="art"){var cm=val("cutins")||{};cutMap={};CUTP.forEach(function(p){var t=cm[p[0]];if(!t)return;var f=g.list.filter(function(x){return galId(x)===t})[0];if(f)cutMap[p[0]]=f})}loadGI();renderGal(k)}
+
+var voices=[],voOld=[],VMAX=5,VBYTES=5*1024*1024;
+function fmtT(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+("0"+s%60).slice(-2)}
+function drawVoice(){voices=(val("voices")||[]).map(function(v){return{t:v.t||"",src:v.src||"",id:v.id||"",d:+v.d||0,data:"",sz:0,url:"",open:false}});voOld=voices.map(function(v){return v.id}).filter(Boolean);renderVoice()}
+function renderVoice(){$("#voiceRows").innerHTML=voices.map(function(v,i){var has=v.data||v.id||v.src,info=v.data?"新しい音声："+fmtT(v.d)+"（約"+(v.sz/1048576).toFixed(1)+"MB）<br>「保存」を押すと入れ替わります":(v.id||v.src?"今の音声："+(v.d?fmtT(v.d):"保存済み"):"音声が選ばれていません");return '<details class="nrow acc" data-i="'+i+'"'+(v.open?' open':'')+'><summary><span class="at">'+esc(v.t||"新しいボイス")+'</span><span class="ap">'+(has&&v.d?fmtT(v.d):"")+'</span></summary><div class="ab"><label>題名</label><input type="text" data-f="t" value="'+esc(v.t)+'" placeholder="ボイスサンプル"><label>音声</label><p style="font-size:13px;margin:4px 0 8px;line-height:1.7">'+info+'</p>'+(v.url?'<audio controls preload="metadata" src="'+v.url+'" style="width:100%;margin-bottom:8px"></audio>':'')+'<label class="btn s sm" style="display:inline-block;margin:0">音声を選ぶ<input type="file" accept="audio/*,.mp3,.m4a,.mp4,.wav,.aac" data-file="1" hidden></label><div class="row" style="margin-top:12px"><button class="btn s sm" data-mv="'+i+':-1" type="button"'+(i?'':' disabled')+'>↑ 上へ</button><button class="btn s sm" data-mv="'+i+':1" type="button"'+(i<voices.length-1?'':' disabled')+'>↓ 下へ</button><button class="btn d sm" data-del="'+i+'" type="button">このボイスを消す</button></div></div></details>'}).join("")||'<p class="empty">ボイスはありません。</p>';$("#voiceAdd").hidden=voices.length>=VMAX}
+$("#voiceRows").addEventListener("input",function(e){var r=e.target.closest(".nrow");if(!r||e.target.dataset.f!=="t")return;voices[+r.dataset.i].t=e.target.value;r.querySelector(".at").textContent=e.target.value||"新しいボイス"});
+$("#voiceRows").addEventListener("toggle",function(e){var r=e.target.closest&&e.target.closest(".nrow");if(r&&voices[+r.dataset.i])voices[+r.dataset.i].open=e.target.open},true);
+$("#voiceRows").addEventListener("click",function(e){var m=e.target.closest("[data-mv]");if(m){var p=m.dataset.mv.split(":"),i=+p[0],j=i+ +p[1];if(j>=0&&j<voices.length){var t=voices[i];voices[i]=voices[j];voices[j]=t;renderVoice()}return}var b=e.target.closest("[data-del]");if(!b)return;voices.splice(+b.dataset.del,1);renderVoice()});
+$("#voiceRows").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0],r=e.target.closest(".nrow");if(!f||!r||!e.target.dataset.file)return;var v=voices[+r.dataset.i];
+  if(f.size>VBYTES){say("#voiceMsg","大きすぎます（"+(f.size/1048576).toFixed(1)+"MB）。5MBまでの音声を選んでください。");e.target.value="";return}
+  say("#voiceMsg","音声を読み込んでいます…");var fr=new FileReader();
+  fr.onload=function(){var d=String(fr.result),ext=(f.name.split(".").pop()||"").toLowerCase(),mt={mp3:"audio/mpeg",m4a:"audio/x-m4a",mp4:"audio/mp4",aac:"audio/aac",wav:"audio/wav"}[ext];
+    d=d.replace(/^data:[^;,]*/,function(h){return /^data:audio\//.test(h)?h:"data:"+(mt||"audio/mpeg")});
+    var u=URL.createObjectURL(f),au=new Audio();au.preload="metadata";
+    au.onloadedmetadata=function(){v.data=d;v.sz=f.size;v.d=Math.round(au.duration)||0;if(v.url)URL.revokeObjectURL(v.url);v.url=u;v.open=true;if(!v.t)v.t=f.name.replace(/\.[^.]+$/,"");say("#voiceMsg","音声を選びました。「保存」を押してください。");renderVoice()};
+    au.onerror=function(){URL.revokeObjectURL(u);say("#voiceMsg","この音声は開けませんでした。mp3かm4aを選んでください。")};au.src=u};
+  fr.onerror=function(){say("#voiceMsg","音声を読み込めませんでした。")};fr.readAsDataURL(f)});
+$("#voiceAdd").onclick=function(){if(voices.length>=VMAX)return;voices.push({t:"",src:"",id:"",d:0,data:"",sz:0,url:"",open:true});renderVoice()};
+function voPut(id,data){var parts=[],n=400000,i;for(i=0;i<data.length;i+=n)parts.push(data.slice(i,i+n));return parts.reduce(function(pr,pt,k){return pr.then(function(){say("#voiceMsg","音声を保存しています…（"+(k+1)+"/"+parts.length+"）");return rpc("pika_voice_admin",{p_pass:pass,p_action:"put",p_id:id,p_seq:k,p_data:pt})})},Promise.resolve())}
+$("#voiceSave").onclick=function(){var list=voices.filter(function(v){return v.data||v.id||v.src});if(voices.length!==list.length)say("#voiceMsg","音声が選ばれていないボイスは、保存されません。");var made=[],chain=Promise.resolve();
+  list.forEach(function(v){if(v.data)chain=chain.then(function(){var id="v"+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36);made.push(id);return voPut(id,v.data).then(function(){v.id=id;v.src="";v.data="";v.newId=id})})});
+  chain.then(function(){return save({voices:list.map(function(v){var o={t:v.t||"ボイスサンプル",d:v.d||0};if(v.id)o.id=v.id;else o.src=v.src;return o})},"#voiceMsg")}).then(function(){var keep=list.map(function(v){return v.id}).filter(Boolean);return Promise.all(voOld.filter(function(id){return keep.indexOf(id)<0}).map(function(id){return rpc("pika_voice_admin",{p_pass:pass,p_action:"clear",p_id:id}).catch(function(){})})).then(function(){voOld=keep;voices=list;renderVoice()})}).catch(function(){made.forEach(function(id){rpc("pika_voice_admin",{p_pass:pass,p_action:"clear",p_id:id}).catch(function(){})});say("#voiceMsg","保存できませんでした。もう一度お試しください。")})};
 var CUTP=[["index.html","HOME"],["profile.html","PROFILE"],["schedule.html","SCHEDULE"],["songs.html","SONGS"],["media.html","MEDIA"],["voice.html","VOICE"],["gallery.html","GALLERY"],["goods.html","GOODS"],["omikuji.html","OMIKUJI"],["links.html","LINKS"],["message.html","MESSAGE"]],cutMap={};
 function galId(x){return x.img||x.src||""}
 function renderCut(){var L=GAL.art.list;$("#cutRows").innerHTML=CUTP.map(function(p,i){var cu=cutMap[p[0]],idx=L.indexOf(cu);return '<div class="cutrow" style="display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px 8px;align-items:center;margin-top:12px"><b style="font-size:13px;white-space:nowrap">'+("0"+(i+1)).slice(-2)+' '+p[1]+'</b><select style="grid-column:1/-1;grid-row:2" data-cut="'+p[0]+'"><option value="">おまかせ</option>'+L.map(function(x,n){return '<option value="'+n+'"'+(n===idx?" selected":"")+'>No.'+("0"+(n+1)).slice(-2)+' '+esc(x.cap||"")+'</option>'}).join("")+'</select>'+(idx>=0?'<img src="'+esc(galSrc(L[idx]))+'" alt="" style="grid-column:2;grid-row:1;width:52px;height:30px;object-fit:cover;border-radius:6px">':'<span></span>')+'</div>'}).join("")}
