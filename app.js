@@ -37,6 +37,7 @@ const SITE = {
     {type:"archive", title:"サンプル：配信アーカイブ", sub:"Mirrativ配信", id:""},
     {type:"highlight", title:"サンプル：ハイライト", sub:"名場面まとめ", id:""}
   ],
+  stReward:{t:"COMPLETE!",m:"10個コンプリート、ありがとう！",img:""},
   voices: [ // [タイトル, 音声ファイル]
     ["ボイスサンプル（3分43秒）", "audio/voice-1.mp4"]
   ],
@@ -90,7 +91,7 @@ const SITE = {
 /* 管理画面で編集した文面(Supabase)。前回取得ぶんを即反映し、裏で最新を取り直す */
 const SB_URL="https://uglxilcwbgqoofnzngux.supabase.co/rest/v1/rpc/",SB_KEY="sb_publishable_R83zSq90hslRd5jl04sIPg_hZlLxfRC";
 window.pikaRpc=(fn,a)=>fetch(SB_URL+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(r=>r.ok?r.json():r.text().then(t=>Promise.reject(new Error(t))));
-(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media","cutins","voices"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
+(()=>{try{const c=JSON.parse(localStorage.getItem("ptexts")||"{}");["heroStyle","catch","lead2","news","schedule","scheduleNote","events","career","goods","links","photoCaps","fortunes","arts","photos","media","cutins","voices","stReward"].forEach(k=>{if(c[k]!==undefined&&c[k]!==null&&c[k]!=="")SITE[k]=c[k]})}catch(_){}
   try{if(SITE.heroStyle==="custom"){const im=localStorage.getItem("pika_hero_img");if(im){SITE.heroStyle="art";SITE.heroArt=im}else SITE.heroStyle="chara"}}catch(_){}
   window.pikaRpc("pika_texts_get").then(d=>{try{localStorage.setItem("ptexts",JSON.stringify(d||{}))}catch(_){}
     try{if(d&&d.heroStyle==="custom"&&d.heroImgV&&localStorage.getItem("pika_hero_img_v")!==d.heroImgV)window.pikaRpc("pika_img_get").then(x=>{if(x&&typeof x==="string"&&x.indexOf("data:image/")===0){localStorage.setItem("pika_hero_img",x);localStorage.setItem("pika_hero_img_v",d.heroImgV)}}).catch(()=>{})}catch(_){}}).catch(()=>{})})();
@@ -385,11 +386,15 @@ if($("#stamps")){
   const PN=["bt-0","bt-1","bt-2","bt-3","bt-4","bt-5","bt-6","bt-7","bt-8","bx-0","bx-1","bx-2","bt-9","bt-10"];
   st.imgs=st.imgs||[];const pickImg=()=>{const pool=PN.map((_,k)=>k).filter(k=>!st.imgs.includes(k));return (pool.length?pool:PN.map((_,k)=>k))[Math.floor(Math.random()*(pool.length||PN.length))]};
   while(st.imgs.length<st.days.length)st.imgs.push(pickImg());
-  const drawS=()=>{$("#stamps").innerHTML=Array.from({length:N},(_,i)=>`<div class="st ${i<st.days.length?'on':''} ${i===N-1?'goal':''}">${i<st.days.length?`<img src="img/${PN[st.imgs[i]]}.webp" alt="">`:(i===N-1?'GOAL':i+1)}</div>`).join("");
+  let drawS=()=>{$("#stamps").innerHTML=Array.from({length:N},(_,i)=>`<div class="st ${i<st.days.length?'on':''} ${i===N-1?'goal':''}">${i<st.days.length?`<img src="img/${PN[st.imgs[i]]}.webp" alt="">`:(i===N-1?'GOAL':i+1)}</div>`).join("");
     $("#stInfo").textContent=st.days.length>=N?"コンプリート！おめでとう⚡️":`あと ${N-st.days.length} 個でコンプリート`;
     const done=st.days.includes(today())||st.days.length>=N;$("#stampBtn").disabled=done;$("#stampBtn").textContent=st.days.length>=N?"コンプリート！":done?"今日は押したよ":"今日のスタンプを押す"};
+  const GIs=ls.get("pika_gimgs",{}),drawR=()=>{const el=$("#stReward");if(!el)return;const R=SITE.stReward||{};if(st.days.length<N){el.hidden=true;el.innerHTML="";return}
+    const src=R.img?GIs[R.img]:"";el.hidden=false;el.innerHTML=`${src?`<img src="${esc(src)}" alt="">`:""}<h4>${esc(R.t||"COMPLETE!")}</h4>${R.m?`<p>${esc(R.m)}</p>`:""}`};
+  const drawS0=drawS;drawS=()=>{drawS0();drawR()};
+  if((SITE.stReward||{}).img&&!GIs[SITE.stReward.img])window.pikaRpc("pika_gimg_get").then(d=>{if(d){Object.assign(GIs,d);ls.set("pika_gimgs",d);drawR()}}).catch(()=>{});
   drawS();
-  $("#stampBtn").onclick=()=>{if(!st.days.includes(today())){st.days.push(today());st.imgs.push(pickImg());ls.set("stamps",st);drawS();toast("スタンプゲット⚡️");{const r=$("#stampBtn").getBoundingClientRect();window.PIKAFX&&PIKAFX.burst(r.left+r.width/2,r.top,28)}}};
+  $("#stampBtn").onclick=()=>{if(!st.days.includes(today())){st.days.push(today());st.imgs.push(pickImg());ls.set("stamps",st);drawS();toast(st.days.length>=N?"コンプリート！おめでとう⚡️":"スタンプゲット⚡️");{const r=$("#stampBtn").getBoundingClientRect();window.PIKAFX&&PIKAFX.burst(r.left+r.width/2,r.top,28)}}};
 }
 /* ===== LINKS ===== */
 if($("#links")){

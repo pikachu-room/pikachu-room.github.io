@@ -115,6 +115,7 @@ html{font-synthesis:none}.nrow select{padding:10px 36px 10px 12px;font-size:16px
     <button type="button" data-t="txt"><span class="ic">✎</span><span class="lb">紹介文</span><span class="st">キャッチ文</span><img class="bt" src="img/ab-bx-2.webp" alt=""></button>
     <button type="button" data-t="goods"><span class="ic">◆</span><span class="lb">グッズ</span><span class="st">ショップの商品</span><img class="bt" src="img/ab-bt-7.webp" alt=""></button>
     <button type="button" data-t="fort"><span class="ic">☆</span><span class="lb">おみくじ</span><span class="st">運勢ごとの文</span><img class="bt" src="img/ab-bt-8.webp" alt=""></button>
+    <button type="button" data-t="stamp"><span class="ic">✔</span><span class="lb">スタンプ</span><span class="st">コンプリートのご褒美</span><img class="bt" src="img/ab-bt-10.webp" alt=""></button>
     <button type="button" data-t="art"><span class="ic">✿</span><span class="lb">イラスト</span><span class="st">変更・削除・文</span><img class="bt" src="img/ab-gc-1-4.webp" alt=""></button>
     <button type="button" data-t="photo"><span class="ic">▤</span><span class="lb">写真</span><span class="st">変更・削除・文</span><img class="bt" src="img/ab-bx-1.webp" alt=""></button>
     <button type="button" data-t="media"><span class="ic">▶</span><span class="lb">MEDIA</span><span class="st">動画の編集</span><img class="bt" src="img/ab-gc-2-7.webp" alt=""></button>
@@ -231,6 +232,15 @@ html{font-synthesis:none}.nrow select{padding:10px 36px 10px 12px;font-size:16px
     <div class="row"><button class="btn" id="voiceSave" type="button">保存</button></div>
     <p class="msg" id="voiceMsg"></p>
   </div>
+  <div id="v-stamp" class="card" hidden>
+    <p style="font-size:13px;line-height:1.8">スタンプが10個たまった人に出る、ご褒美の画面です。<br>見出しとメッセージ、画像を決めてください。</p>
+    <label>見出し</label><input type="text" id="srT" maxlength="30" placeholder="COMPLETE!">
+    <label>メッセージ</label><textarea id="srM" rows="4" maxlength="200" placeholder="10個コンプリート、ありがとう！"></textarea>
+    <label>画像（任意）</label>
+    <div class="gpics" id="srPics"></div>
+    <div class="row"><button class="btn" id="srSave" type="button">保存</button></div>
+    <p class="msg" id="srMsg"></p>
+  </div>
   <div id="v-links" class="card" hidden>
     <p style="font-size:13px;line-height:1.8">「LINKS」のリンク集です。<br>上から順に表示されます。</p>
     <div id="linksRows"></div>
@@ -270,7 +280,7 @@ try{pass=localStorage.getItem("pika_admin_key")||""}catch(e){}
 function rpc(fn,a){return fetch(SB+fn,{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify(a||{})}).then(function(r){return r.ok?r.json():r.text().then(function(t){throw new Error(t)})})}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function say(id,t){$(id).textContent=t}
-var DEF={voices:[{t:"ボイスサンプル",src:"audio/voice-1.mp4",d:223}],events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{days:[]},scheduleNote:"※予定は変更になることがあります。最新情報はXへ。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
+var DEF={stReward:{t:"COMPLETE!",m:"10個コンプリート、ありがとう！",img:""},voices:[{t:"ボイスサンプル",src:"audio/voice-1.mp4",d:223}],events:[["2026-12-20","","サンプル：ワンマンライブ","会場名 / 開場 17:30・開演 18:00","#"]],career:[["2026","配信","サンプル：Mirrativで配信活動をスタート"]],heroStyle:"chara",news:[["2026.11.27","INFO","公式サイトを公開しました！"]],schedule:{days:[]},scheduleNote:"※予定は変更になることがあります。最新情報はXへ。",catch:"お酒を愛する兵庫出身の現役声優🎤⚡️",lead2:"配信や音楽ライブ、ナレーションからアニメ出演！\n幅広く活動しています✨"};
 function load(){return rpc("pika_texts_admin",{p_pass:pass,p_action:"get"}).then(function(d){cur=d||{};return cur})}
 function save(patch,out){var n=Object.assign({},cur,patch);return rpc("pika_texts_admin",{p_pass:pass,p_action:"save",p_data:n}).then(function(d){cur=d||n;try{localStorage.setItem("ptexts",JSON.stringify(cur))}catch(e){}say(out,"保存しました。HPに反映されます。")}).catch(function(){say(out,"保存できませんでした。もう一度お試しください。")})}
 function val(k){return cur[k]!==undefined&&cur[k]!==null&&cur[k]!==""?cur[k]:DEF[k]}
@@ -283,10 +293,10 @@ $("#key").addEventListener("keydown",function(e){if(e.key==="Enter")$("#saveKey"
 if(pass)start();else $("#keyView").hidden=false;
 
 /* タイル */
-var ALLV=["voice","goods","fort","photo","art","media","links","msg","hero","news","sch","schimg","evt","car","txt"];
-var TT={voice:"ボイス",goods:"グッズ",fort:"おみくじ",photo:"写真",art:"イラスト",media:"MEDIA",links:"リンク集",msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
+var ALLV=["stamp","voice","goods","fort","photo","art","media","links","msg","hero","news","sch","schimg","evt","car","txt"];
+var TT={stamp:"スタンプ",voice:"ボイス",goods:"グッズ",fort:"おみくじ",photo:"写真",art:"イラスト",media:"MEDIA",links:"リンク集",msg:"メッセージ",hero:"トップ画像",news:"お知らせ",sch:"配信予定",schimg:"予定画像",evt:"ライブ予定",car:"経歴",txt:"紹介文"};
 function open_(t){$("#panel").hidden=true;$("#back").hidden=false;$("#backT").textContent=TT[t];ALLV.forEach(function(k){$("#v-"+k).hidden=k!==t});window.scrollTo(0,0);
-  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar();if(t==="goods")drawGoods();if(t==="fort")drawFort();if(t==="photo")drawGal("photo");if(t==="art")drawGal("art");if(t==="media")drawMedia();if(t==="voice")drawVoice();if(t==="links")drawLinks()}
+  if(t==="msg")loadMsg();if(t==="hero")drawHero();if(t==="news")drawNews();if(t==="sch")drawSch();if(t==="txt")drawTxt();if(t==="schimg")drawSI();if(t==="evt")drawEvt();if(t==="car")drawCar();if(t==="goods")drawGoods();if(t==="fort")drawFort();if(t==="photo")drawGal("photo");if(t==="art")drawGal("art");if(t==="media")drawMedia();if(t==="voice")drawVoice();if(t==="stamp")drawSR();if(t==="links")drawLinks()}
 $("#panel").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(b)open_(b.dataset.t)});
 $("#backBtn").onclick=function(){$("#panel").hidden=false;$("#back").hidden=true;ALLV.forEach(function(k){$("#v-"+k).hidden=true});countMsg()};
 
@@ -425,6 +435,16 @@ function voPut(id,data){var parts=[],n=400000,i;for(i=0;i<data.length;i+=n)parts
 $("#voiceSave").onclick=function(){var list=voices.filter(function(v){return v.data||v.id||v.src});if(voices.length!==list.length)say("#voiceMsg","音声が選ばれていないボイスは、保存されません。");var made=[],chain=Promise.resolve();
   list.forEach(function(v){if(v.data)chain=chain.then(function(){var id="v"+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36);made.push(id);return voPut(id,v.data).then(function(){v.id=id;v.src="";v.data="";v.newId=id})})});
   chain.then(function(){return save({voices:list.map(function(v){var o={t:v.t||"ボイスサンプル",d:v.d||0};if(v.id)o.id=v.id;else o.src=v.src;return o})},"#voiceMsg")}).then(function(){var keep=list.map(function(v){return v.id}).filter(Boolean);return Promise.all(voOld.filter(function(id){return keep.indexOf(id)<0}).map(function(id){return rpc("pika_voice_admin",{p_pass:pass,p_action:"clear",p_id:id}).catch(function(){})})).then(function(){voOld=keep;voices=list;renderVoice()})}).catch(function(){made.forEach(function(id){rpc("pika_voice_admin",{p_pass:pass,p_action:"clear",p_id:id}).catch(function(){})});say("#voiceMsg","保存できませんでした。もう一度お試しください。")})};
+
+var sr={t:"",m:"",img:"",newImg:""},srOld="";
+function drawSR(){var v=val("stReward")||{};sr={t:v.t||"",m:v.m||"",img:v.img||"",newImg:""};srOld=sr.img;$("#srT").value=sr.t;$("#srM").value=sr.m;loadGI();renderSR()}
+function renderSR(){var s=sr.newImg||(sr.img&&GIm[sr.img])||"";$("#srPics").innerHTML=(s?'<div class="gpic" style="width:120px;height:120px"><img src="'+esc(s)+'" alt=""><button type="button" data-srdel="1" aria-label="この画像を消す">×</button></div>':'<label class="gpadd" style="width:120px;height:120px">＋<input type="file" accept="image/*" data-srfile="1" hidden></label>')}
+$("#srT").addEventListener("input",function(e){sr.t=e.target.value});$("#srM").addEventListener("input",function(e){sr.m=e.target.value});
+$("#srPics").addEventListener("click",function(e){if(e.target.closest("[data-srdel]")){sr.img="";sr.newImg="";renderSR()}});
+$("#srPics").addEventListener("change",function(e){var f=e.target.files&&e.target.files[0];if(!f||!e.target.dataset.srfile)return;say("#srMsg","画像を準備しています…");goodsPrep(f).then(function(d){sr.newImg=d;say("#srMsg","画像を選びました。「保存」を押してください。");renderSR()},function(){say("#srMsg","この画像は開けないか、大きすぎます。")})});
+$("#srSave").onclick=function(){say("#srMsg","保存しています…");var job=Promise.resolve(),id=sr.img;
+  if(sr.newImg){id="r"+Date.now().toString(36)+Math.floor(Math.random()*1e5).toString(36);job=rpc("pika_gimg_admin",{p_pass:pass,p_action:"save",p_id:id,p_data:sr.newImg}).then(function(){GIm[id]=sr.newImg})}
+  job.then(function(){return save({stReward:{t:sr.t,m:sr.m,img:id||""}},"#srMsg")}).then(function(){sr.img=id||"";sr.newImg="";var old=srOld;srOld=sr.img;if(old&&old!==sr.img)rpc("pika_gimg_admin",{p_pass:pass,p_action:"clear",p_id:old}).catch(function(){});renderSR()}).catch(function(){say("#srMsg","保存できませんでした。もう一度お試しください。")})};
 var CUTP=[["index.html","HOME"],["profile.html","PROFILE"],["schedule.html","SCHEDULE"],["songs.html","SONGS"],["media.html","MEDIA"],["voice.html","VOICE"],["gallery.html","GALLERY"],["goods.html","GOODS"],["omikuji.html","OMIKUJI"],["links.html","LINKS"],["message.html","MESSAGE"]],cutMap={};
 function galId(x){return x.img||x.src||""}
 function renderCut(){var L=GAL.art.list;$("#cutRows").innerHTML=CUTP.map(function(p,i){var cu=cutMap[p[0]],idx=L.indexOf(cu);return '<div class="cutrow" style="display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:6px 8px;align-items:center;margin-top:12px"><b style="font-size:13px;white-space:nowrap">'+("0"+(i+1)).slice(-2)+' '+p[1]+'</b><select style="grid-column:1/-1;grid-row:2" data-cut="'+p[0]+'"><option value="">おまかせ</option>'+L.map(function(x,n){return '<option value="'+n+'"'+(n===idx?" selected":"")+'>No.'+("0"+(n+1)).slice(-2)+' '+esc(x.cap||"")+'</option>'}).join("")+'</select>'+(idx>=0?'<img src="'+esc(galSrc(L[idx]))+'" alt="" style="grid-column:2;grid-row:1;width:52px;height:30px;object-fit:cover;border-radius:6px">':'<span></span>')+'</div>'}).join("")}
